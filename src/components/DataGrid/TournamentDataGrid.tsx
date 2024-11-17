@@ -1,0 +1,142 @@
+import { 
+  DataGrid, 
+  GridColDef, 
+  GridToolbar,
+  GridValueGetterParams,
+  frFR
+} from '@mui/x-data-grid';
+import { Tournament } from '../../types/models';
+
+const columns: GridColDef[] = [
+  { 
+    field: 'id', 
+    headerName: 'ID', 
+    width: 90,
+    filterable: false 
+  },
+  { 
+    field: 'name', 
+    headerName: 'Nom', 
+    flex: 1,
+    minWidth: 200,
+    editable: true
+  },
+  {
+    field: 'tournamentCategory',
+    headerName: 'Catégorie',
+    flex: 1,
+    minWidth: 150,
+    editable: true,
+    renderCell: (params) => params.value || '-'
+  },
+  {
+    field: 'sportCategory',
+    headerName: 'Sport',
+    flex: 1,
+    minWidth: 150,
+    editable: true,
+    renderCell: (params) => params.value || '-'
+  },
+  {
+    field: 'tournamentDescription',
+    headerName: 'Description',
+    flex: 1,
+    minWidth: 200,
+    editable: true,
+    renderCell: (params) => params.value || '-'
+  },
+  { 
+    field: 'startDate', 
+    headerName: 'Date de début', 
+    flex: 1,
+    minWidth: 150,
+    type: 'date',
+    valueGetter: (params: GridValueGetterParams) => 
+      params.row.startDate ? new Date(params.row.startDate) : null,
+    editable: true
+  },
+  { 
+    field: 'endDate', 
+    headerName: 'Date de fin', 
+    flex: 1,
+    minWidth: 150,
+    type: 'date',
+    valueGetter: (params: GridValueGetterParams) => 
+      params.row.endDate ? new Date(params.row.endDate) : null,
+    editable: true
+  },
+  { 
+    field: 'status',
+    headerName: 'Statut',
+    flex: 1,
+    minWidth: 130,
+    type: 'singleSelect',
+    valueOptions: ['UPCOMING', 'ONGOING', 'FINISHED'],
+    editable: true,
+    renderCell: (params) => (
+      <span className={`px-2 py-1 rounded-full text-sm ${
+        params.value === 'ONGOING' ? 'bg-green-100 text-green-800' :
+        params.value === 'UPCOMING' ? 'bg-blue-100 text-blue-800' :
+        'bg-gray-100 text-gray-800'
+      }`}>
+        {params.value}
+      </span>
+    )
+  }
+];
+
+interface Props {
+  tournaments: Tournament[];
+  loading: boolean;
+  onRowClick?: (tournament: Tournament) => void;
+  onEditCommit?: (newRow: Tournament) => void;
+  isAdmin?: boolean;
+}
+
+export default function TournamentDataGrid({ 
+  tournaments, 
+  loading, 
+  onRowClick,
+  onEditCommit,
+  isAdmin = false 
+}: Props) {
+  return (
+    <div className="h-[600px] w-full bg-white rounded-lg shadow">
+      <DataGrid
+        rows={tournaments}
+        columns={columns}
+        loading={loading}
+        onRowClick={(params) => onRowClick?.(params.row)}
+        localeText={frFR.components.MuiDataGrid.defaultProps.localeText}
+        disableRowSelectionOnClick
+        slots={{ toolbar: GridToolbar }}
+        slotProps={{
+          toolbar: {
+            showQuickFilter: true,
+            quickFilterProps: { debounceMs: 500 },
+          },
+        }}
+        initialState={{
+          pagination: {
+            paginationModel: { pageSize: 10 }
+          },
+          sorting: {
+            sortModel: [{ field: 'startDate', sort: 'desc' }],
+          },
+          columns: {
+            columnVisibilityModel: {
+              tournamentDescription: false, // Caché par défaut car potentiellement long
+            },
+          },
+        }}
+        pageSizeOptions={[5, 10, 25, 50]}
+        editMode={isAdmin ? "row" : undefined}
+        processRowUpdate={(newRow) => {
+          onEditCommit?.(newRow as Tournament);
+          return newRow;
+        }}
+        className="border-none"
+      />
+    </div>
+  );
+}

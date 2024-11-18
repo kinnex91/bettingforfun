@@ -1,10 +1,11 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from './components/Layout/AdminLayout';
 import UserLayout from './components/Layout/UserLayout';
 import NotFound from './views/NotFound';
 import Unauthorized from './views/Unauthorized';
 import LoginForm from './components/Auth/LoginForm';
+import RegisterForm from './components/Auth/RegisterForm';
 import Home from './pages/Home';
 import TournamentsPage from './pages/admin/TournamentsPage';
 import CreateTournamentPage from './pages/admin/CreateTournamentPage';
@@ -14,14 +15,18 @@ import BetsPage from './pages/admin/BetsPage';
 import UserDashboard from './pages/user/UserDashboard';
 import UserBets from './pages/user/UserBets';
 import UserTournaments from './pages/user/UserTournaments';
+import { useAuthStore } from './store/authStore';
 
 export default function App() {
+  const { user } = useAuthStore();
+
   return (
     <BrowserRouter>
       <Routes>
         {/* Routes publiques */}
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<LoginForm />} />
+        <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Home />} />
+        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginForm />} />
+        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterForm />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
 
         {/* Routes utilisateur */}
@@ -33,7 +38,7 @@ export default function App() {
 
         {/* Routes admin */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<TournamentsPage />} />
+          <Route index element={<Navigate to="/admin/tournaments" replace />} />
           <Route path="tournaments" element={<TournamentsPage />} />
           <Route path="tournaments/new" element={<CreateTournamentPage />} />
           <Route path="matches" element={<MatchesPage />} />

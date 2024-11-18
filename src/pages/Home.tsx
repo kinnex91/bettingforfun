@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Calendar, Users } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
@@ -24,12 +25,18 @@ export default function Home() {
             Participez aux compétitions, faites vos pronostics et gagnez des points !
           </p>
           {!user && (
-            <div className="mt-10">
+            <div className="mt-10 space-x-4">
               <Link
                 to="/login"
                 className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50"
               >
-                Commencer maintenant
+                Se connecter
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex items-center px-6 py-3 border border-white text-base font-medium rounded-md text-white hover:bg-indigo-500"
+              >
+                S'inscrire
               </Link>
             </div>
           )}

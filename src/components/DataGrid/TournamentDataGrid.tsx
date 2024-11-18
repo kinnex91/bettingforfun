@@ -6,6 +6,7 @@ import {
   frFR
 } from '@mui/x-data-grid';
 import { Tournament } from '../../types/models';
+import DataGridContainer from './DataGridContainer';
 
 const columns: GridColDef[] = [
   { 
@@ -101,7 +102,7 @@ export default function TournamentDataGrid({
   isAdmin = false 
 }: Props) {
   return (
-    <div className="h-[600px] w-full bg-white rounded-lg shadow">
+    <DataGridContainer>
       <DataGrid
         rows={tournaments}
         columns={columns}
@@ -125,7 +126,7 @@ export default function TournamentDataGrid({
           },
           columns: {
             columnVisibilityModel: {
-              tournamentDescription: false, // Caché par défaut car potentiellement long
+              tournamentDescription: false,
             },
           },
         }}
@@ -135,8 +136,7 @@ export default function TournamentDataGrid({
           onEditCommit?.(newRow as Tournament);
           return newRow;
         }}
-        className="border-none"
       />
-    </div>
+    </DataGridContainer>
   );
 }

@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Empêcher le scroll horizontal sur mobile */
+html, body {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Ajuster la taille des cellules du DataGrid pour mobile */
+@media (max-width: 640px) {
+  .MuiDataGrid-root .MuiDataGrid-cell {
+    padding: 8px 4px;
+    font-size: 0.875rem;
+  }
+  
+  .MuiDataGrid-root .MuiDataGrid-columnHeader {
+    padding: 8px 4px;
+    font-size: 0.875rem;
+  }
+}

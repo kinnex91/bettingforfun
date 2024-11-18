@@ -3,7 +3,11 @@ import { NavLink } from 'react-router-dom';
 import { Home, Target, Trophy, LogOut } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 
-export default function UserSidebar() {
+interface Props {
+  onCloseSidebar?: () => void;
+}
+
+export default function UserSidebar({ onCloseSidebar }: Props) {
   const { logout } = useAuthStore();
 
   const links = [
@@ -12,8 +16,15 @@ export default function UserSidebar() {
     { to: '/dashboard/bets', icon: Target, label: 'Mes Paris' },
   ];
 
+  const handleLinkClick = () => {
+    // Ferme le sidebar sur mobile après un clic sur un lien
+    if (onCloseSidebar && window.innerWidth < 1024) {
+      onCloseSidebar();
+    }
+  };
+
   return (
-    <div className="h-full bg-white shadow-lg w-64 fixed left-0 top-16">
+    <div className="h-full bg-white shadow-lg">
       <nav className="mt-5 px-2">
         <div className="space-y-1">
           {links.map((link) => {
@@ -22,6 +33,7 @@ export default function UserSidebar() {
               <NavLink
                 key={link.to}
                 to={link.to}
+                onClick={handleLinkClick}
                 className={({ isActive }) =>
                   `group flex items-center px-2 py-2 text-sm font-medium rounded-md ${
                     isActive

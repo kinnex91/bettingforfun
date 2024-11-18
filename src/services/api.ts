@@ -1,58 +1,89 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import { Tournament, Match, Bet } from '../types/models';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
+  // Utilise le proxy Vite en développement
+  baseURL: '/',
   headers: {
-                     'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*'
+            'Content-Type': 'application/json',
+   
+                'X-Custom-Origin': 'http://localhost:15002',
+    'X-Custom-Referer': 'http://localhost:15002/',
   },
 });
+
+// Fonction utilitaire pour gérer les erreurs
+const handleError = (error: unknown, context: string) => {
+  const message = error instanceof Error ? error.message : 'Une erreur est survenue';
+  console.error(`${context}:`, message);
+  return Promise.reject(new Error(message));
+};
+
+// Add request interceptor to handle auth
+api.interceptors.request.use((config) => {
+  const jwt = localStorage.getItem('jwt');
+  if (jwt) {
+    config.headers.Authorization = `Bearer ${jwt}`;
+  }
+  return config;
+});
+
+// Add response interceptor to handle errors
+api.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('jwt');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
 
 // Tournament API
 export const tournamentApi = {
   getAll: async () => {
     try {
-      return await api.get<Tournament[]>('/tournaments');
+      const response = await api.get<Tournament[]>('/tournaments');
+      return response;
     } catch (error) {
-      console.error('Get tournaments error:', error);
-      throw error;
+      return handleError(error, 'Get tournaments error');
     }
   },
 
   getById: async (id: number) => {
     try {
-      return await api.get<Tournament>(`/tournaments/${id}`);
+      const response = await api.get<Tournament>(`/tournaments/${id}`);
+      return response;
     } catch (error) {
-      console.error('Get tournament error:', error);
-      throw error;
+      return handleError(error, 'Get tournament error');
     }
   },
 
   create: async (data: Partial<Tournament>) => {
     try {
-      return await api.post<Tournament>('/tournaments', data);
+      const response = await api.post<Tournament>('/tournaments', data);
+      return response;
     } catch (error) {
-      console.error('Create tournament error:', error);
-      throw error;
+      return handleError(error, 'Create tournament error');
     }
   },
 
   update: async (id: number, data: Partial<Tournament>) => {
     try {
-      return await api.put<Tournament>(`/tournaments/${id}`, data);
+      const response = await api.put<Tournament>(`/tournaments/${id}`, data);
+      return response;
     } catch (error) {
-      console.error('Update tournament error:', error);
-      throw error;
+      return handleError(error, 'Update tournament error');
     }
   },
 
   delete: async (id: number) => {
     try {
-      return await api.delete(`/tournaments/${id}`);
+      const response = await api.delete(`/tournaments/${id}`);
+      return response;
     } catch (error) {
-      console.error('Delete tournament error:', error);
-      throw error;
+      return handleError(error, 'Delete tournament error');
     }
   }
 };
@@ -61,46 +92,46 @@ export const tournamentApi = {
 export const matchApi = {
   getAll: async () => {
     try {
-      return await api.get<Match[]>('/matches');
+      const response = await api.get<Match[]>('/matches');
+      return response;
     } catch (error) {
-      console.error('Get matches error:', error);
-      throw error;
+      return handleError(error, 'Get matches error');
     }
   },
 
   getById: async (id: number) => {
     try {
-      return await api.get<Match>(`/matches/${id}`);
+      const response = await api.get<Match>(`/matches/${id}`);
+      return response;
     } catch (error) {
-      console.error('Get match error:', error);
-      throw error;
+      return handleError(error, 'Get match error');
     }
   },
 
   create: async (data: Partial<Match>) => {
     try {
-      return await api.post<Match>('/matches', data);
+      const response = await api.post<Match>('/matches', data);
+      return response;
     } catch (error) {
-      console.error('Create match error:', error);
-      throw error;
+      return handleError(error, 'Create match error');
     }
   },
 
   update: async (id: number, data: Partial<Match>) => {
     try {
-      return await api.put<Match>(`/matches/${id}`, data);
+      const response = await api.put<Match>(`/matches/${id}`, data);
+      return response;
     } catch (error) {
-      console.error('Update match error:', error);
-      throw error;
+      return handleError(error, 'Update match error');
     }
   },
 
   delete: async (id: number) => {
     try {
-      return await api.delete(`/matches/${id}`);
+      const response = await api.delete(`/matches/${id}`);
+      return response;
     } catch (error) {
-      console.error('Delete match error:', error);
-      throw error;
+      return handleError(error, 'Delete match error');
     }
   }
 };
@@ -109,79 +140,57 @@ export const matchApi = {
 export const betApi = {
   getAll: async () => {
     try {
-      return await api.get<Bet[]>('/bets');
+      const response = await api.get<Bet[]>('/bets');
+      return response;
     } catch (error) {
-      console.error('Get bets error:', error);
-      throw error;
+      return handleError(error, 'Get bets error');
     }
   },
 
   getById: async (id: number) => {
     try {
-      return await api.get<Bet>(`/bets/${id}`);
+      const response = await api.get<Bet>(`/bets/${id}`);
+      return response;
     } catch (error) {
-      console.error('Get bet error:', error);
-      throw error;
+      return handleError(error, 'Get bet error');
     }
   },
 
   getByUser: async (userId: number) => {
     try {
-      return await api.get<Bet[]>(`/bets/user/${userId}`);
+      const response = await api.get<Bet[]>(`/bets/user/${userId}`);
+      return response;
     } catch (error) {
-      console.error('Get user bets error:', error);
-      throw error;
+      return handleError(error, 'Get user bets error');
     }
   },
 
   create: async (data: Partial<Bet>) => {
     try {
-      return await api.post<Bet>('/bets', data);
+      const response = await api.post<Bet>('/bets', data);
+      return response;
     } catch (error) {
-      console.error('Create bet error:', error);
-      throw error;
+      return handleError(error, 'Create bet error');
     }
   },
 
   update: async (id: number, data: Partial<Bet>) => {
     try {
-      return await api.put<Bet>(`/bets/${id}`, data);
+      const response = await api.put<Bet>(`/bets/${id}`, data);
+      return response;
     } catch (error) {
-      console.error('Update bet error:', error);
-      throw error;
+      return handleError(error, 'Update bet error');
     }
   },
 
   delete: async (id: number) => {
     try {
-      return await api.delete(`/bets/${id}`);
+      const response = await api.delete(`/bets/${id}`);
+      return response;
     } catch (error) {
-      console.error('Delete bet error:', error);
-      throw error;
+      return handleError(error, 'Delete bet error');
     }
   }
 };
-
-// Add request interceptor to handle auth
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
-// Add response interceptor to handle errors
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    console.error('Response error:', error);
-    if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      window.location.href = '/login';
-    }
-    return Promise.reject(error);
-  }
-);
 
 export default api;

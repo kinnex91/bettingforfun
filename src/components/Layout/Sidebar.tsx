@@ -13,7 +13,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <div className="h-full bg-white shadow-lg w-64 fixed left-0 top-16">
+    <div className="h-full bg-white shadow-lg">
       <nav className="mt-5 px-2">
         <div className="space-y-1">
           {links.map((link) => {

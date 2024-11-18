@@ -1,3 +1,5 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, Timestamp } from 'typeorm';
+
 export interface Tournament {
   id: number;
   name: string;
@@ -40,5 +42,5 @@ export interface User {
   id: number;
   username: string;
   email: string;
-  role: number;
+  role: 0 | 1; // 0 pour USER, 1 pour ADMIN
 }

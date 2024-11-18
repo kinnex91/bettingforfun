@@ -40,8 +40,7 @@ export const authService = {
         {
           headers: {
             'Content-Type': 'application/json',
-            'X-Custom-Origin': 'http://localhost:15002',
-            'X-Custom-Referer': 'http://localhost:15002/',
+                        'Access-Control-Allow-Origin': '*',
           },
           withCredentials: false
         }

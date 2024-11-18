@@ -271,7 +271,7 @@ export default function UserDashboard() {
                   <div className="border-t">
                     {group.matches.map(match => {
                       const existingBet = Array.isArray(userBets) 
-                        ? userBets.find(bet => bet.matchId === match.id)
+                        ? userBets.find(bet => bet.match.id === match.id)
                         : null;
                       const matchDate = new Date(match.dateMatch);
                       const now = new Date();

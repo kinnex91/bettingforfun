@@ -3,12 +3,114 @@ import {
   GridColDef, 
   GridToolbar,
   GridValueGetterParams,
+  GridRowModel,
   frFR
 } from '@mui/x-data-grid';
 import { Match } from '../../types/models';
 import DataGridContainer from './DataGridContainer';
 
-// ... rest of your column definitions ...
+const columns: GridColDef[] = [
+  { 
+    field: 'id', 
+    headerName: 'ID', 
+    width: 90,
+    filterable: false 
+  },
+  {
+    field: 'tournament',
+    headerName: 'Tournoi',
+    flex: 1,
+    minWidth: 180,
+    valueGetter: (params: GridValueGetterParams) => params.row.tournament?.name || '-',
+  },
+  { 
+    field: 'teamA', 
+    headerName: 'Équipe A', 
+    flex: 1,
+    minWidth: 180,
+    editable: true
+  },
+  { 
+    field: 'teamB', 
+    headerName: 'Équipe B', 
+    flex: 1,
+    minWidth: 180,
+    editable: true
+  },
+  {
+    field: 'dateMatch',
+    headerName: 'Date du match',
+    flex: 1,
+    minWidth: 180,
+    type: 'dateTime',
+    editable: true,
+    valueGetter: (params: GridValueGetterParams) => 
+      params.value ? new Date(params.value) : null,
+  },
+  {
+    field: 'quoteTeamA',
+    headerName: 'Cote A',
+    type: 'number',
+    width: 110,
+    editable: true,
+    valueFormatter: (params) => params.value.toFixed(2)
+  },
+  {
+    field: 'quoteTeamB',
+    headerName: 'Cote B',
+    type: 'number',
+    width: 110,
+    editable: true,
+    valueFormatter: (params) => params.value.toFixed(2)
+  },
+  {
+    field: 'score',
+    headerName: 'Score',
+    flex: 1,
+    minWidth: 130,
+    editable: false,
+    renderCell: (params) => {
+      const match = params.row;
+      if (match.finalScoreA === null || match.finalScoreB === null) {
+        return <span className="text-gray-500">Non joué</span>;
+      }
+      return (
+        <span className="font-medium">
+          {match.finalScoreA} - {match.finalScoreB}
+        </span>
+      );
+    }
+  },
+  {
+    field: 'status',
+    headerName: 'Statut',
+    flex: 1,
+    minWidth: 130,
+    editable: false,
+    renderCell: (params) => {
+      const match = params.row;
+      const matchDate = new Date(match.dateMatch);
+      const now = new Date();
+      
+      let status = 'À VENIR';
+      let colorClass = 'bg-blue-100 text-blue-800';
+      
+      if (match.finalScoreA !== null) {
+        status = 'TERMINÉ';
+        colorClass = 'bg-green-100 text-green-800';
+      } else if (matchDate < now) {
+        status = 'EN COURS';
+        colorClass = 'bg-yellow-100 text-yellow-800';
+      }
+      
+      return (
+        <span className={`px-2 py-1 rounded-full text-sm ${colorClass}`}>
+          {status}
+        </span>
+      );
+    }
+  }
+];
 
 interface Props {
   matches: Match[];
@@ -25,12 +127,18 @@ export default function MatchDataGrid({
   onEditCommit,
   isAdmin = false 
 }: Props) {
+  // Fonction pour générer un ID unique si nécessaire
+  const getRowId = (row: GridRowModel) => {
+    return row.id || `match-${Math.random().toString(36).substr(2, 9)}`;
+  };
+
   return (
     <DataGridContainer>
       <DataGrid
-        rows={matches}
+        rows={matches || []}
         columns={columns}
         loading={loading}
+        getRowId={getRowId}
         onRowClick={(params) => onRowClick?.(params.row)}
         localeText={frFR.components.MuiDataGrid.defaultProps.localeText}
         disableRowSelectionOnClick

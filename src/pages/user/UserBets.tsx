@@ -15,9 +15,10 @@ export default function UserBets() {
     setLoading(true);
     try {
       const response = await betApi.getByUser(user.id);
-      setBets(response.data);
+      setBets(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Error loading bets:', error);
+      setBets([]);
     } finally {
       setLoading(false);
     }
@@ -26,7 +27,7 @@ export default function UserBets() {
   // Charger les données une seule fois au montage
   useEffect(() => {
     loadBets();
-  }, []); // Dépendances vides pour n'exécuter qu'au montage
+  }, [user]); // Dépendance à user pour recharger si l'utilisateur change
 
   return (
     <div className="space-y-6">

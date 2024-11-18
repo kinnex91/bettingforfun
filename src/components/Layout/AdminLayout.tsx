@@ -10,8 +10,8 @@ export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Redirection si non connecté ou non admin (role !== 1)
-  if (!user || user.role !== 1) {
+  // Redirection si non connecté ou non admin
+  if (!user || !user.isAdmin) {
     return <Navigate to="/unauthorized" replace />;
   }
 

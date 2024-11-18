@@ -3,7 +3,8 @@ import { User } from '../types/models';
 
 interface LoginResponse {
   jwt: string;
-  message: string;
+  user: User;
+  message?: string;
 }
 
 interface AuthError {
@@ -30,7 +31,7 @@ export const authService = {
   login: async (email: string, password: string): Promise<{
     user: User;
     jwt: string;
-    message: string;
+    message?: string;
   }> => {
     try {
       const response = await axios.post<LoginResponse>(
@@ -39,26 +40,17 @@ export const authService = {
         {
           headers: {
             'Content-Type': 'application/json',
-           
-                'X-Custom-Origin': 'http://localhost:15002',
-    'X-Custom-Referer': 'http://localhost:15002/',
+            'X-Custom-Origin': 'http://localhost:15002',
+            'X-Custom-Referer': 'http://localhost:15002/',
           },
           withCredentials: false
         }
       );
 
-      const { jwt, message } = response.data;
+      const { jwt, user } = response.data;
       localStorage.setItem('jwt', jwt);
 
-      // Mock user en attendant un endpoint /me
-      const mockUser: User = {
-        id: 1,
-        username: email.split('@')[0],
-        email: email,
-        role: email.includes('admin') ? 1 : 0
-      };
-
-      return { user: mockUser, jwt, message };
+      return { user, jwt, message: response.data.message };
     } catch (error) {
       const authError = handleAuthError(error);
       throw new Error(authError.message);

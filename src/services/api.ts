@@ -2,13 +2,10 @@ import axios, { AxiosError } from 'axios';
 import { Tournament, Match, Bet } from '../types/models';
 
 const api = axios.create({
-  // Utilise le proxy Vite en développement
-  baseURL: '/',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
   headers: {
-            'Content-Type': 'application/json',
-   
-                'X-Custom-Origin': 'http://localhost:15002',
-    'X-Custom-Referer': 'http://localhost:15002/',
+                     'Content-Type': 'application/json',
+
   },
 });
 

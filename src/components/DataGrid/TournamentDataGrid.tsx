@@ -3,6 +3,7 @@ import {
   GridColDef, 
   GridToolbar,
   GridValueGetterParams,
+  GridRowModel,
   frFR
 } from '@mui/x-data-grid';
 import { Tournament } from '../../types/models';
@@ -101,12 +102,18 @@ export default function TournamentDataGrid({
   onEditCommit,
   isAdmin = false 
 }: Props) {
+  // Fonction pour générer un ID unique si nécessaire
+  const getRowId = (row: GridRowModel) => {
+    return row.id || `tournament-${Math.random().toString(36).substr(2, 9)}`;
+  };
+
   return (
     <DataGridContainer>
       <DataGrid
-        rows={tournaments}
+        rows={tournaments || []}
         columns={columns}
         loading={loading}
+        getRowId={getRowId}
         onRowClick={(params) => onRowClick?.(params.row)}
         localeText={frFR.components.MuiDataGrid.defaultProps.localeText}
         disableRowSelectionOnClick

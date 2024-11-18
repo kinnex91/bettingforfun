@@ -1,5 +1,3 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, Timestamp } from 'typeorm';
-
 export interface Tournament {
   id: number;
   name: string;
@@ -20,18 +18,18 @@ export interface Match {
   finalScoreB: number | null;
   quoteTeamA: number;
   quoteTeamB: number;
-  dateMatch: string;
+  dateMatch: Date;
   tournament?: Tournament;
-  tournamentId: number;
+  bets?: Bet[];
 }
 
 export interface Bet {
   id: number;
   userId: number;
-  matchId: number;
+  match: Match;
   prediction: {
-    teamA: number;
-    teamB: number;
+    scoreA: number;
+    scoreB: number;
   };
   points?: number;
   status: 'PENDING' | 'SETTLED';
@@ -40,7 +38,12 @@ export interface Bet {
 
 export interface User {
   id: number;
-  username: string;
+  username: string | null;
   email: string;
-  role: 0 | 1; // 0 pour USER, 1 pour ADMIN
+  isAdmin: boolean;
+  totalPoints?: number;
+  isEmailVerified?: boolean;
+  isValidated?: boolean;
+  emailVerificationToken?: string;
+  inscriptionDateTimeInLong?: string;
 }

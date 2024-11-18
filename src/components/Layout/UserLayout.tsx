@@ -15,7 +15,7 @@ export default function UserLayout() {
   }
 
   const handleSwitchToAdmin = () => {
-    if (user.role === 1) {
+    if (user.isAdmin) {
       navigate('/admin/tournaments');
     }
   };
@@ -37,7 +37,7 @@ export default function UserLayout() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              {user.role === 1 && (
+              {user.isAdmin && (
                 <button
                   onClick={handleSwitchToAdmin}
                   className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"

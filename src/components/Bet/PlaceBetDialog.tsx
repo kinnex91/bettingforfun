@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Match, Bet } from '../../types/models';
+import React, { useState } from 'react';
+import { Match, Bet, BetPrediction } from '../../types/models';
 import { betApi } from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
 
@@ -14,13 +14,11 @@ interface Props {
 export default function PlaceBetDialog({ match, open, onClose, onSuccess, existingBet }: Props) {
   const { user } = useAuthStore();
   const [loading, setLoading] = useState(false);
-  const [prediction, setPrediction] = useState({ teamA: 0, teamB: 0 });
-
-  useEffect(() => {
-    if (existingBet) {
-      setPrediction(existingBet.prediction);
-    }
-  }, [existingBet]);
+  const [error, setError] = useState<string | null>(null);
+  const [prediction, setPrediction] = useState<BetPrediction>({
+    scoreA: existingBet?.prediction.scoreA || 0,
+    scoreB: existingBet?.prediction.scoreB || 0
+  });
 
   if (!open) return null;
 
@@ -29,25 +27,30 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
     if (!user) return;
 
     setLoading(true);
+    setError(null);
+
     try {
+      const betData: Partial<Bet> = {
+        userId: user.id,
+        matchId: match.id,
+        prediction,
+        status: 'PENDING',
+        createdAt: new Date().toISOString()
+      };
+
       if (existingBet) {
         await betApi.update(existingBet.id, {
-          prediction,
-          status: 'PENDING',
+          ...betData,
+          id: existingBet.id
         });
       } else {
-        await betApi.create({
-          userId: user.id,
-          matchId: match.id,
-          prediction,
-          status: 'PENDING',
-          createdAt: new Date().toISOString(),
-        });
+        await betApi.create(betData);
       }
+      
       onSuccess?.();
       onClose();
-    } catch (error) {
-      console.error('Error placing bet:', error);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Une erreur est survenue');
     } finally {
       setLoading(false);
     }
@@ -55,45 +58,60 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-6 w-full max-w-md">
+      <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <h2 className="text-xl font-semibold mb-4">
           {existingBet ? 'Modifier le pari' : 'Placer un pari'}
         </h2>
-        <div className="mb-4">
-          <p className="text-gray-600">
+
+        <div className="mb-6">
+          <div className="text-lg font-medium text-gray-900 mb-2">
             {match.teamA} vs {match.teamB}
-          </p>
-          <p className="text-sm text-gray-500">
+          </div>
+          <div className="text-sm text-gray-500 mb-2">
             {new Date(match.dateMatch).toLocaleString()}
-          </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+            <div>
+              Cote {match.teamA}: {match.quoteTeamA.toFixed(2)}
+            </div>
+            <div>
+              Cote {match.teamB}: {match.quoteTeamB.toFixed(2)}
+            </div>
+          </div>
         </div>
+
+        {error && (
+          <div className="mb-4 p-3 bg-red-50 border-l-4 border-red-400 text-red-700">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700">
-                {match.teamA}
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Score {match.teamA}
               </label>
               <input
                 type="number"
                 min="0"
                 required
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={prediction.teamA}
-                onChange={(e) => setPrediction({ ...prediction, teamA: parseInt(e.target.value) || 0 })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                value={prediction.scoreA}
+                onChange={(e) => setPrediction({ ...prediction, scoreA: parseInt(e.target.value) || 0 })}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">
-                {match.teamB}
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Score {match.teamB}
               </label>
               <input
                 type="number"
                 min="0"
                 required
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={prediction.teamB}
-                onChange={(e) => setPrediction({ ...prediction, teamB: parseInt(e.target.value) || 0 })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                value={prediction.scoreB}
+                onChange={(e) => setPrediction({ ...prediction, scoreB: parseInt(e.target.value) || 0 })}
               />
             </div>
           </div>
@@ -111,7 +129,7 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
               disabled={loading}
               className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50"
             >
-              {loading ? 'Validation...' : existingBet ? 'Modifier' : 'Valider le pari'}
+              {loading ? 'Validation...' : existingBet ? 'Modifier' : 'Valider'}
             </button>
           </div>
         </form>

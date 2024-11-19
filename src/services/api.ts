@@ -4,13 +4,21 @@ import { Tournament, Match, Bet } from '../types/models';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
   headers: {
-                     'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*'
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': '*'
   },
 });
 
 // Fonction utilitaire pour gérer les erreurs
 const handleError = (error: unknown, context: string) => {
+  if (axios.isAxiosError(error)) {
+    const axiosError = error as AxiosError;
+    // Si c'est une 404, retourner un tableau vide au lieu de rejeter
+    if (axiosError.response?.status === 404) {
+      console.warn(`${context}: Resource not found, returning empty array`);
+      return { data: [] };
+    }
+  }
   const message = error instanceof Error ? error.message : 'Une erreur est survenue';
   console.error(`${context}:`, message);
   return Promise.reject(new Error(message));

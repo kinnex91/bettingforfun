@@ -15,6 +15,7 @@ import BetsPage from './pages/admin/BetsPage';
 import UserDashboard from './pages/user/UserDashboard';
 import UserBets from './pages/user/UserBets';
 import UserTournaments from './pages/user/UserTournaments';
+import UserMatches from './pages/user/UserMatches';
 import { useAuthStore } from './store/authStore';
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/dashboard" element={<UserLayout />}>
           <Route index element={<UserDashboard />} />
           <Route path="tournaments" element={<UserTournaments />} />
+          <Route path="matches" element={<UserMatches />} />
           <Route path="bets" element={<UserBets />} />
         </Route>
 

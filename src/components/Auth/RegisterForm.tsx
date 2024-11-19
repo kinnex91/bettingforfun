@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../store/authStore';
 import { UserPlus } from 'lucide-react';
-import api from '../../services/api';
+import { authService } from '../../services/auth';
 
 export default function RegisterForm() {
   const [email, setEmail] = useState('');
@@ -24,26 +23,14 @@ export default function RegisterForm() {
     setLoading(true);
 
     try {
-      const response = await api.post('/register', {
-        email,
-        password
+      const response = await authService.register(email, password);
+      
+      // Redirection vers la page de login avec un message de succès
+      navigate('/login', { 
+        state: { message: response.message } 
       });
-
-      if (response.data) {
-        // Redirection vers la page de login avec un message de succès
-        navigate('/login', { 
-          state: { 
-            message: 'Inscription réussie ! Veuillez vérifier votre email pour activer votre compte.' 
-          } 
-        });
-      }
-    } catch (error: any) {
-      if (error.response?.data?.message === 'Error-601') {
-        setError('Un compte existe déjà avec cet email');
-      } else {
-        setError('Une erreur est survenue lors de l\'inscription');
-      }
-      console.error('Register error:', error);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Une erreur est survenue lors de l\'inscription');
     } finally {
       setLoading(false);
     }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, Target, Trophy, LogOut } from 'lucide-react';
+import { Home, Target, Trophy, Calendar, LogOut } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 
 interface Props {
@@ -13,11 +13,11 @@ export default function UserSidebar({ onCloseSidebar }: Props) {
   const links = [
     { to: '/dashboard', icon: Home, label: 'Tableau de bord' },
     { to: '/dashboard/tournaments', icon: Trophy, label: 'Tournois' },
+    { to: '/dashboard/matches', icon: Calendar, label: 'Matchs' },
     { to: '/dashboard/bets', icon: Target, label: 'Mes Paris' },
   ];
 
   const handleLinkClick = () => {
-    // Ferme le sidebar sur mobile après un clic sur un lien
     if (onCloseSidebar && window.innerWidth < 1024) {
       onCloseSidebar();
     }

@@ -121,7 +121,7 @@ interface Props {
 }
 
 export default function MatchDataGrid({ 
-  matches, 
+  matches = [], 
   loading, 
   onRowClick,
   onEditCommit,
@@ -138,10 +138,10 @@ export default function MatchDataGrid({
         rows={matches || []}
         columns={columns}
         loading={loading}
-        getRowId={getRowId}
         onRowClick={(params) => onRowClick?.(params.row)}
         localeText={frFR.components.MuiDataGrid.defaultProps.localeText}
         disableRowSelectionOnClick
+        getRowId={getRowId}
         slots={{ toolbar: GridToolbar }}
         slotProps={{
           toolbar: {

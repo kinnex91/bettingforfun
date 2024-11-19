@@ -2,22 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { Trophy, Target, Award, ChevronDown, ChevronRight } from 'lucide-react';
 import PlaceBetDialog from '../../components/Bet/PlaceBetDialog';
-import { Match, Bet, Tournament } from '../../types/models';
+import { Match, Bet } from '../../types/models';
 import { betApi, matchApi } from '../../services/api';
-
-interface GroupedMatches {
-  tournament: Tournament;
-  matches: Match[];
-  isExpanded: boolean;
-}
 
 export default function UserDashboard() {
   const { user } = useAuthStore();
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
   const [userBets, setUserBets] = useState<Bet[]>([]);
+  const [matches, setMatches] = useState<Match[]>([]);
   const [existingBet, setExistingBet] = useState<Bet | null>(null);
   const [showErrorDialog, setShowErrorDialog] = useState(false);
-  const [groupedMatches, setGroupedMatches] = useState<GroupedMatches[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Calculer les points totaux
@@ -39,26 +33,7 @@ export default function UserDashboard() {
         ]);
 
         setUserBets(betsResponse.data || []);
-
-        // Grouper les matchs par tournoi
-        const matches = matchesResponse.data || [];
-        const tournamentsMap = new Map<number, Tournament>();
-        
-        // Créer une map des tournois uniques
-        matches.forEach(match => {
-          if (match.tournament && !tournamentsMap.has(match.tournament.id)) {
-            tournamentsMap.set(match.tournament.id, match.tournament);
-          }
-        });
-
-        // Créer les groupes de matchs par tournoi
-        const grouped = Array.from(tournamentsMap.values()).map(tournament => ({
-          tournament,
-          matches: matches.filter(match => match.tournament?.id === tournament.id),
-          isExpanded: true
-        }));
-
-        setGroupedMatches(grouped);
+        setMatches(matchesResponse.data || []);
       } catch (error) {
         console.error('Error loading dashboard data:', error);
       } finally {
@@ -68,14 +43,6 @@ export default function UserDashboard() {
 
     loadData();
   }, [user]);
-
-  const toggleTournament = (tournamentId: number) => {
-    setGroupedMatches(prev => prev.map(group => 
-      group.tournament.id === tournamentId 
-        ? { ...group, isExpanded: !group.isExpanded }
-        : group
-    ));
-  };
 
   const handleBetClick = (match: Match) => {
     const matchDate = new Date(match.dateMatch);
@@ -102,6 +69,25 @@ export default function UserDashboard() {
     }
   };
 
+  // Trier et filtrer les matchs
+  const now = new Date();
+  const { upcomingMatches, pastMatches } = matches.reduce((acc, match) => {
+    const matchDate = new Date(match.dateMatch);
+    if (matchDate > now) {
+      acc.upcomingMatches.push(match);
+    } else {
+      acc.pastMatches.push(match);
+    }
+    return acc;
+  }, { 
+    upcomingMatches: [] as Match[], 
+    pastMatches: [] as Match[] 
+  });
+
+  // Trier les matchs
+  upcomingMatches.sort((a, b) => new Date(a.dateMatch).getTime() - new Date(b.dateMatch).getTime());
+  pastMatches.sort((a, b) => new Date(b.dateMatch).getTime() - new Date(a.dateMatch).getTime());
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -122,10 +108,10 @@ export default function UserDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Tournois actifs
+                    Matchs à venir
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
-                    {groupedMatches.length}
+                    {upcomingMatches.length}
                   </dd>
                 </dl>
               </div>
@@ -174,6 +160,7 @@ export default function UserDashboard() {
         </div>
       </div>
 
+      {/* Prochains matchs */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
           <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
@@ -181,71 +168,113 @@ export default function UserDashboard() {
           </h3>
           
           <div className="space-y-4">
-            {groupedMatches.map(group => (
-              <div key={group.tournament.id} className="border rounded-lg">
-                <button
-                  onClick={() => toggleTournament(group.tournament.id)}
-                  className="w-full flex items-center justify-between p-4 hover:bg-gray-50"
+            {upcomingMatches.map(match => {
+              const existingBet = Array.isArray(userBets) 
+                ? userBets.find(bet => bet.match.id === match.id)
+                : null;
+
+              return (
+                <div
+                  key={match.id}
+                  className="p-4 border rounded-lg hover:bg-gray-50"
                 >
-                  <div className="flex items-center">
-                    <Trophy className="h-5 w-5 text-indigo-600 mr-2" />
-                    <span className="font-medium">{group.tournament.name}</span>
-                  </div>
-                  {group.isExpanded ? (
-                    <ChevronDown className="h-5 w-5 text-gray-400" />
-                  ) : (
-                    <ChevronRight className="h-5 w-5 text-gray-400" />
-                  )}
-                </button>
-
-                {group.isExpanded && (
-                  <div className="border-t">
-                    {group.matches.map(match => {
-                      const existingBet = Array.isArray(userBets) 
-                        ? userBets.find(bet => bet.match.id === match.id)
-                        : null;
-                      const matchDate = new Date(match.dateMatch);
-                      const now = new Date();
-                      const isMatchStarted = matchDate < now;
-
-                      return (
-                        <div
-                          key={match.id}
-                          className="p-4 border-b last:border-b-0 hover:bg-gray-50"
-                        >
-                          <div className="flex justify-between items-center">
-                            <div>
-                              <div className="font-medium">
-                                {match.teamA} vs {match.teamB}
-                              </div>
-                              <div className="text-sm text-gray-500">
-                                {new Date(match.dateMatch).toLocaleString()}
-                              </div>
-                              {existingBet && (
-                                <div className="text-sm text-indigo-600 mt-1">
-                                  Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
-                                </div>
-                              )}
-                            </div>
-                            <button
-                              onClick={() => handleBetClick(match)}
-                              className={`px-4 py-2 text-sm font-medium rounded-md ${
-                                existingBet
-                                  ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
-                                  : 'text-white bg-indigo-600 hover:bg-indigo-700'
-                              } ${isMatchStarted ? 'opacity-50 cursor-not-allowed' : ''}`}
-                              disabled={isMatchStarted}
-                            >
-                              {existingBet ? 'Modifier' : 'Parier'}
-                            </button>
-                          </div>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <div className="font-medium">
+                        {match.teamA} vs {match.teamB}
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        {new Date(match.dateMatch).toLocaleString()}
+                      </div>
+                      {existingBet && (
+                        <div className="text-sm text-indigo-600 mt-1">
+                          Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
                         </div>
-                      );
-                    })}
+                      )}
+                    </div>
+                    <button
+                      onClick={() => handleBetClick(match)}
+                      className={`px-4 py-2 text-sm font-medium rounded-md ${
+                        existingBet
+                          ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
+                          : 'text-white bg-indigo-600 hover:bg-indigo-700'
+                      }`}
+                    >
+                      {existingBet ? 'Modifier' : 'Parier'}
+                    </button>
                   </div>
-                )}
-              </div>
-            ))}
+                </div>
+              );
+            })}
+            {upcomingMatches.length === 0 && (
+              <p className="text-gray-500 text-center py-4">
+                Aucun match à venir
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Matchs passés */}
+      <div className="bg-white shadow rounded-lg">
+        <div className="px-4 py-5 sm:p-6">
+          <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
+            Matchs passés
+          </h3>
+          
+          <div className="space-y-4">
+            {pastMatches.map(match => {
+              const existingBet = Array.isArray(userBets) 
+                ? userBets.find(bet => bet.match.id === match.id)
+                : null;
+
+              return (
+                <div
+                  key={match.id}
+                  className="p-4 border rounded-lg bg-gray-50"
+                >
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <div className="font-medium">
+                        {match.teamA} vs {match.teamB}
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        {new Date(match.dateMatch).toLocaleString()}
+                      </div>
+                      {existingBet && (
+                        <div className="text-sm text-indigo-600 mt-1">
+                          Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
+                          {existingBet.pointsEarned > 0 && (
+                            <span className="ml-2 text-green-600">
+                              (+{existingBet.pointsEarned} points)
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {match.finalScoreA !== null && match.finalScoreB !== null && (
+                        <div className="text-sm font-medium text-gray-900 mt-1">
+                          Score final : {match.finalScoreA} - {match.finalScoreB}
+                        </div>
+                      )}
+                    </div>
+                    {existingBet ? (
+                      <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
+                        Paris placé
+                      </span>
+                    ) : (
+                      <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
+                        Match terminé
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            {pastMatches.length === 0 && (
+              <p className="text-gray-500 text-center py-4">
+                Aucun match passé
+              </p>
+            )}
           </div>
         </div>
       </div>

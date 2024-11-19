@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { User } from '../types/models';
 import { authService } from '../services/auth';
+import { jwtDecode } from 'jwt-decode';
 
 interface AuthState {
   user: User | null;
@@ -8,6 +9,7 @@ interface AuthState {
   setUser: (user: User | null) => void;
   setToken: (token: string | null) => void;
   logout: () => void;
+  initAuth: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -23,7 +25,22 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ token });
   },
   logout: () => {
-    authService.logout();
+    localStorage.removeItem('jwt');
     set({ user: null, token: null });
   },
+  initAuth: () => {
+    const token = localStorage.getItem('jwt');
+    if (token) {
+      try {
+        const decoded = jwtDecode<{ user: User }>(token);
+        if (decoded.user) {
+          set({ user: decoded.user, token });
+        }
+      } catch (error) {
+        console.error('Error decoding JWT:', error);
+        localStorage.removeItem('jwt');
+        set({ user: null, token: null });
+      }
+    }
+  }
 }));

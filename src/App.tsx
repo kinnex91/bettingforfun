@@ -36,7 +36,12 @@ function AuthListener() {
 }
 
 export default function App() {
-  const { user } = useAuthStore();
+  const { user, initAuth } = useAuthStore();
+
+  // Initialiser l'authentification au chargement de l'application
+  useEffect(() => {
+    initAuth();
+  }, [initAuth]);
 
   return (
     <BrowserRouter>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter , Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { HashRouter,BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import AdminLayout from './components/Layout/AdminLayout';
@@ -37,16 +37,38 @@ function AuthListener() {
   return null;
 }
 
-export default function App() {
-  const { user, initAuth } = useAuthStore();
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, isInitialized } = useAuthStore();
+  const location = useLocation();
 
-  // Initialiser l'authentification au chargement de l'application
+  if (!isInitialized) {
+    return <div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+    </div>;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <>{children}</>;
+}
+
+export default function App() {
+  const { initAuth, isInitialized, user } = useAuthStore();
+
   useEffect(() => {
     initAuth();
   }, [initAuth]);
 
+  if (!isInitialized) {
+    return <div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+    </div>;
+  }
+
   return (
-    <HashRouter >
+    <BrowserRouter>
       <AuthListener />
       <ToastContainer
         position="top-right"
@@ -60,15 +82,30 @@ export default function App() {
         pauseOnHover
         theme="light"
       />
+
       <Routes>
         {/* Routes publiques */}
         <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Home />} />
-        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginForm />} />
+        <Route
+          path="/login"
+          element={
+            !isInitialized ? (
+              <div className="flex items-center justify-center min-h-screen">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+              </div>
+            ) : user ? (
+              user.isAdmin ? ( <Navigate to="/admin" />) : ( <Navigate to="/dashboard" />)
+             
+            ) : (
+              <LoginForm />
+            )
+          }
+        />
         <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterForm />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
 
         {/* Routes utilisateur */}
-        <Route path="/dashboard" element={<UserLayout />}>
+        <Route path="/dashboard" element={<ProtectedRoute><UserLayout /></ProtectedRoute>}>
           <Route index element={<UserDashboard />} />
           <Route path="tournaments" element={<UserTournaments />} />
           <Route path="matches" element={<UserMatches />} />
@@ -76,7 +113,7 @@ export default function App() {
         </Route>
 
         {/* Routes admin */}
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/admin/tournaments" replace />} />
           <Route path="tournaments" element={<TournamentsPage />} />
           <Route path="tournaments/new" element={<CreateTournamentPage />} />
@@ -88,6 +125,6 @@ export default function App() {
         {/* Route 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </HashRouter >
+    </BrowserRouter>
   );
 }

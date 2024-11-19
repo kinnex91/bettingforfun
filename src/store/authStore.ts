@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { User } from '../types/models';
-import { authService } from '../services/auth';
 import { jwtDecode } from 'jwt-decode';
+import { toast } from 'react-toastify';
 
 interface AuthState {
   user: User | null;
@@ -27,6 +27,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: () => {
     localStorage.removeItem('jwt');
     set({ user: null, token: null });
+    toast.info('Vous avez été déconnecté.');
   },
   initAuth: () => {
     const token = localStorage.getItem('jwt');
@@ -40,6 +41,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         console.error('Error decoding JWT:', error);
         localStorage.removeItem('jwt');
         set({ user: null, token: null });
+        toast.error('Session invalide. Veuillez vous reconnecter.');
       }
     }
   }

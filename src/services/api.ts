@@ -1,4 +1,5 @@
 import axios, { AxiosError } from 'axios';
+import { toast } from 'react-toastify';
 import { Tournament, Match, Bet, CreateBetRequest, UpdateBetRequest } from '../types/models';
 
 const api = axios.create({
@@ -38,9 +39,19 @@ api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('jwt');
-      // Au lieu de rediriger directement, on déclenche un événement personnalisé
-      window.dispatchEvent(new CustomEvent('unauthorized'));
+      const errorData = error.response.data as any;
+      if (errorData?.message === "Session expired or invalid token") {
+        toast.error('Votre session a expiré. Veuillez vous reconnecter.', {
+          onClose: () => {
+            // Déclencher l'événement unauthorized après que le toast soit fermé
+            window.dispatchEvent(new CustomEvent('unauthorized'));
+          }
+        });
+      } else {
+        // Pour les autres erreurs 401
+        toast.error('Vous devez être connecté pour accéder à cette ressource.');
+        window.dispatchEvent(new CustomEvent('unauthorized'));
+      }
     }
     return Promise.reject(error);
   }
@@ -182,9 +193,7 @@ export const betApi = {
 
   update: async (id: number, data: UpdateBetRequest) => {
     try {
-      const response = await api.patch<Bet>(`/bets/${id}`, {
-        ...data
-      });
+      const response = await api.patch<Bet>(`/bets/${id}`, data);
       return response;
     } catch (error) {
       return handleError(error, 'Update bet error');

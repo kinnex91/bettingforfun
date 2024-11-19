@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import AdminLayout from './components/Layout/AdminLayout';
 import UserLayout from './components/Layout/UserLayout';
 import NotFound from './views/NotFound';
@@ -18,11 +18,29 @@ import UserTournaments from './pages/user/UserTournaments';
 import UserMatches from './pages/user/UserMatches';
 import { useAuthStore } from './store/authStore';
 
+function AuthListener() {
+  const navigate = useNavigate();
+  const { logout } = useAuthStore();
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      logout();
+      navigate('/login');
+    };
+
+    window.addEventListener('unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('unauthorized', handleUnauthorized);
+  }, [navigate, logout]);
+
+  return null;
+}
+
 export default function App() {
   const { user } = useAuthStore();
 
   return (
     <BrowserRouter>
+      <AuthListener />
       <Routes>
         {/* Routes publiques */}
         <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Home />} />

@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { Tournament, Match, Bet } from '../types/models';
+import { Tournament, Match, Bet, CreateBetRequest, UpdateBetRequest } from '../types/models';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
@@ -39,7 +39,8 @@ api.interceptors.response.use(
   (error: AxiosError) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('jwt');
-      window.location.href = '/login';
+      // Au lieu de rediriger directement, on déclenche un événement personnalisé
+      window.dispatchEvent(new CustomEvent('unauthorized'));
     }
     return Promise.reject(error);
   }
@@ -76,7 +77,7 @@ export const tournamentApi = {
 
   update: async (id: number, data: Partial<Tournament>) => {
     try {
-      const response = await api.put<Tournament>(`/tournaments/${id}`, data);
+      const response = await api.patch<Tournament>(`/tournaments/${id}`, data);
       return response;
     } catch (error) {
       return handleError(error, 'Update tournament error');
@@ -124,7 +125,7 @@ export const matchApi = {
 
   update: async (id: number, data: Partial<Match>) => {
     try {
-      const response = await api.put<Match>(`/matches/${id}`, data);
+      const response = await api.patch<Match>(`/matches/${id}`, data);
       return response;
     } catch (error) {
       return handleError(error, 'Update match error');
@@ -170,7 +171,7 @@ export const betApi = {
     }
   },
 
-  create: async (data: Partial<Bet>) => {
+  create: async (data: CreateBetRequest) => {
     try {
       const response = await api.post<Bet>('/bets', data);
       return response;
@@ -179,9 +180,11 @@ export const betApi = {
     }
   },
 
-  update: async (id: number, data: Partial<Bet>) => {
+  update: async (id: number, data: UpdateBetRequest) => {
     try {
-      const response = await api.put<Bet>(`/bets/${id}`, data);
+      const response = await api.patch<Bet>(`/bets/${id}`, {
+        ...data
+      });
       return response;
     } catch (error) {
       return handleError(error, 'Update bet error');

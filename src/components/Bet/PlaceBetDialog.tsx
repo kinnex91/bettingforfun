@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Match, Bet } from '../../types/models';
+import { Match, Bet, CreateBetRequest, UpdateBetRequest } from '../../types/models';
 import { betApi } from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
 
@@ -31,26 +31,22 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
 
     try {
       if (existingBet) {
-        // Pour une modification, on n'envoie que les scores prédits
-        await betApi.update(existingBet.id, {
+        // Pour une modification, on envoie l'ID du pari et les scores prédits
+        const updateData: UpdateBetRequest = {
+          id: existingBet.id,
           predictedScoreA: prediction.predictedScoreA,
           predictedScoreB: prediction.predictedScoreB
-        });
+        };
+        await betApi.update(existingBet.id, updateData);
       } else {
-        // Pour une création, on envoie toutes les données nécessaires
-        await betApi.create({
+        // Pour une création, on envoie l'ID de l'utilisateur et du match avec les scores
+        const createData: CreateBetRequest = {
           predictedScoreA: prediction.predictedScoreA,
           predictedScoreB: prediction.predictedScoreB,
-          isExactScore: false, // Will be calculated by the backend
-          pointsEarned: 0, // Will be calculated by the backend
-          user: {
-            id: user.id
-          },
-          match: {
-            id: match.id,
-            
-          }
-        });
+          userId: user.id,
+          matchId: match.id
+        };
+        await betApi.create(createData);
       }
       
       onSuccess?.();

@@ -7,7 +7,6 @@ export interface Tournament {
   startDate: string | null;
   endDate: string | null;
   status: 'UPCOMING' | 'ONGOING' | 'FINISHED';
-  matchs?: Match[];
 }
 
 export interface Match {
@@ -33,7 +32,20 @@ export interface Bet {
     id: number;
   };
   match: Match;
-  matchId?: number;
+}
+
+// Types pour les requêtes API
+export interface CreateBetRequest {
+  predictedScoreA: number;
+  predictedScoreB: number;
+  userId: number;
+  matchId: number;
+}
+
+export interface UpdateBetRequest {
+  id: number;
+  predictedScoreA: number;
+  predictedScoreB: number;
 }
 
 export interface User {

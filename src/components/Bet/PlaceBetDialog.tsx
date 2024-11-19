@@ -30,24 +30,27 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
     setError(null);
 
     try {
-      const betData: Partial<Bet> = {
-        predictedScoreA: prediction.predictedScoreA,
-        predictedScoreB: prediction.predictedScoreB,
-        isExactScore: false, // Will be calculated by the backend
-        pointsEarned: 0, // Will be calculated by the backend
-        user: {
-          id: user.id
-        },
-        match: {
-          id: match.id,
-          ...match
-        }
-      };
-
       if (existingBet) {
-        await betApi.update(existingBet.id, betData);
+        // Pour une modification, on n'envoie que les scores prédits
+        await betApi.update(existingBet.id, {
+          predictedScoreA: prediction.predictedScoreA,
+          predictedScoreB: prediction.predictedScoreB
+        });
       } else {
-        await betApi.create(betData);
+        // Pour une création, on envoie toutes les données nécessaires
+        await betApi.create({
+          predictedScoreA: prediction.predictedScoreA,
+          predictedScoreB: prediction.predictedScoreB,
+          isExactScore: false, // Will be calculated by the backend
+          pointsEarned: 0, // Will be calculated by the backend
+          user: {
+            id: user.id
+          },
+          match: {
+            id: match.id,
+            
+          }
+        });
       }
       
       onSuccess?.();

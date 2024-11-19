@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Match, Bet, BetPrediction } from '../../types/models';
+import { Match, Bet } from '../../types/models';
 import { betApi } from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
 
@@ -15,9 +15,9 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
   const { user } = useAuthStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [prediction, setPrediction] = useState<BetPrediction>({
-    scoreA: existingBet?.prediction.scoreA || 0,
-    scoreB: existingBet?.prediction.scoreB || 0
+  const [prediction, setPrediction] = useState({
+    predictedScoreA: existingBet?.predictedScoreA || 0,
+    predictedScoreB: existingBet?.predictedScoreB || 0
   });
 
   if (!open) return null;
@@ -31,18 +31,21 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
 
     try {
       const betData: Partial<Bet> = {
-        userId: user.id,
-        matchId: match.id,
-        prediction,
-        status: 'PENDING',
-        createdAt: new Date().toISOString()
+        predictedScoreA: prediction.predictedScoreA,
+        predictedScoreB: prediction.predictedScoreB,
+        isExactScore: false, // Will be calculated by the backend
+        pointsEarned: 0, // Will be calculated by the backend
+        user: {
+          id: user.id
+        },
+        match: {
+          id: match.id,
+          ...match
+        }
       };
 
       if (existingBet) {
-        await betApi.update(existingBet.id, {
-          ...betData,
-          id: existingBet.id
-        });
+        await betApi.update(existingBet.id, betData);
       } else {
         await betApi.create(betData);
       }
@@ -97,8 +100,8 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
                 min="0"
                 required
                 className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                value={prediction.scoreA}
-                onChange={(e) => setPrediction({ ...prediction, scoreA: parseInt(e.target.value) || 0 })}
+                value={prediction.predictedScoreA}
+                onChange={(e) => setPrediction({ ...prediction, predictedScoreA: parseInt(e.target.value) || 0 })}
               />
             </div>
             <div>
@@ -110,8 +113,8 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
                 min="0"
                 required
                 className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                value={prediction.scoreB}
-                onChange={(e) => setPrediction({ ...prediction, scoreB: parseInt(e.target.value) || 0 })}
+                value={prediction.predictedScoreB}
+                onChange={(e) => setPrediction({ ...prediction, predictedScoreB: parseInt(e.target.value) || 0 })}
               />
             </div>
           </div>

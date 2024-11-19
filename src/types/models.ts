@@ -21,23 +21,19 @@ export interface Match {
   dateMatch: string;
   tournament?: Tournament;
   tournamentId?: number;
-  bets?: Bet[];
-}
-
-export interface BetPrediction {
-  scoreA: number;
-  scoreB: number;
 }
 
 export interface Bet {
   id: number;
-  userId: number;
-  matchId: number;
+  predictedScoreA: number;
+  predictedScoreB: number;
+  isExactScore: boolean;
+  pointsEarned: number;
+  user: {
+    id: number;
+  };
   match: Match;
-  prediction: BetPrediction;
-  points?: number;
-  status: 'PENDING' | 'SETTLED';
-  createdAt: string;
+  matchId?: number;
 }
 
 export interface User {

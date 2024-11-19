@@ -11,6 +11,127 @@ interface GroupedMatches {
   isExpanded: boolean;
 }
 
+// Mock data
+const mockTournaments: Tournament[] = [
+  {
+    id: 1,
+    name: 'Ligue 1 2023-2024',
+    tournamentCategory: 'Football',
+    sportCategory: 'Football',
+    tournamentDescription: 'Championnat de France',
+    startDate: '2023-08-01',
+    endDate: '2024-05-30',
+    status: 'ONGOING'
+  },
+  {
+    id: 2,
+    name: 'Champions League 2023-2024',
+    tournamentCategory: 'Football',
+    sportCategory: 'Football',
+    tournamentDescription: 'Coupe d\'Europe',
+    startDate: '2023-09-01',
+    endDate: '2024-06-30',
+    status: 'ONGOING'
+  },
+  {
+    id: 3,
+    name: 'Roland Garros 2026',
+    tournamentCategory: 'Tennis',
+    sportCategory: 'Tennis',
+    tournamentDescription: 'Grand Chelem',
+    startDate: '2026-05-20',
+    endDate: '2026-06-10',
+    status: 'UPCOMING'
+  }
+];
+
+const mockMatches: Match[] = [
+  {
+    id: 1,
+    teamA: 'PSG',
+    teamB: 'Marseille',
+    dateMatch: '2024-03-20T21:00:00',
+    quoteTeamA: 1.8,
+    quoteTeamB: 2.5,
+    finalScoreA: null,
+    finalScoreB: null,
+    tournamentId: 1,
+    tournament: mockTournaments[0]
+  },
+  {
+    id: 2,
+    teamA: 'Lyon',
+    teamB: 'Monaco',
+    dateMatch: '2024-03-21T19:00:00',
+    quoteTeamA: 2.1,
+    quoteTeamB: 1.9,
+    finalScoreA: null,
+    finalScoreB: null,
+    tournamentId: 1,
+    tournament: mockTournaments[0]
+  },
+  {
+    id: 3,
+    teamA: 'Real Madrid',
+    teamB: 'Barcelona',
+    dateMatch: '2025-03-15T20:00:00',
+    quoteTeamA: 1.9,
+    quoteTeamB: 2.2,
+    finalScoreA: null,
+    finalScoreB: null,
+    tournamentId: 2,
+    tournament: mockTournaments[1]
+  },
+  {
+    id: 4,
+    teamA: 'Lille',
+    teamB: 'Lens',
+    dateMatch: '2024-03-22T20:45:00',
+    quoteTeamA: 2.3,
+    quoteTeamB: 2.0,
+    finalScoreA: null,
+    finalScoreB: null,
+    tournamentId: 1,
+    tournament: mockTournaments[0]
+  },
+  {
+    id: 5,
+    teamA: 'Djokovic',
+    teamB: 'Nadal',
+    dateMatch: '2026-12-15T20:00:00',
+    quoteTeamA: 1.7,
+    quoteTeamB: 2.1,
+    finalScoreA: null,
+    finalScoreB: null,
+    tournamentId: 3,
+    tournament: mockTournaments[2]
+  }
+];
+
+// Mock user bets
+const mockUserBets: Bet[] = [
+  {
+    id: 1,
+    predictedScoreA: 2,
+    predictedScoreB: 1,
+    isExactScore: false,
+    pointsEarned: 0,
+    user: { id: 1 },
+    match: mockMatches[1],
+    matchId: 2
+  },
+  {
+    id: 2,
+    predictedScoreA: 3,
+    predictedScoreB: 2,
+    isExactScore: false,
+    pointsEarned: 0,
+    user: { id: 1 },
+    match: mockMatches[4],
+    matchId: 5
+  }
+];
+
 export default function UserDashboard() {
   const { user } = useAuthStore();
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
@@ -22,7 +143,7 @@ export default function UserDashboard() {
 
   // Calculer les points totaux
   const totalPoints = Array.isArray(userBets) 
-    ? userBets.reduce((sum, bet) => sum + (bet.points || 0), 0)
+    ? userBets.reduce((sum, bet) => sum + (bet.pointsEarned || 0), 0)
     : 0;
 
   // Charger les données une seule fois au montage
@@ -32,110 +153,32 @@ export default function UserDashboard() {
       setLoading(true);
       
       try {
-        // Charger les paris de l'utilisateur
-        const response = await betApi.getByUser(user.id);
-        setUserBets(response.data || []);
-
-        // Mock data pour les tournois et matchs (à remplacer par de vrais appels API)
-        const mockTournaments: Tournament[] = [
-          {
-            id: 1,
-            name: 'Ligue 1 2023-2024',
-            tournamentCategory: 'Football',
-            sportCategory: 'Football',
-            tournamentDescription: 'Championnat de France',
-            startDate: '2023-08-01',
-            endDate: '2024-05-30',
-            status: 'ONGOING'
-          },
-          {
-            id: 2,
-            name: 'Champions League 2023-2024',
-            tournamentCategory: 'Football',
-            sportCategory: 'Football',
-            tournamentDescription: 'Coupe d\'Europe',
-            startDate: '2023-09-01',
-            endDate: '2024-06-30',
-            status: 'ONGOING'
-          },
-          {
-            id: 3,
-            name: 'Roland Garros 2026',
-            tournamentCategory: 'Tennis',
-            sportCategory: 'Tennis',
-            tournamentDescription: 'Grand Chelem',
-            startDate: '2026-05-20',
-            endDate: '2026-06-10',
-            status: 'UPCOMING'
-          }
-        ];
-
-        const mockMatches: Match[] = [
-          {
-            id: 1,
-            teamA: 'PSG',
-            teamB: 'Marseille',
-            dateMatch: '2024-03-20T21:00:00',
-            quoteTeamA: 1.8,
-            quoteTeamB: 2.5,
-            finalScoreA: null,
-            finalScoreB: null,
-            tournamentId: 1
-          },
-          {
-            id: 2,
-            teamA: 'Lyon',
-            teamB: 'Monaco',
-            dateMatch: '2024-03-21T19:00:00',
-            quoteTeamA: 2.1,
-            quoteTeamB: 1.9,
-            finalScoreA: null,
-            finalScoreB: null,
-            tournamentId: 1
-          },
-          {
-            id: 3,
-            teamA: 'Real Madrid',
-            teamB: 'Barcelona',
-            dateMatch: '2025-03-15T20:00:00',
-            quoteTeamA: 1.9,
-            quoteTeamB: 2.2,
-            finalScoreA: null,
-            finalScoreB: null,
-            tournamentId: 2
-          },
-          {
-            id: 4,
-            teamA: 'Lille',
-            teamB: 'Lens',
-            dateMatch: '2024-03-22T20:45:00',
-            quoteTeamA: 2.3,
-            quoteTeamB: 2.0,
-            finalScoreA: null,
-            finalScoreB: null,
-            tournamentId: 1
-          },
-          {
-            id: 5,
-            teamA: 'Djokovic',
-            teamB: 'Nadal',
-            dateMatch: '2026-12-15T20:00:00',
-            quoteTeamA: 1.7,
-            quoteTeamB: 2.1,
-            finalScoreA: null,
-            finalScoreB: null,
-            tournamentId: 3
-          }
-        ];
-
-        // Grouper les matchs par tournoi
-        const grouped = mockTournaments.map(tournament => ({
-          tournament,
-          matches: mockMatches.filter(match => match.tournamentId === tournament.id),
-          isExpanded: true
-        }));
-
-        setGroupedMatches(grouped);
+        // En développement, utiliser les données mockées
+        if (import.meta.env.DEV) {
+          setUserBets(mockUserBets);
+          
+          // Grouper les matchs par tournoi
+          const grouped = mockTournaments.map(tournament => ({
+            tournament,
+            matches: mockMatches.filter(match => match.tournamentId === tournament.id),
+            isExpanded: true
+          }));
+          
+          setGroupedMatches(grouped);
+        } else {
+          // En production, appeler l'API
+          const response = await betApi.getByUser(user.id);
+          setUserBets(response.data || []);
+          
+          // TODO: Remplacer par les appels API réels pour les tournois et matchs
+          const grouped = mockTournaments.map(tournament => ({
+            tournament,
+            matches: mockMatches.filter(match => match.tournamentId === tournament.id),
+            isExpanded: true
+          }));
+          
+          setGroupedMatches(grouped);
+        }
       } catch (error) {
         console.error('Error loading dashboard data:', error);
       } finally {
@@ -164,7 +207,7 @@ export default function UserDashboard() {
     }
 
     const existingBet = Array.isArray(userBets) 
-      ? userBets.find(bet => bet.matchId === match.id)
+      ? userBets.find(bet => bet.match.id === match.id)
       : null;
     setExistingBet(existingBet || null);
     setSelectedMatch(match);
@@ -173,9 +216,15 @@ export default function UserDashboard() {
   const handleBetSuccess = () => {
     // Recharger les paris de l'utilisateur
     if (user) {
-      betApi.getByUser(user.id).then(response => {
-        setUserBets(response.data || []);
-      });
+      if (import.meta.env.DEV) {
+        // En développement, simuler le rechargement avec les données mockées
+        setUserBets(mockUserBets);
+      } else {
+        // En production, appeler l'API
+        betApi.getByUser(user.id).then(response => {
+          setUserBets(response.data || []);
+        });
+      }
     }
   };
 
@@ -292,7 +341,7 @@ export default function UserDashboard() {
                               </div>
                               {existingBet && (
                                 <div className="text-sm text-indigo-600 mt-1">
-                                  Votre pari : {existingBet.prediction.teamA} - {existingBet.prediction.teamB}
+                                  Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
                                 </div>
                               )}
                             </div>

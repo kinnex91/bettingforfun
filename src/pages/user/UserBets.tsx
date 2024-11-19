@@ -12,6 +12,7 @@ export default function UserBets() {
   const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
+  const [showMatchSelection, setShowMatchSelection] = useState(false);
 
   const loadBets = async () => {
     if (!user || loading) return;
@@ -40,6 +41,7 @@ export default function UserBets() {
   const handleBetSuccess = () => {
     loadBets();
     setSelectedMatch(null);
+    setShowMatchSelection(false);
   };
 
   const getAvailableMatches = () => {
@@ -65,7 +67,7 @@ export default function UserBets() {
             Rafraîchir
           </button>
           <button
-            onClick={() => setSelectedMatch(null)}
+            onClick={() => setShowMatchSelection(true)}
             className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
           >
             <Plus className="h-5 w-5 mr-2" />
@@ -79,7 +81,7 @@ export default function UserBets() {
         loading={loading}
       />
 
-      {selectedMatch === null && (
+      {showMatchSelection && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-2xl w-full mx-4">
             <h2 className="text-xl font-semibold mb-4">Sélectionner un match</h2>
@@ -130,7 +132,10 @@ export default function UserBets() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right">
                         <button
-                          onClick={() => setSelectedMatch(match)}
+                          onClick={() => {
+                            setSelectedMatch(match);
+                            setShowMatchSelection(false);
+                          }}
                           className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
                         >
                           Parier
@@ -143,7 +148,7 @@ export default function UserBets() {
             </div>
             <div className="mt-4 flex justify-end">
               <button
-                onClick={() => setSelectedMatch(null)}
+                onClick={() => setShowMatchSelection(false)}
                 className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md"
               >
                 Fermer

@@ -39,12 +39,16 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
         };
         await betApi.update(existingBet.id, updateData);
       } else {
-        // Pour une création, on envoie l'ID de l'utilisateur et du match avec les scores
+        // Pour une création, on structure les données selon le format attendu par le backend
         const createData: CreateBetRequest = {
           predictedScoreA: prediction.predictedScoreA,
           predictedScoreB: prediction.predictedScoreB,
-          userId: user.id,
-          matchId: match.id
+          user: {
+            id: user.id
+          },
+          match: {
+            id: match.id
+          }
         };
         await betApi.create(createData);
       }

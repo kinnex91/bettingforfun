@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { HashRouter , Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import AdminLayout from './components/Layout/AdminLayout';
@@ -46,7 +46,7 @@ export default function App() {
   }, [initAuth]);
 
   return (
-    <BrowserRouter>
+    <HashRouter >
       <AuthListener />
       <ToastContainer
         position="top-right"
@@ -88,6 +88,6 @@ export default function App() {
         {/* Route 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter >
   );
 }

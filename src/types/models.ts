@@ -1,3 +1,5 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+
 export interface Tournament {
   id: number;
   name: string;
@@ -18,7 +20,6 @@ export interface Match {
   quoteTeamA: number;
   quoteTeamB: number;
   dateMatch: string;
-  tournament?: Tournament;
   tournamentId?: number;
 }
 
@@ -38,8 +39,12 @@ export interface Bet {
 export interface CreateBetRequest {
   predictedScoreA: number;
   predictedScoreB: number;
-  userId: number;
-  matchId: number;
+  user: {
+    id: number;
+  };
+  match: {
+    id: number;
+  };
 }
 
 export interface UpdateBetRequest {
@@ -47,7 +52,6 @@ export interface UpdateBetRequest {
   predictedScoreA: number;
   predictedScoreB: number;
 }
-
 export interface User {
   id: number;
   username: string | null;

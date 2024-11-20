@@ -13,8 +13,8 @@ export default function UserBets() {
   const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
-  const [showMatchSelection, setShowMatchSelection] = useState(false);
   const [selectedBet, setSelectedBet] = useState<Bet | null>(null);
+  const [showMatchSelection, setShowMatchSelection] = useState(false);
 
   const loadBets = async () => {
     if (!user || loading) return;
@@ -25,7 +25,7 @@ export default function UserBets() {
         matchApi.getAll()
       ]);
       setBets(Array.isArray(betsResponse.data) ? betsResponse.data : []);
-      setMatches(matchesResponse.data || []);
+      setMatches(Array.isArray(matchesResponse.data) ? matchesResponse.data : []);
     } catch (error) {
       console.error('Error loading data:', error);
       setBets([]);
@@ -46,6 +46,16 @@ export default function UserBets() {
     setShowMatchSelection(false);
   };
 
+  const getAvailableMatches = () => {
+    const now = new Date();
+    const userBetMatchIds = new Set(bets.map(bet => bet.match.id));
+    
+    return matches.filter(match => {
+      const matchDate = new Date(match.dateMatch);
+      return matchDate > now && !userBetMatchIds.has(match.id);
+    });
+  };
+
   const handleBetClick = (bet: Bet) => {
     const matchDate = new Date(bet.match.dateMatch);
     const now = new Date();
@@ -59,14 +69,7 @@ export default function UserBets() {
     setSelectedMatch(bet.match);
   };
 
-  const getAvailableMatches = () => {
-    const now = new Date();
-    const userBetMatchIds = new Set(bets.map(bet => bet.match.id));
-    return matches.filter(match => {
-      const matchDate = new Date(match.dateMatch);
-      return matchDate > now && !userBetMatchIds.has(match.id);
-    });
-  };
+  const availableMatches = getAvailableMatches();
 
   return (
     <div className="space-y-6">
@@ -102,65 +105,68 @@ export default function UserBets() {
           <div className="bg-white rounded-lg p-6 max-w-2xl w-full mx-4">
             <h2 className="text-xl font-semibold mb-4">Sélectionner un match</h2>
             <div className="max-h-96 overflow-y-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Match
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Date
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Cotes
-                    </th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {getAvailableMatches().map((match) => (
-                    <tr key={match.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-gray-900">
-                          {match.teamA} vs {match.teamB}
-                        </div>
-                        <div className="text-sm text-gray-500">
-                          {match.tournament?.name}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">
-                          {new Date(match.dateMatch).toLocaleDateString()}
-                        </div>
-                        <div className="text-sm text-gray-500">
-                          {new Date(match.dateMatch).toLocaleTimeString()}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">
-                          {match.teamA}: {match.quoteTeamA.toFixed(2)}
-                        </div>
-                        <div className="text-sm text-gray-900">
-                          {match.teamB}: {match.quoteTeamB.toFixed(2)}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right">
-                        <button
-                          onClick={() => {
-                            setSelectedMatch(match);
-                            setShowMatchSelection(false);
-                          }}
-                          className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
-                        >
-                          Parier
-                        </button>
-                      </td>
+              {availableMatches.length > 0 ? (
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Match
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Cotes
+                      </th>
+                      <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Action
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {availableMatches.map((match) => (
+                      <tr key={match.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-medium text-gray-900">
+                            {match.teamA} vs {match.teamB}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">
+                            {new Date(match.dateMatch).toLocaleDateString()}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {new Date(match.dateMatch).toLocaleTimeString()}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">
+                            {match.teamA}: {match.quoteTeamA.toFixed(2)}
+                          </div>
+                          <div className="text-sm text-gray-900">
+                            {match.teamB}: {match.quoteTeamB.toFixed(2)}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-right">
+                          <button
+                            onClick={() => {
+                              setSelectedMatch(match);
+                              setShowMatchSelection(false);
+                            }}
+                            className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
+                          >
+                            Parier
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="text-center text-gray-500 py-4">
+                  Aucun match disponible pour parier
+                </p>
+              )}
             </div>
             <div className="mt-4 flex justify-end">
               <button

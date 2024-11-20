@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -9,12 +9,17 @@ export default function VerifyEmailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+  const verificationAttempted = useRef(false);
 
   const token = searchParams.get('token');
   const API_BASE_URL = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const verifyEmail = async () => {
+      // Éviter la double vérification
+      if (verificationAttempted.current) return;
+      verificationAttempted.current = true;
+
       if (!token) {
         setError('Token manquant');
         setLoading(false);
@@ -26,9 +31,14 @@ export default function VerifyEmailPage() {
 
         if (response.data.message === 'Email successfully verified') {
           setLoading(false);
+          // Utiliser toast.dismiss() pour s'assurer qu'il n'y a pas de toasts en attente
+          toast.dismiss();
           toast.success(
             'Email vérifié avec succès. Veuillez attendre la validation de votre compte par l\'administrateur.',
-            { autoClose: 5000 }
+            { 
+              autoClose: 5000,
+              toastId: 'verify-email-success' // Identifiant unique pour éviter les doublons
+            }
           );
           setTimeout(() => {
             navigate('/login');
@@ -39,7 +49,11 @@ export default function VerifyEmailPage() {
       } catch (error) {
         setError('Erreur lors de la vérification. Veuillez réessayer.');
         setLoading(false);
-        toast.error('Échec de la vérification de l\'email');
+        // Utiliser toast.dismiss() et un ID unique pour le toast d'erreur
+        toast.dismiss();
+        toast.error('Échec de la vérification de l\'email', {
+          toastId: 'verify-email-error'
+        });
       }
     };
 

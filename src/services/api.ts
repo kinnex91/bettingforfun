@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
-import { Tournament, Match, Bet, CreateBetRequest, UpdateBetRequest } from '../types/models';
+import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest } from '../types/models';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
@@ -14,7 +14,6 @@ const api = axios.create({
 const handleError = (error: unknown, context: string) => {
   if (axios.isAxiosError(error)) {
     const axiosError = error as AxiosError;
-    // Si c'est une 404, retourner un tableau vide au lieu de rejeter
     if (axiosError.response?.status === 404) {
       console.warn(`${context}: Resource not found, returning empty array`);
       return { data: [] };
@@ -43,12 +42,10 @@ api.interceptors.response.use(
       if (errorData?.message === "Session expired or invalid token") {
         toast.error('Votre session a expiré. Veuillez vous reconnecter.', {
           onClose: () => {
-            // Déclencher l'événement unauthorized après que le toast soit fermé
             window.dispatchEvent(new CustomEvent('unauthorized'));
           }
         });
       } else {
-        // Pour les autres erreurs 401
         toast.error('Vous devez être connecté pour accéder à cette ressource.');
         window.dispatchEvent(new CustomEvent('unauthorized'));
       }
@@ -56,6 +53,45 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// User API
+export const userApi = {
+  getAll: async () => {
+    try {
+      const response = await api.get<User[]>('/usersNotStandartRoot/all');
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get users error');
+    }
+  },
+
+  getById: async (id: number) => {
+    try {
+      const response = await api.get<User>(`/usersNotStandartRoot/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get user error');
+    }
+  },
+
+  update: async (id: number, data: Partial<User>) => {
+    try {
+      const response = await api.patch<User>(`/usersNotStandartRoot/${id}`, data);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Update user error');
+    }
+  },
+
+  delete: async (id: number) => {
+    try {
+      const response = await api.delete(`/usersNotStandartRoot/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Delete user error');
+    }
+  }
+};
 
 // Tournament API
 export const tournamentApi = {

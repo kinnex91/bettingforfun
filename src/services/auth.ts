@@ -51,7 +51,8 @@ export const authService = {
         {
           headers: {
             'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*',
+            'X-Custom-Origin': 'http://localhost:15002',
+            'X-Custom-Referer': 'http://localhost:15002/',
           },
           withCredentials: false
         }
@@ -72,8 +73,8 @@ export const authService = {
     message?: string;
   }> => {
     try {
-      const response = await axios.post<RegisterResponse>(
-        `${API_BASE_URL}/auth/register`,
+      const response = await axios.post<LoginResponse>(
+        `${API_BASE_URL}/auth/login`,
         { email, password },
         {
           headers: {
@@ -97,7 +98,7 @@ export const authService = {
   logout: () => {
     try {
       localStorage.removeItem('jwt');
-      //window.location.href = '/login';
+      window.location.href = '/login';
     } catch (error) {
       console.error('Logout error:', error);
     }

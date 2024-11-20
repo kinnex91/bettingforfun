@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Trophy, Calendar, Target, LogOut } from 'lucide-react';
+import { Trophy, Calendar, Target, LogOut, Users } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 
 export default function Sidebar() {
@@ -10,6 +10,7 @@ export default function Sidebar() {
     { to: '/admin/tournaments', icon: Trophy, label: 'Tournois' },
     { to: '/admin/matches', icon: Calendar, label: 'Matchs' },
     { to: '/admin/bets', icon: Target, label: 'Paris' },
+    { to: '/admin/users', icon: Users, label: 'Utilisateurs' }
   ];
 
   return (

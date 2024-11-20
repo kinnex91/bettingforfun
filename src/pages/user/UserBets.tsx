@@ -5,6 +5,7 @@ import { Bet, Match } from '../../types/models';
 import BetDataGrid from '../../components/DataGrid/BetDataGrid';
 import PlaceBetDialog from '../../components/Bet/PlaceBetDialog';
 import { RefreshCw, Plus } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 export default function UserBets() {
   const { user } = useAuthStore();
@@ -13,6 +14,7 @@ export default function UserBets() {
   const [loading, setLoading] = useState(false);
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
   const [showMatchSelection, setShowMatchSelection] = useState(false);
+  const [selectedBet, setSelectedBet] = useState<Bet | null>(null);
 
   const loadBets = async () => {
     if (!user || loading) return;
@@ -33,7 +35,6 @@ export default function UserBets() {
     }
   };
 
-  // Charger les données une seule fois au montage
   useEffect(() => {
     loadBets();
   }, [user]);
@@ -41,7 +42,21 @@ export default function UserBets() {
   const handleBetSuccess = () => {
     loadBets();
     setSelectedMatch(null);
+    setSelectedBet(null);
     setShowMatchSelection(false);
+  };
+
+  const handleBetClick = (bet: Bet) => {
+    const matchDate = new Date(bet.match.dateMatch);
+    const now = new Date();
+
+    if (matchDate < now) {
+      toast.error('Impossible de modifier un pari pour un match déjà commencé');
+      return;
+    }
+
+    setSelectedBet(bet);
+    setSelectedMatch(bet.match);
   };
 
   const getAvailableMatches = () => {
@@ -79,6 +94,7 @@ export default function UserBets() {
       <BetDataGrid 
         bets={bets} 
         loading={loading}
+        onRowClick={handleBetClick}
       />
 
       {showMatchSelection && (
@@ -162,8 +178,12 @@ export default function UserBets() {
         <PlaceBetDialog
           match={selectedMatch}
           open={!!selectedMatch}
-          onClose={() => setSelectedMatch(null)}
+          onClose={() => {
+            setSelectedMatch(null);
+            setSelectedBet(null);
+          }}
           onSuccess={handleBetSuccess}
+          existingBet={selectedBet}
         />
       )}
     </div>

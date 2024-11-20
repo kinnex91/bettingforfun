@@ -1,13 +1,12 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import BetDataGrid from '../../components/DataGrid/BetDataGrid';
 import { useDataGrid } from '../../hooks/useDataGrid';
 import { betApi } from '../../services/api';
 import { Bet } from '../../types/models';
 import { RefreshCw } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 export default function BetsPage() {
-  const navigate = useNavigate();
   const { data, loading, load } = useDataGrid<Bet>({
     fetchData: async () => {
       const response = await betApi.getAll();
@@ -15,10 +14,22 @@ export default function BetsPage() {
     },
   });
 
-  // Charger les données uniquement au montage du composant
+  const [selectedBet, setSelectedBet] = useState<Bet | null>(null);
+
   useEffect(() => {
     load();
-  }, []); // Dépendance vide pour n'exécuter qu'au montage
+  }, []);
+
+  const handleEditBet = async (updatedBet: Bet) => {
+    try {
+      await betApi.update(updatedBet.id, updatedBet);
+      toast.success('Pari mis à jour avec succès');
+      load();
+    } catch (error) {
+      toast.error('Erreur lors de la mise à jour du pari');
+      console.error('Error updating bet:', error);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -36,7 +47,9 @@ export default function BetsPage() {
       <BetDataGrid 
         bets={data} 
         loading={loading}
-        onRowClick={(bet) => navigate(`/admin/bets/${bet.id}`)}
+        onRowClick={(bet) => setSelectedBet(bet)}
+        onEditCommit={handleEditBet}
+        isAdmin
       />
     </div>
   );

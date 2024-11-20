@@ -75,15 +75,31 @@ const columns: GridColDef[] = [
     type: 'singleSelect',
     valueOptions: ['UPCOMING', 'ONGOING', 'FINISHED'],
     editable: true,
-    renderCell: (params) => (
-      <span className={`px-2 py-1 rounded-full text-sm ${
-        params.value === 'ONGOING' ? 'bg-green-100 text-green-800' :
-        params.value === 'UPCOMING' ? 'bg-blue-100 text-blue-800' :
-        'bg-gray-100 text-gray-800'
-      }`}>
-        {params.value}
-      </span>
-    )
+    renderCell: (params) => {
+      const tournament = params.row as Tournament;
+      const now = new Date();
+      const startDate = tournament.startDate ? new Date(tournament.startDate) : null;
+      const endDate = tournament.endDate ? new Date(tournament.endDate) : null;
+
+      let displayStatus = 'À venir';
+      let colorClass = 'bg-blue-100 text-blue-800';
+
+      if (startDate && endDate) {
+        if (now > endDate) {
+          displayStatus = 'Terminé';
+          colorClass = 'bg-gray-100 text-gray-800';
+        } else if (now >= startDate && now <= endDate) {
+          displayStatus = 'En cours';
+          colorClass = 'bg-green-100 text-green-800';
+        }
+      }
+
+      return (
+        <span className={`px-3 py-1 rounded-full text-sm font-medium ${colorClass}`}>
+          {displayStatus}
+        </span>
+      );
+    }
   }
 ];
 
@@ -102,7 +118,6 @@ export default function TournamentDataGrid({
   onEditCommit,
   isAdmin = false 
 }: Props) {
-  // Fonction pour générer un ID unique si nécessaire
   const getRowId = (row: GridRowModel) => {
     return row.id || `tournament-${Math.random().toString(36).substr(2, 9)}`;
   };

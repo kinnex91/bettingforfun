@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TournamentDataGrid from '../../components/DataGrid/TournamentDataGrid';
+import EditTournamentDialog from '../../components/Tournament/EditTournamentDialog';
 import { useDataGrid } from '../../hooks/useDataGrid';
 import { tournamentApi } from '../../services/api';
 import { Tournament } from '../../types/models';
 import { Plus, RefreshCw } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 export default function TournamentsPage() {
   const navigate = useNavigate();
@@ -20,10 +22,24 @@ export default function TournamentsPage() {
     },
   });
 
-  // Charger les données uniquement au montage du composant
+  const [selectedTournament, setSelectedTournament] = useState<Tournament | null>(null);
+
   useEffect(() => {
     load();
-  }, []); // Dépendance vide pour n'exécuter qu'au montage
+  }, []);
+
+  const handleEditTournament = async (updatedTournament: Tournament) => {
+    try {
+      await tournamentApi.update(updatedTournament.id, updatedTournament);
+      toast.success('Tournoi mis à jour avec succès');
+      setSelectedTournament(null);
+      load(); // Recharger la liste
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Erreur lors de la mise à jour du tournoi';
+      toast.error(errorMessage);
+      console.error('Error updating tournament:', error);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -71,8 +87,18 @@ export default function TournamentsPage() {
       <TournamentDataGrid 
         tournaments={data} 
         loading={loading}
-        onRowClick={(tournament) => navigate(`/admin/tournaments/${tournament.id}`)}
+        onRowClick={(tournament) => setSelectedTournament(tournament)}
+        isAdmin
       />
+
+      {selectedTournament && (
+        <EditTournamentDialog
+          tournament={selectedTournament}
+          open={!!selectedTournament}
+          onClose={() => setSelectedTournament(null)}
+          onSave={handleEditTournament}
+        />
+      )}
     </div>
   );
 }

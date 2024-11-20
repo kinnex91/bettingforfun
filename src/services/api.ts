@@ -10,21 +10,17 @@ const api = axios.create({
   },
 });
 
-// Fonction utilitaire pour gérer les erreurs
 const handleError = (error: unknown, context: string) => {
-  if (axios.isAxiosError(error)) {
-    const axiosError = error as AxiosError;
-    if (axiosError.response?.status === 404) {
-      console.warn(`${context}: Resource not found, returning empty array`);
-      return { data: [] };
-    }
+  const axiosError = error as AxiosError<{ message: string; error: string }>;
+  if (axiosError.response?.data) {
+    console.error(`${context}:`, axiosError.response.data);
+    return Promise.reject(new Error(axiosError.response.data.message || 'Une erreur est survenue'));
   }
   const message = error instanceof Error ? error.message : 'Une erreur est survenue';
   console.error(`${context}:`, message);
   return Promise.reject(new Error(message));
 };
 
-// Add request interceptor to handle auth
 api.interceptors.request.use((config) => {
   const jwt = localStorage.getItem('jwt');
   if (jwt) {
@@ -33,18 +29,14 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Add response interceptor to handle errors
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
       const errorData = error.response.data as any;
       if (errorData?.message === "Session expired or invalid token") {
-        toast.error('Votre session a expiré. Veuillez vous reconnecter.', {
-          onClose: () => {
-            window.dispatchEvent(new CustomEvent('unauthorized'));
-          }
-        });
+        toast.error('Votre session a expiré. Veuillez vous reconnecter.');
+        window.dispatchEvent(new CustomEvent('unauthorized'));
       } else {
         toast.error('Vous devez être connecté pour accéder à cette ressource.');
         window.dispatchEvent(new CustomEvent('unauthorized'));

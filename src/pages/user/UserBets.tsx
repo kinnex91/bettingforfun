@@ -16,7 +16,7 @@ export default function UserBets() {
   const [selectedBet, setSelectedBet] = useState<Bet | null>(null);
   const [showMatchSelection, setShowMatchSelection] = useState(false);
 
-  const loadBets = async () => {
+  const loadData = async () => {
     if (!user || loading) return;
     setLoading(true);
     try {
@@ -36,11 +36,11 @@ export default function UserBets() {
   };
 
   useEffect(() => {
-    loadBets();
+    loadData();
   }, [user]);
 
   const handleBetSuccess = () => {
-    loadBets();
+    loadData();
     setSelectedMatch(null);
     setSelectedBet(null);
     setShowMatchSelection(false);
@@ -48,15 +48,18 @@ export default function UserBets() {
 
   const getAvailableMatches = () => {
     const now = new Date();
-    const userBetMatchIds = new Set(bets.map(bet => bet.match.id));
-    
+    const userBetMatchIds = new Set(bets.map(bet => bet.match?.id));
+
     return matches.filter(match => {
+      if (!match.dateMatch) return false;
       const matchDate = new Date(match.dateMatch);
       return matchDate > now && !userBetMatchIds.has(match.id);
     });
   };
 
   const handleBetClick = (bet: Bet) => {
+    if (!bet.match?.dateMatch) return;
+    
     const matchDate = new Date(bet.match.dateMatch);
     const now = new Date();
 
@@ -77,7 +80,7 @@ export default function UserBets() {
         <h1 className="text-2xl font-semibold text-gray-900">Mes Paris</h1>
         <div className="flex gap-2">
           <button
-            onClick={loadBets}
+            onClick={loadData}
             disabled={loading}
             className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
           >

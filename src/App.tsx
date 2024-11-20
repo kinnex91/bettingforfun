@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter,BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import AdminLayout from './components/Layout/AdminLayout';
@@ -8,6 +8,7 @@ import NotFound from './views/NotFound';
 import Unauthorized from './views/Unauthorized';
 import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
+import VerifyEmailPage from './pages/VerifyEmailPage';
 import Home from './pages/Home';
 import TournamentsPage from './pages/admin/TournamentsPage';
 import CreateTournamentPage from './pages/admin/CreateTournamentPage';
@@ -100,8 +101,8 @@ export default function App() {
               <LoginForm />
             )
           }
-        />
-        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterForm />} />
+        />        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterForm />} />
+        <Route path="/verifyEmail" element={<VerifyEmailPage />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
 
         {/* Routes utilisateur */}

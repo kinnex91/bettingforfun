@@ -14,6 +14,8 @@ import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
 import Home from './pages/Home';
 import VerifyEmailPage from './pages/VerifyEmailPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
 
 // Pages admin
 import TournamentsPage from './pages/admin/TournamentsPage';
@@ -77,6 +79,8 @@ export default function App() {
         
         <Route path="/verifyEmail" element={<VerifyEmailPage />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsOfServicePage />} />
 
         {/* Routes utilisateur */}
         <Route path="/dashboard" element={

@@ -68,6 +68,34 @@ export const authService = {
     }
   },
 
+  loginWithGoogle: async (credential: string): Promise<{
+    user: User;
+    jwt: string;
+    message?: string;
+  }> => {
+    try {
+      const response = await axios.post<LoginResponse>(
+        `${API_BASE_URL}/auth/google`,
+        { credential },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+          },
+          withCredentials: false
+        }
+      );
+
+      const { jwt, user } = response.data;
+      localStorage.setItem('jwt', jwt);
+
+      return { user, jwt, message: response.data.message };
+    } catch (error) {
+      const authError = handleAuthError(error);
+      throw new Error(authError.message);
+    }
+  },
+
   register: async (email: string, password: string): Promise<{
     user: User;
     message?: string;
@@ -79,7 +107,7 @@ export const authService = {
         {
           headers: {
             'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Origin': '*',
           },
           withCredentials: false
         }

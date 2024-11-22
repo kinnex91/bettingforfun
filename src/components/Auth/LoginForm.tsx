@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { LogIn } from 'lucide-react';
 import { authService } from '../../services/auth';
+import { GoogleLogin } from '@react-oauth/google';
+import { toast } from 'react-toastify';
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');
@@ -24,7 +26,7 @@ export default function LoginForm() {
         setToken(result.jwt);
         setUser(result.user);
         
-        if (result.user.role === 1) {
+        if (result.user.isAdmin) {
           navigate('/admin/tournaments');
         } else {
           navigate('/dashboard');
@@ -36,6 +38,26 @@ export default function LoginForm() {
       setError(err instanceof Error ? err.message : 'Erreur de connexion');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse: any) => {
+    try {
+      const result = await authService.loginWithGoogle(credentialResponse.credential);
+      
+      if (result.jwt && result.user) {
+        setToken(result.jwt);
+        setUser(result.user);
+        
+        if (result.user.isAdmin) {
+          navigate('/admin/tournaments');
+        } else {
+          navigate('/dashboard');
+        }
+      }
+    } catch (error) {
+      toast.error('Échec de la connexion avec Google');
+      console.error('Google login error:', error);
     }
   };
 
@@ -92,14 +114,39 @@ export default function LoginForm() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
-          >
-            {loading ? 'Connexion...' : 'Se connecter'}
-          </button>
+          <div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+            >
+              {loading ? 'Connexion...' : 'Se connecter'}
+            </button>
+          </div>
         </form>
+
+        <div className="mt-6">
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-300" />
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-2 bg-white text-gray-500">Ou continuer avec</span>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <div className="flex justify-center">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => {
+                  toast.error('Échec de la connexion avec Google');
+                }}
+                useOneTap
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

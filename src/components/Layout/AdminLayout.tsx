@@ -10,7 +10,6 @@ export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Redirection si non connecté ou non admin
   if (!user || !user.isAdmin) {
     return <Navigate to="/unauthorized" replace />;
   }
@@ -45,14 +44,14 @@ export default function AdminLayout() {
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
               >
                 <Users className="h-5 w-5 md:mr-2" />
-                <span className="hidden md:inline">Vue Utilisateur</span>
+                <span className="hidden md:inline">User View</span>
               </button>
               <button
                 onClick={logout}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-600 hover:bg-red-50"
               >
                 <LogOut className="h-5 w-5 md:mr-2" />
-                <span className="hidden md:inline">Déconnexion</span>
+                <span className="hidden md:inline">Logout</span>
               </button>
             </div>
           </div>

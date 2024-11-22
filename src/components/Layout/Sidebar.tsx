@@ -7,10 +7,10 @@ export default function Sidebar() {
   const { logout } = useAuthStore();
 
   const links = [
-    { to: '/admin/tournaments', icon: Trophy, label: 'Tournois' },
-    { to: '/admin/matches', icon: Calendar, label: 'Matchs' },
-    { to: '/admin/bets', icon: Target, label: 'Paris' },
-    { to: '/admin/users', icon: Users, label: 'Utilisateurs' }
+    { to: '/admin/tournaments', icon: Trophy, label: 'Tournaments' },
+    { to: '/admin/matches', icon: Calendar, label: 'Matches' },
+    { to: '/admin/bets', icon: Target, label: 'Bets' },
+    { to: '/admin/users', icon: Users, label: 'Users' }
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function Sidebar() {
           className="flex items-center px-2 py-2 text-sm font-medium text-red-600 hover:bg-red-50 w-full rounded-md"
         >
           <LogOut className="mr-3 h-5 w-5" />
-          Déconnexion
+          Logout
         </button>
       </div>
     </div>

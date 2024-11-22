@@ -18,28 +18,28 @@ const columns: GridColDef[] = [
   },
   {
     field: 'tournament',
-    headerName: 'Tournoi',
+    headerName: 'Tournament',
     flex: 1,
     minWidth: 180,
     valueGetter: (params: GridValueGetterParams) => params.row.tournament?.name || '-',
   },
   { 
     field: 'teamA', 
-    headerName: 'Équipe A', 
+    headerName: 'Team A', 
     flex: 1,
     minWidth: 180,
     editable: true
   },
   { 
     field: 'teamB', 
-    headerName: 'Équipe B', 
+    headerName: 'Team B', 
     flex: 1,
     minWidth: 180,
     editable: true
   },
   {
     field: 'dateMatch',
-    headerName: 'Date du match',
+    headerName: 'Match Date',
     flex: 1,
     minWidth: 180,
     type: 'dateTime',
@@ -49,7 +49,7 @@ const columns: GridColDef[] = [
   },
   {
     field: 'quoteTeamA',
-    headerName: 'Cote A',
+    headerName: 'Odds A',
     type: 'number',
     width: 110,
     editable: true,
@@ -57,7 +57,7 @@ const columns: GridColDef[] = [
   },
   {
     field: 'quoteTeamB',
-    headerName: 'Cote B',
+    headerName: 'Odds B',
     type: 'number',
     width: 110,
     editable: true,
@@ -72,7 +72,7 @@ const columns: GridColDef[] = [
     renderCell: (params) => {
       const match = params.row;
       if (match.finalScoreA === null || match.finalScoreB === null) {
-        return <span className="text-gray-500">Non joué</span>;
+        return <span className="text-gray-500">Not played</span>;
       }
       return (
         <span className="font-medium">
@@ -83,7 +83,7 @@ const columns: GridColDef[] = [
   },
   {
     field: 'status',
-    headerName: 'Statut',
+    headerName: 'Status',
     flex: 1,
     minWidth: 130,
     editable: false,
@@ -92,14 +92,14 @@ const columns: GridColDef[] = [
       const matchDate = new Date(match.dateMatch);
       const now = new Date();
       
-      let status = 'À VENIR';
+      let status = 'UPCOMING';
       let colorClass = 'bg-blue-100 text-blue-800';
       
       if (match.finalScoreA !== null) {
-        status = 'TERMINÉ';
+        status = 'FINISHED';
         colorClass = 'bg-green-100 text-green-800';
       } else if (matchDate < now) {
-        status = 'EN COURS';
+        status = 'IN PROGRESS';
         colorClass = 'bg-yellow-100 text-yellow-800';
       }
       
@@ -127,7 +127,6 @@ export default function MatchDataGrid({
   onEditCommit,
   isAdmin = false 
 }: Props) {
-  // Fonction pour générer un ID unique si nécessaire
   const getRowId = (row: GridRowModel) => {
     return row.id || `match-${Math.random().toString(36).substr(2, 9)}`;
   };

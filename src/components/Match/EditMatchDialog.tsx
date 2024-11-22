@@ -42,7 +42,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-2xl mx-4">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Modifier le match</h2>
+          <h2 className="text-xl font-semibold">Edit Match</h2>
           <button
             onClick={onClose}
             className="p-1 hover:bg-gray-100 rounded-full"
@@ -55,7 +55,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="tournamentId" className="block text-sm font-medium text-gray-700">
-                Tournoi
+                Tournament
               </label>
               <select
                 id="tournamentId"
@@ -63,7 +63,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 value={formData.tournamentId || ''}
                 onChange={(e) => setFormData({ ...formData, tournamentId: Number(e.target.value) })}
               >
-                <option value="">Sélectionner un tournoi</option>
+                <option value="">Select a tournament</option>
                 {tournaments.map((tournament) => (
                   <option key={tournament.id} value={tournament.id}>
                     {tournament.name}
@@ -74,7 +74,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="teamA" className="block text-sm font-medium text-gray-700">
-                Équipe A *
+                Team A *
               </label>
               <input
                 type="text"
@@ -88,7 +88,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="teamB" className="block text-sm font-medium text-gray-700">
-                Équipe B *
+                Team B *
               </label>
               <input
                 type="text"
@@ -102,7 +102,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div className="sm:col-span-2">
               <label htmlFor="dateMatch" className="block text-sm font-medium text-gray-700">
-                Date et heure du match *
+                Match Date and Time *
               </label>
               <input
                 type="datetime-local"
@@ -116,7 +116,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="quoteTeamA" className="block text-sm font-medium text-gray-700">
-                Cote Équipe A *
+                Team A Odds *
               </label>
               <input
                 type="number"
@@ -132,7 +132,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="quoteTeamB" className="block text-sm font-medium text-gray-700">
-                Cote Équipe B *
+                Team B Odds *
               </label>
               <input
                 type="number"
@@ -148,7 +148,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="finalScoreA" className="block text-sm font-medium text-gray-700">
-                Score Final Équipe A
+                Team A Final Score
               </label>
               <input
                 type="number"
@@ -162,7 +162,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
             <div>
               <label htmlFor="finalScoreB" className="block text-sm font-medium text-gray-700">
-                Score Final Équipe B
+                Team B Final Score
               </label>
               <input
                 type="number"
@@ -181,13 +181,13 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               onClick={onClose}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md"
             >
-              Annuler
+              Cancel
             </button>
             <button
               type="submit"
               className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md"
             >
-              Enregistrer
+              Save
             </button>
           </div>
         </form>

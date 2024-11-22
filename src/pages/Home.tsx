@@ -20,10 +20,10 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl lg:text-6xl">
-            Pronostics Sportifs
+            Sports Betting
           </h1>
           <p className="mt-6 max-w-3xl text-xl text-indigo-100">
-            Participez aux compétitions, faites vos pronostics et gagnez des points !
+            Join competitions, place your bets, and earn points!
           </p>
           {!user && (
             <div className="mt-10 space-x-4">
@@ -31,13 +31,13 @@ export default function Home() {
                 to="/login"
                 className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50"
               >
-                Se connecter
+                Login
               </Link>
               <Link
                 to="/register"
                 className="inline-flex items-center px-6 py-3 border border-white text-base font-medium rounded-md text-white hover:bg-indigo-500"
               >
-                S'inscrire
+                Register
               </Link>
             </div>
           )}
@@ -58,10 +58,10 @@ export default function Home() {
                   <div className="ml-5 w-0 flex-1">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Tournois
+                        Tournaments
                       </dt>
                       <dd className="text-lg font-medium text-gray-900">
-                        Participez à différents tournois
+                        Join different tournaments
                       </dd>
                     </dl>
                   </div>
@@ -79,10 +79,10 @@ export default function Home() {
                   <div className="ml-5 w-0 flex-1">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Matchs
+                        Matches
                       </dt>
                       <dd className="text-lg font-medium text-gray-900">
-                        Pronostiquez sur les matchs
+                        Bet on matches
                       </dd>
                     </dl>
                   </div>
@@ -100,10 +100,10 @@ export default function Home() {
                   <div className="ml-5 w-0 flex-1">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Classement
+                        Leaderboard
                       </dt>
                       <dd className="text-lg font-medium text-gray-900">
-                        Comparez vos performances
+                        Compare your performance
                       </dd>
                     </dl>
                   </div>
@@ -121,13 +121,13 @@ export default function Home() {
             onClick={() => navigate('/privacy')}
             className="text-sm text-gray-600 hover:text-indigo-600"
           >
-            Politique de confidentialité
+            Privacy Policy
           </button>
           <button
             onClick={() => navigate('/terms')}
             className="text-sm text-gray-600 hover:text-indigo-600"
           >
-            Conditions d'utilisation
+            Terms of Service
           </button>
         </div>
       </div>

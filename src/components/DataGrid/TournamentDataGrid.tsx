@@ -18,14 +18,14 @@ const columns: GridColDef[] = [
   },
   { 
     field: 'name', 
-    headerName: 'Nom', 
+    headerName: 'Name', 
     flex: 1,
     minWidth: 200,
     editable: true
   },
   {
     field: 'tournamentCategory',
-    headerName: 'Catégorie',
+    headerName: 'Category',
     flex: 1,
     minWidth: 150,
     editable: true,
@@ -49,7 +49,7 @@ const columns: GridColDef[] = [
   },
   { 
     field: 'startDate', 
-    headerName: 'Date de début', 
+    headerName: 'Start Date', 
     flex: 1,
     minWidth: 150,
     type: 'date',
@@ -59,7 +59,7 @@ const columns: GridColDef[] = [
   },
   { 
     field: 'endDate', 
-    headerName: 'Date de fin', 
+    headerName: 'End Date', 
     flex: 1,
     minWidth: 150,
     type: 'date',
@@ -69,7 +69,7 @@ const columns: GridColDef[] = [
   },
   { 
     field: 'status',
-    headerName: 'Statut',
+    headerName: 'Status',
     flex: 1,
     minWidth: 130,
     type: 'singleSelect',
@@ -81,15 +81,15 @@ const columns: GridColDef[] = [
       const startDate = tournament.startDate ? new Date(tournament.startDate) : null;
       const endDate = tournament.endDate ? new Date(tournament.endDate) : null;
 
-      let displayStatus = 'À venir';
+      let displayStatus = 'Upcoming';
       let colorClass = 'bg-blue-100 text-blue-800';
 
       if (startDate && endDate) {
         if (now > endDate) {
-          displayStatus = 'Terminé';
+          displayStatus = 'Finished';
           colorClass = 'bg-gray-100 text-gray-800';
         } else if (now >= startDate && now <= endDate) {
-          displayStatus = 'En cours';
+          displayStatus = 'In Progress';
           colorClass = 'bg-green-100 text-green-800';
         }
       }

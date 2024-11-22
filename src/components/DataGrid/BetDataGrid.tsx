@@ -18,7 +18,7 @@ const columns: GridColDef[] = [
   },
   {
     field: 'userEmail',
-    headerName: 'Utilisateur',
+    headerName: 'User',
     flex: 1,
     minWidth: 100,
     valueGetter: (params) => params.row.user?.email || '-',
@@ -35,7 +35,7 @@ const columns: GridColDef[] = [
   },
   {
     field: 'prediction',
-    headerName: 'Pronostic',
+    headerName: 'Prediction',
     flex: 1,
     minWidth: 150,
     renderCell: (params) => {
@@ -59,20 +59,20 @@ const columns: GridColDef[] = [
   },
   {
     field: 'isExactScore',
-    headerName: 'Score Exact',
+    headerName: 'Exact Score',
     flex: 1,
     minWidth: 130,
     renderCell: (params) => (
       <span className={`px-2 py-1 rounded-full text-sm ${
         params.value ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
       }`}>
-        {params.value ? 'Oui' : 'Non'}
+        {params.value ? 'Yes' : 'No'}
       </span>
     )
   },
   {
     field: 'match.dateMatch',
-    headerName: 'Date du match',
+    headerName: 'Match Date',
     flex: 1,
     minWidth: 180,
     valueGetter: (params: GridValueGetterParams) => 

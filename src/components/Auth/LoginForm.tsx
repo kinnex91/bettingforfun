@@ -32,10 +32,10 @@ export default function LoginForm() {
           navigate('/dashboard');
         }
       } else {
-        throw new Error('Réponse invalide du serveur');
+        throw new Error('Invalid server response');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur de connexion');
+      setError(err instanceof Error ? err.message : 'Login error');
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ export default function LoginForm() {
         }
       }
     } catch (error) {
-      toast.error('Échec de la connexion avec Google');
+      toast.error('Google login failed');
       console.error('Google login error:', error);
     }
   };
@@ -69,7 +69,7 @@ export default function LoginForm() {
             <LogIn className="h-6 w-6 text-indigo-600" />
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Connexion
+            Login
           </h2>
         </div>
 
@@ -95,7 +95,7 @@ export default function LoginForm() {
                 type="email"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Adresse email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
@@ -106,7 +106,7 @@ export default function LoginForm() {
                 type="password"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Mot de passe"
+                placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
@@ -120,7 +120,7 @@ export default function LoginForm() {
               disabled={loading}
               className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
-              {loading ? 'Connexion...' : 'Se connecter'}
+              {loading ? 'Logging in...' : 'Login'}
             </button>
           </div>
         </form>
@@ -131,7 +131,7 @@ export default function LoginForm() {
               <div className="w-full border-t border-gray-300" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Ou continuer avec</span>
+              <span className="px-2 bg-white text-gray-500">Or continue with</span>
             </div>
           </div>
 
@@ -140,7 +140,7 @@ export default function LoginForm() {
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={() => {
-                  toast.error('Échec de la connexion avec Google');
+                  toast.error('Google login failed');
                 }}
                 useOneTap
               />

@@ -33,7 +33,7 @@ export default function UserLayout() {
                 <Menu className="h-6 w-6" />
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
-                <h1 className="text-lg font-bold md:text-xl">Pronostics</h1>
+                <h1 className="text-lg font-bold md:text-xl">Sports Betting</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export default function UserLayout() {
                   className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
                 >
                   <Shield className="h-5 w-5 md:mr-2" />
-                  <span className="hidden md:inline">Vue Admin</span>
+                  <span className="hidden md:inline">Admin View</span>
                 </button>
               )}
               <button
@@ -51,7 +51,7 @@ export default function UserLayout() {
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-600 hover:bg-red-50"
               >
                 <LogOut className="h-5 w-5 md:mr-2" />
-                <span className="hidden md:inline">Déconnexion</span>
+                <span className="hidden md:inline">Logout</span>
               </button>
             </div>
           </div>

@@ -20,14 +20,14 @@ export default function CreateTournamentPage() {
 
   const validateForm = () => {
     if (!formData.name?.trim()) {
-      setError('Le nom du tournoi est requis');
+      setError('Tournament name is required');
       return false;
     }
     if (formData.startDate && formData.endDate) {
       const start = new Date(formData.startDate);
       const end = new Date(formData.endDate);
       if (start > end) {
-        setError('La date de début doit être antérieure à la date de fin');
+        setError('Start date must be before end date');
         return false;
       }
     }
@@ -56,12 +56,12 @@ export default function CreateTournamentPage() {
       if (response?.data) {
         navigate('/admin/tournaments');
       } else {
-        throw new Error('La création du tournoi a échoué');
+        throw new Error('Tournament creation failed');
       }
     } catch (err) {
       const errorMessage = err instanceof Error 
         ? err.message 
-        : 'Une erreur est survenue lors de la création du tournoi';
+        : 'An error occurred while creating the tournament';
       
       setError(errorMessage);
       console.error('Error creating tournament:', err);
@@ -73,13 +73,13 @@ export default function CreateTournamentPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-semibold text-gray-900">Créer un nouveau tournoi</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Create New Tournament</h1>
         <button
           onClick={() => navigate('/admin/tournaments')}
           className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
         >
           <ArrowLeft className="h-5 w-5 mr-2" />
-          Retour
+          Back
         </button>
       </div>
 
@@ -103,7 +103,7 @@ export default function CreateTournamentPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-                Nom du tournoi *
+                Tournament Name *
               </label>
               <input
                 type="text"
@@ -117,7 +117,7 @@ export default function CreateTournamentPage() {
 
             <div>
               <label htmlFor="tournamentCategory" className="block text-sm font-medium text-gray-700">
-                Catégorie du tournoi
+                Tournament Category
               </label>
               <input
                 type="text"
@@ -130,7 +130,7 @@ export default function CreateTournamentPage() {
 
             <div>
               <label htmlFor="sportCategory" className="block text-sm font-medium text-gray-700">
-                Catégorie de sport
+                Sport Category
               </label>
               <input
                 type="text"
@@ -156,7 +156,7 @@ export default function CreateTournamentPage() {
 
             <div>
               <label htmlFor="startDate" className="block text-sm font-medium text-gray-700">
-                Date de début
+                Start Date
               </label>
               <input
                 type="date"
@@ -169,7 +169,7 @@ export default function CreateTournamentPage() {
 
             <div>
               <label htmlFor="endDate" className="block text-sm font-medium text-gray-700">
-                Date de fin
+                End Date
               </label>
               <input
                 type="date"
@@ -182,7 +182,7 @@ export default function CreateTournamentPage() {
 
             <div className="sm:col-span-2">
               <label htmlFor="status" className="block text-sm font-medium text-gray-700">
-                Statut
+                Status
               </label>
               <select
                 id="status"
@@ -190,9 +190,9 @@ export default function CreateTournamentPage() {
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as Tournament['status'] })}
               >
-                <option value="UPCOMING">À venir</option>
-                <option value="ONGOING">En cours</option>
-                <option value="FINISHED">Terminé</option>
+                <option value="UPCOMING">Upcoming</option>
+                <option value="ONGOING">In Progress</option>
+                <option value="FINISHED">Finished</option>
               </select>
             </div>
           </div>
@@ -204,7 +204,7 @@ export default function CreateTournamentPage() {
               className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
               <Save className="h-5 w-5 mr-2" />
-              {loading ? 'Création...' : 'Créer le tournoi'}
+              {loading ? 'Creating...' : 'Create Tournament'}
             </button>
           </div>
         </form>

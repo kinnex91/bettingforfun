@@ -47,7 +47,7 @@ export default function MatchesPage() {
             className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
           >
             <RefreshCw className={`h-5 w-5 mr-2 ${loading ? 'animate-spin' : ''}`} />
-            Rafraîchir
+            Refresh
           </button>
           <button
             onClick={() => navigate('/admin/matches/new')}

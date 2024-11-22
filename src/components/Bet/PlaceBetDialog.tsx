@@ -26,7 +26,6 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
     e.preventDefault();
     if (!user) return;
 
-    // Convert empty strings to numbers for submission
     const scoreA = prediction.predictedScoreA === '' ? 0 : Number(prediction.predictedScoreA);
     const scoreB = prediction.predictedScoreB === '' ? 0 : Number(prediction.predictedScoreB);
 
@@ -58,7 +57,7 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
       onSuccess?.();
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue');
+      setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
       setLoading(false);
     }
@@ -68,7 +67,7 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <h2 className="text-xl font-semibold mb-4">
-          {existingBet ? 'Modifier le pari' : 'Placer un pari'}
+          {existingBet ? 'Edit Bet' : 'Place Bet'}
         </h2>
 
         <div className="mb-6">
@@ -80,10 +79,10 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
           </div>
           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
             <div>
-              Cote {match.teamA}: {match.quoteTeamA.toFixed(2)}
+              Odds {match.teamA}: {match.quoteTeamA.toFixed(2)}
             </div>
             <div>
-              Cote {match.teamB}: {match.quoteTeamB.toFixed(2)}
+              Odds {match.teamB}: {match.quoteTeamB.toFixed(2)}
             </div>
           </div>
         </div>
@@ -130,14 +129,14 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
               onClick={onClose}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md"
             >
-              Annuler
+              Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
               className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50"
             >
-              {loading ? 'Validation...' : existingBet ? 'Modifier' : 'Valider'}
+              {loading ? 'Processing...' : existingBet ? 'Update' : 'Submit'}
             </button>
           </div>
         </form>

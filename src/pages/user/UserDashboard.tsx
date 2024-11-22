@@ -14,19 +14,16 @@ export default function UserDashboard() {
   const [showErrorDialog, setShowErrorDialog] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Calculer les points totaux
   const totalPoints = Array.isArray(userBets) 
     ? userBets.reduce((sum, bet) => sum + (bet.pointsEarned || 0), 0)
     : 0;
 
-  // Charger les données une seule fois au montage
   useEffect(() => {
     const loadData = async () => {
       if (loading || !user) return;
       setLoading(true);
       
       try {
-        // Charger les paris de l'utilisateur et les matchs
         const [betsResponse, matchesResponse] = await Promise.all([
           betApi.getByUser(user.id),
           matchApi.getAll()
@@ -61,7 +58,6 @@ export default function UserDashboard() {
   };
 
   const handleBetSuccess = () => {
-    // Recharger les paris de l'utilisateur
     if (user) {
       betApi.getByUser(user.id).then(response => {
         setUserBets(response.data || []);
@@ -69,7 +65,6 @@ export default function UserDashboard() {
     }
   };
 
-  // Trier et filtrer les matchs
   const now = new Date();
   const { upcomingMatches, pastMatches } = matches.reduce((acc, match) => {
     const matchDate = new Date(match.dateMatch);
@@ -84,7 +79,6 @@ export default function UserDashboard() {
     pastMatches: [] as Match[] 
   });
 
-  // Trier les matchs
   upcomingMatches.sort((a, b) => new Date(a.dateMatch).getTime() - new Date(b.dateMatch).getTime());
   pastMatches.sort((a, b) => new Date(b.dateMatch).getTime() - new Date(a.dateMatch).getTime());
 
@@ -108,7 +102,7 @@ export default function UserDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Matchs à venir
+                    Upcoming Matches
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
                     {upcomingMatches.length}
@@ -128,7 +122,7 @@ export default function UserDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Paris placés
+                    Placed Bets
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
                     {Array.isArray(userBets) ? userBets.length : 0}
@@ -148,7 +142,7 @@ export default function UserDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Points totaux
+                    Total Points
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
                     {totalPoints}
@@ -160,11 +154,10 @@ export default function UserDashboard() {
         </div>
       </div>
 
-      {/* Prochains matchs */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
           <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
-            Prochains matchs
+            Upcoming Matches
           </h3>
           
           <div className="space-y-4">
@@ -188,7 +181,7 @@ export default function UserDashboard() {
                       </div>
                       {existingBet && (
                         <div className="text-sm text-indigo-600 mt-1">
-                          Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
+                          Your bet: {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
                         </div>
                       )}
                     </div>
@@ -200,7 +193,7 @@ export default function UserDashboard() {
                           : 'text-white bg-indigo-600 hover:bg-indigo-700'
                       }`}
                     >
-                      {existingBet ? 'Modifier' : 'Parier'}
+                      {existingBet ? 'Edit' : 'Place Bet'}
                     </button>
                   </div>
                 </div>
@@ -208,18 +201,17 @@ export default function UserDashboard() {
             })}
             {upcomingMatches.length === 0 && (
               <p className="text-gray-500 text-center py-4">
-                Aucun match à venir
+                No upcoming matches
               </p>
             )}
           </div>
         </div>
       </div>
 
-      {/* Matchs passés */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
           <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
-            Matchs passés
+            Past Matches
           </h3>
           
           <div className="space-y-4">
@@ -243,7 +235,7 @@ export default function UserDashboard() {
                       </div>
                       {existingBet && (
                         <div className="text-sm text-indigo-600 mt-1">
-                          Votre pari : {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
+                          Your bet: {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
                           {existingBet.pointsEarned > 0 && (
                             <span className="ml-2 text-green-600">
                               (+{existingBet.pointsEarned} points)
@@ -253,17 +245,17 @@ export default function UserDashboard() {
                       )}
                       {match.finalScoreA !== null && match.finalScoreB !== null && (
                         <div className="text-sm font-medium text-gray-900 mt-1">
-                          Score final : {match.finalScoreA} - {match.finalScoreB}
+                          Final score: {match.finalScoreA} - {match.finalScoreB}
                         </div>
                       )}
                     </div>
                     {existingBet ? (
                       <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
-                        Paris placé
+                        Bet placed
                       </span>
                     ) : (
                       <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
-                        Match terminé
+                        Match ended
                       </span>
                     )}
                   </div>
@@ -272,7 +264,7 @@ export default function UserDashboard() {
             })}
             {pastMatches.length === 0 && (
               <p className="text-gray-500 text-center py-4">
-                Aucun match passé
+                No past matches
               </p>
             )}
           </div>
@@ -293,16 +285,16 @@ export default function UserDashboard() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-sm mx-4">
             <h3 className="text-lg font-medium text-red-600 mb-4">
-              Impossible de modifier un paris
+              Cannot modify bet
             </h3>
             <p className="text-gray-600 mb-4">
-              Le match a déjà commencé, vous ne pouvez plus modifier votre pari.
+              The match has already started, you cannot modify your bet.
             </p>
             <button
               onClick={() => setShowErrorDialog(false)}
               className="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200"
             >
-              Fermer
+              Close
             </button>
           </div>
         </div>

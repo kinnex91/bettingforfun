@@ -16,7 +16,7 @@ export default function RegisterForm() {
     setError(null);
 
     if (password !== confirmPassword) {
-      setError('Les mots de passe ne correspondent pas');
+      setError('Passwords do not match');
       return;
     }
 
@@ -25,12 +25,11 @@ export default function RegisterForm() {
     try {
       const response = await authService.register(email, password);
       
-      // Redirection vers la page de login avec un message de succès
       navigate('/login', { 
         state: { message: response.message } 
       });
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Une erreur est survenue lors de l\'inscription');
+      setError(error instanceof Error ? error.message : 'An error occurred during registration');
     } finally {
       setLoading(false);
     }
@@ -44,7 +43,7 @@ export default function RegisterForm() {
             <UserPlus className="h-6 w-6 text-indigo-600" />
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Créer un compte
+            Create an account
           </h2>
         </div>
 
@@ -74,14 +73,14 @@ export default function RegisterForm() {
                 autoComplete="email"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Adresse email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
               />
             </div>
             <div>
-              <label htmlFor="password" className="sr-only">Mot de passe</label>
+              <label htmlFor="password" className="sr-only">Password</label>
               <input
                 id="password"
                 name="password"
@@ -89,14 +88,14 @@ export default function RegisterForm() {
                 autoComplete="new-password"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Mot de passe"
+                placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
               />
             </div>
             <div>
-              <label htmlFor="confirmPassword" className="sr-only">Confirmer le mot de passe</label>
+              <label htmlFor="confirmPassword" className="sr-only">Confirm password</label>
               <input
                 id="confirmPassword"
                 name="confirmPassword"
@@ -104,7 +103,7 @@ export default function RegisterForm() {
                 autoComplete="new-password"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Confirmer le mot de passe"
+                placeholder="Confirm password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={loading}
@@ -118,7 +117,7 @@ export default function RegisterForm() {
               disabled={loading}
               className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
-              {loading ? 'Inscription en cours...' : 'S\'inscrire'}
+              {loading ? 'Registering...' : 'Register'}
             </button>
           </div>
         </form>

@@ -1,13 +1,26 @@
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trophy, Calendar, Users } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
+import Translate from '../Translate';
+;
 
 export default function Home() {
   const { user } = useAuthStore();
   const navigate = useNavigate();
 
   return (
+    <>
+  
+<div
+  style={{
+    position: 'absolute',
+    top: '10px',
+    right: '10px',
+    zIndex: 1001 // Ensures it appears on top of other elements
+  }}
+>
+  <Translate />
+</div>
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <div className="relative bg-indigo-600 pb-32">
@@ -22,9 +35,15 @@ export default function Home() {
           <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl lg:text-6xl">
             Sports Betting
           </h1>
+          <div>
           <p className="mt-6 max-w-3xl text-xl text-indigo-100">
             Join competitions, place your bets, and earn points!
           </p>
+          <p className="mt-6 max-w-3xl text-xl text-indigo-100">
+            This service is a Free To Play. No money are payed or earned!
+          </p>
+          </div>
+       
           {!user && (
             <div className="mt-10 space-x-4">
               <Link
@@ -132,5 +151,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+    </>
   );
 }

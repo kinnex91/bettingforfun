@@ -1,11 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
+import Translate from '../Translate';
 
 export default function TermsOfServicePage() {
   const navigate = useNavigate();
 
   return (
+    <>
+<Translate />
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8 relative">
         <button
@@ -50,10 +53,10 @@ export default function TermsOfServicePage() {
             onClick={() => navigate('/')}
             className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
           >
-            Fermer
+            Close
           </button>
         </div>
       </div>
     </div>
-  );
+  </>);
 }

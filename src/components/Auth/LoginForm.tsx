@@ -5,6 +5,7 @@ import { LogIn } from 'lucide-react';
 import { authService } from '../../services/auth';
 import { GoogleLogin } from '@react-oauth/google';
 import { toast } from 'react-toastify';
+import Translate from '../../Translate';
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');
@@ -62,6 +63,8 @@ export default function LoginForm() {
   };
 
   return (
+    <>
+    <Translate/>
     <div className="min-h-screen flex items-center justify-center bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow">
         <div>
@@ -149,5 +152,7 @@ export default function LoginForm() {
         </div>
       </div>
     </div>
+    </>
+    
   );
 }

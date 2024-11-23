@@ -3,6 +3,7 @@ import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { Menu, LogOut, Users } from 'lucide-react';
 import Sidebar from './Sidebar';
+import Translate from '../../Translate';
 
 export default function AdminLayout() {
   const { user, logout } = useAuthStore();
@@ -23,6 +24,18 @@ export default function AdminLayout() {
   };
 
   return (
+    <>
+    <div
+  style={{
+    position: 'absolute',
+    top: '10px',
+    right: '10px',
+    zIndex: 1001 // Ensures it appears on top of other elements
+  }}
+>
+  <Translate />
+</div>
+    
     <div className="min-h-screen bg-gray-100">
       <nav className="bg-white shadow-lg fixed w-full z-20">
         <div className="px-4">
@@ -79,5 +92,5 @@ export default function AdminLayout() {
         </div>
       </main>
     </div>
-  );
+    </> );
 }

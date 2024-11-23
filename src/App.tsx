@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+import Translate from './Translate';
+
 // Layouts
 import AdminLayout from './components/Layout/AdminLayout';
 import UserLayout from './components/Layout/UserLayout';
@@ -43,7 +45,9 @@ export default function App() {
   }, [initAuth]);
 
   return (
-    <BrowserRouter>
+  
+
+<BrowserRouter>
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -113,5 +117,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
+  
+    
   );
 }

@@ -1,12 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
+import Translate from '../Translate';
 
 export default function PrivacyPolicyPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+
+    <>
+<Translate />
+<div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8 relative">
         <button
           onClick={() => navigate('/')}
@@ -19,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <div className="prose max-w-none mb-16">
           <p><strong>Privacy Policy</strong></p>
 
-          <p><strong>Effective Date:</strong> March 17, 2024</p>
+          <p><strong>Effective Date:</strong>November 23, 2024</p>
 
           <p>www.betforfun.devforever.ovh ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website ("Website"). By accessing or using our Website, you agree to the terms of this Privacy Policy.</p>
 
@@ -84,10 +88,12 @@ export default function PrivacyPolicyPage() {
             onClick={() => navigate('/')}
             className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
           >
-            Fermer
+            Close
           </button>
         </div>
       </div>
     </div>
+    </>
+    
   );
 }

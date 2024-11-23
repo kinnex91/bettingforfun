@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
 import { authService } from '../../services/auth';
+import Translate from '../../Translate';
 
 export default function RegisterForm() {
   const [email, setEmail] = useState('');
@@ -36,6 +37,10 @@ export default function RegisterForm() {
   };
 
   return (
+
+      <>
+      <Translate/>
+
     <div className="min-h-screen flex items-center justify-center bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow">
         <div>
@@ -123,5 +128,5 @@ export default function RegisterForm() {
         </form>
       </div>
     </div>
-  );
+  </>);
 }

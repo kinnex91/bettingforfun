@@ -3,7 +3,7 @@ import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { Menu, LogOut, Users } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Translate from '../../Translate';
+import TranslateNoSelect from '../../TranslateNoSelect';
 
 export default function AdminLayout() {
   const { user, logout } = useAuthStore();
@@ -33,7 +33,7 @@ export default function AdminLayout() {
     zIndex: 1001 // Ensures it appears on top of other elements
   }}
 >
-  <Translate />
+  <TranslateNoSelect />
 </div>
     
     <div className="min-h-screen bg-gray-100">

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import Select, { SingleValue } from 'react-select';
 import ClipLoader from 'react-spinners/ClipLoader';
-import './i18n'; // Ensure this is your initialized i18n instance
+import './i18n';
 import { useLocation } from 'react-router-dom';
 import './css/loader.css';
 
@@ -13,7 +13,7 @@ interface LanguageOption {
 }
 
 const Translate: React.FC = () => {
-  const { i18n } = useTranslation(); // Already initialized
+  const { i18n } = useTranslation();
 
   const [actualLang, setActualLang] = useState<string>(() => localStorage.getItem('selectedLang') || 'en');
   const [languages, setLanguages] = useState<LanguageOption[]>([]);
@@ -21,34 +21,42 @@ const Translate: React.FC = () => {
 
   const location = useLocation();
 
-  const LIBRETRANSLATE_SERVER = import.meta.env.VITE_LIBRETRANSLATE_SERVER as string;
+  const LIBRETRANSLATE_SERVER = import.meta.env.VITE_LIBRETRANSLATE_SERVER as string || 'https://libretranslate.com';
 
   useEffect(() => {
+    console.log('Fetching languages...');
     fetchLanguages();
 
     if (actualLang !== 'en') {
       translatePage(actualLang);
     }
-  }, [location]); // Refresh every time the route changes
+  }, [location]);
 
-  // Fetch the list of languages from the API
+  useEffect(() => {
+    console.log('Languages:', languages);
+  }, [languages]);
+
   const fetchLanguages = async () => {
     try {
       const response = await axios.get(`${LIBRETRANSLATE_SERVER}/languages`);
+      if (!response.data || !Array.isArray(response.data)) {
+        console.error('Invalid response:', response.data);
+        return;
+      }
+
       const languageOptions = response.data.map((lang: { code: string; name: string }) => ({
         value: lang.code,
         label: `${lang.name} (${lang.code.toUpperCase()})`
       }));
+
       setLanguages(languageOptions);
       localStorage.setItem('languages', JSON.stringify(languageOptions));
     } catch (error) {
-      console.error('Erreur lors de la récupération des langues:', error);
+      console.error('Error fetching languages:', error);
     }
   };
 
-  // Change the language
   const changeLanguage = (selectedLang?: string) => {
-
     if (!selectedLang) return;
 
     setActualLang(selectedLang);
@@ -61,7 +69,6 @@ const Translate: React.FC = () => {
   const translatePage = async (targetLang: string) => {
     setLoading(true);
     if (document.readyState === 'complete') {
-  
       const elements = document.body;
       await translateNode(elements, targetLang);
     }
@@ -70,13 +77,9 @@ const Translate: React.FC = () => {
 
   const translateNode = async (node: HTMLElement, targetLang: string) => {
     const textNodes: Text[] = [];
-  
-    // Fonction pour collecter les nœuds texte finaux
     const collectTextNodes = (currentNode: Node) => {
       if (currentNode.nodeType === Node.ELEMENT_NODE) {
         const element = currentNode as HTMLElement;
-  
-        // Ignorer les éléments marqués ou non pertinents
         if (
           element.classList.contains('doNotTraduct') ||
           element.tagName.toUpperCase() === 'SCRIPT' ||
@@ -84,29 +87,21 @@ const Translate: React.FC = () => {
         ) {
           return;
         }
-  
-        // Parcourir les enfants
         Array.from(currentNode.childNodes).forEach(collectTextNodes);
       } else if (currentNode.nodeType === Node.TEXT_NODE) {
         const textNode = currentNode as Text;
-  
-        // Ajouter uniquement les nœuds texte non vides
         if (textNode.textContent?.trim()) {
           textNodes.push(textNode);
         }
       }
     };
-  
-    // Collecter tous les nœuds texte finaux depuis le nœud de départ
     collectTextNodes(node);
-  
-    // Traduire et appliquer la traduction à chaque nœud texte
+
     for (const textNode of textNodes) {
       const translatedText = await translateText(textNode.textContent || '', targetLang);
       textNode.textContent = translatedText;
     }
   };
-  
 
   const translateText = async (text: string, targetLang: string): Promise<string> => {
     try {
@@ -118,7 +113,7 @@ const Translate: React.FC = () => {
       });
       return response.data.translatedText;
     } catch (error) {
-      console.error('Erreur lors de la traduction:', error);
+      console.error('Error translating text:', error);
       return text;
     }
   };
@@ -138,11 +133,11 @@ const Translate: React.FC = () => {
           onChange={(newValue: SingleValue<LanguageOption> | null) => {
             changeLanguage(newValue?.value);
           }}
-          defaultValue={{ value: 'en', label: 'English (EN)' }}
+          defaultValue={languages.length > 0 ? { value: 'en', label: 'English (EN)' } : undefined}
           value={languages.find(option => option.value === actualLang)}
           isSearchable
           className="doNotTraduct"
-          placeholder="Choose language"
+          placeholder={languages.length === 0 ? 'No languages available' : 'Choose language'}
           styles={{
             container: base => ({
               ...base,

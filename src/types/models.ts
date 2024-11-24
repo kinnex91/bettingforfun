@@ -21,6 +21,7 @@ export interface Match {
   quoteTeamB: number;
   dateMatch: string;
   tournamentId?: number;
+  tournament: Tournament;
 }
 
 export interface Bet {

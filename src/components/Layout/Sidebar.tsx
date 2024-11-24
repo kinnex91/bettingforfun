@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Trophy, Calendar, Target, LogOut, Users } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
+import DonateButton from './DonateButton'; // Import the Donate Button
 
 export default function Sidebar() {
   const { logout } = useAuthStore();
@@ -10,7 +11,7 @@ export default function Sidebar() {
     { to: '/admin/tournaments', icon: Trophy, label: 'Tournaments' },
     { to: '/admin/matches', icon: Calendar, label: 'Matches' },
     { to: '/admin/bets', icon: Target, label: 'Bets' },
-    { to: '/admin/users', icon: Users, label: 'Users' }
+    { to: '/admin/users', icon: Users, label: 'Users' },
   ];
 
   return (

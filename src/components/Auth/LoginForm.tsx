@@ -70,9 +70,11 @@ export default function LoginForm() {
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow">
         <div>
         <Translate/>
-          <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-indigo-100">
-         
+          <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-indigo-100" >
+
+          <a href="/">
             <LogIn className="h-6 w-6 text-indigo-600" />
+            </a>
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Login

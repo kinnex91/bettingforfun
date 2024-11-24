@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
-import { Trophy, Target, Award, ChevronDown, ChevronRight } from 'lucide-react';
+import { Trophy, Target, Award } from 'lucide-react';
 import PlaceBetDialog from '../../components/Bet/PlaceBetDialog';
 import { Match, Bet } from '../../types/models';
 import { betApi, matchApi } from '../../services/api';
@@ -14,7 +14,9 @@ export default function UserDashboard() {
   const [showErrorDialog, setShowErrorDialog] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const totalPoints = Array.isArray(userBets) 
+  const [selectedTournament, setSelectedTournament] = useState<string>(''); // State for tournament filter
+
+  const totalPoints = Array.isArray(userBets)
     ? userBets.reduce((sum, bet) => sum + (bet.pointsEarned || 0), 0)
     : 0;
 
@@ -22,11 +24,11 @@ export default function UserDashboard() {
     const loadData = async () => {
       if (loading || !user) return;
       setLoading(true);
-      
+
       try {
         const [betsResponse, matchesResponse] = await Promise.all([
           betApi.getByUser(user.id),
-          matchApi.getAll()
+          matchApi.getAll(),
         ]);
 
         setUserBets(betsResponse.data || []);
@@ -50,8 +52,8 @@ export default function UserDashboard() {
       return;
     }
 
-    const existingBet = Array.isArray(userBets) 
-      ? userBets.find(bet => bet.match.id === match.id)
+    const existingBet = Array.isArray(userBets)
+      ? userBets.find((bet) => bet.match.id === match.id)
       : null;
     setExistingBet(existingBet || null);
     setSelectedMatch(match);
@@ -59,28 +61,46 @@ export default function UserDashboard() {
 
   const handleBetSuccess = () => {
     if (user) {
-      betApi.getByUser(user.id).then(response => {
+      betApi.getByUser(user.id).then((response) => {
         setUserBets(response.data || []);
       });
     }
   };
 
   const now = new Date();
-  const { upcomingMatches, pastMatches } = matches.reduce((acc, match) => {
-    const matchDate = new Date(match.dateMatch);
-    if (matchDate > now) {
-      acc.upcomingMatches.push(match);
-    } else {
-      acc.pastMatches.push(match);
+  const { upcomingMatches, pastMatches } = matches.reduce(
+    (acc, match) => {
+      const matchDate = new Date(match.dateMatch);
+      if (matchDate > now) {
+        acc.upcomingMatches.push(match);
+      } else {
+        acc.pastMatches.push(match);
+      }
+      return acc;
+    },
+    {
+      upcomingMatches: [] as Match[],
+      pastMatches: [] as Match[],
     }
-    return acc;
-  }, { 
-    upcomingMatches: [] as Match[], 
-    pastMatches: [] as Match[] 
-  });
+  );
 
-  upcomingMatches.sort((a, b) => new Date(a.dateMatch).getTime() - new Date(b.dateMatch).getTime());
-  pastMatches.sort((a, b) => new Date(b.dateMatch).getTime() - new Date(a.dateMatch).getTime());
+  // Filter by selected tournament
+  const filteredUpcomingMatches = selectedTournament
+    ? upcomingMatches.filter(
+      (match) => match.tournament?.name === selectedTournament
+    )
+    : upcomingMatches;
+
+  const tournamentNames = Array.from(
+    new Set(matches.map((match) => match.tournament?.name))
+  ).filter(Boolean);
+
+  upcomingMatches.sort(
+    (a, b) => new Date(a.dateMatch).getTime() - new Date(b.dateMatch).getTime()
+  );
+  pastMatches.sort(
+    (a, b) => new Date(b.dateMatch).getTime() - new Date(a.dateMatch).getTime()
+  );
 
   if (loading) {
     return (
@@ -92,6 +112,7 @@ export default function UserDashboard() {
 
   return (
     <div className="space-y-6">
+      {/* Stats Section */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="bg-white overflow-hidden shadow rounded-lg">
           <div className="p-5">
@@ -154,16 +175,43 @@ export default function UserDashboard() {
         </div>
       </div>
 
+      {/* Upcoming Matches Section */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
-          <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
-            Upcoming Matches
-          </h3>
-          
-          <div className="space-y-4">
-            {upcomingMatches.map(match => {
-              const existingBet = Array.isArray(userBets) 
-                ? userBets.find(bet => bet.match.id === match.id)
+          <div>
+      
+            
+          <div className="flex items-center justify-between mb-4">
+              <h3 className=" ">
+                Upcoming Matches
+              </h3>
+
+              <div className="flex justify-end ">
+              <select
+                value={selectedTournament}
+                onChange={(e) => setSelectedTournament(e.target.value)}
+                className="px-4 py-2 border rounded-md"
+              >
+                <option value="">All Tournaments</option>
+                {tournamentNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            </div>
+
+            
+      
+      
+        
+          </div>
+
+          <div className="space-y-4 mt-4">
+            {filteredUpcomingMatches.map((match) => {
+              const existingBet = Array.isArray(userBets)
+                ? userBets.find((bet) => bet.match.id === match.id)
                 : null;
 
               return (
@@ -181,25 +229,25 @@ export default function UserDashboard() {
                       </div>
                       {existingBet && (
                         <div className="text-sm text-indigo-600 mt-1">
-                          Your bet: {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
+                          Your bet: {existingBet.predictedScoreA} -{' '}
+                          {existingBet.predictedScoreB}
                         </div>
                       )}
                     </div>
                     <button
                       onClick={() => handleBetClick(match)}
-                      className={`px-4 py-2 text-sm font-medium rounded-md ${
-                        existingBet
+                      className={`px-4 py-2 text-sm font-medium rounded-md ${existingBet
                           ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
                           : 'text-white bg-indigo-600 hover:bg-indigo-700'
-                      }`}
+                        }`}
                     >
-                      {existingBet ? 'Edit' : 'Place Bet'}
+                      {existingBet ? 'Edit' : 'Bet'}
                     </button>
                   </div>
                 </div>
               );
             })}
-            {upcomingMatches.length === 0 && (
+            {filteredUpcomingMatches.length === 0 && (
               <p className="text-gray-500 text-center py-4">
                 No upcoming matches
               </p>
@@ -208,16 +256,16 @@ export default function UserDashboard() {
         </div>
       </div>
 
+      {/* Past Matches Section */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
           <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
             Past Matches
           </h3>
-          
           <div className="space-y-4">
-            {pastMatches.map(match => {
-              const existingBet = Array.isArray(userBets) 
-                ? userBets.find(bet => bet.match.id === match.id)
+            {pastMatches.map((match) => {
+              const existingBet = Array.isArray(userBets)
+                ? userBets.find((bet) => bet.match.id === match.id)
                 : null;
 
               return (
@@ -235,7 +283,8 @@ export default function UserDashboard() {
                       </div>
                       {existingBet && (
                         <div className="text-sm text-indigo-600 mt-1">
-                          Your bet: {existingBet.predictedScoreA} - {existingBet.predictedScoreB}
+                          Your bet: {existingBet.predictedScoreA} -{' '}
+                          {existingBet.predictedScoreB}
                           {existingBet.pointsEarned > 0 && (
                             <span className="ml-2 text-green-600">
                               (+{existingBet.pointsEarned} points)
@@ -243,11 +292,12 @@ export default function UserDashboard() {
                           )}
                         </div>
                       )}
-                      {match.finalScoreA !== null && match.finalScoreB !== null && (
-                        <div className="text-sm font-medium text-gray-900 mt-1">
-                          Final score: {match.finalScoreA} - {match.finalScoreB}
-                        </div>
-                      )}
+                      {match.finalScoreA !== null &&
+                        match.finalScoreB !== null && (
+                          <div className="text-sm font-medium text-gray-900 mt-1">
+                            Final score: {match.finalScoreA} - {match.finalScoreB}
+                          </div>
+                        )}
                     </div>
                     {existingBet ? (
                       <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
@@ -263,9 +313,7 @@ export default function UserDashboard() {
               );
             })}
             {pastMatches.length === 0 && (
-              <p className="text-gray-500 text-center py-4">
-                No past matches
-              </p>
+              <p className="text-gray-500 text-center py-4">No past matches</p>
             )}
           </div>
         </div>

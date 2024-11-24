@@ -101,7 +101,7 @@ export const authService = {
   }> => {
     try {
       const response = await axios.post<LoginResponse>(
-        `${API_BASE_URL}/auth/login`,
+        `${API_BASE_URL}/auth/register`,
         { email, password },
         {
           headers: {

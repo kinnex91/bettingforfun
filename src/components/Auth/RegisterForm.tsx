@@ -46,7 +46,12 @@ export default function RegisterForm() {
         <div>
         <Translate/>
           <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-indigo-100">
-            <UserPlus className="h-6 w-6 text-indigo-600" />
+          <a href="/">
+
+          <UserPlus className="h-6 w-6 text-indigo-600" />
+            </a>
+
+
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Create an account

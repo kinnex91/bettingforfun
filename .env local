@@ -1,5 +1,0 @@
-VITE_API_URL=http://localhost:15004
-VITE_BACKEND_URL=http://localhost:15004
-VITE_GOOGLE_CLIENT_ID=AIzaSyDBeUoDNizTHGB5rOVvgFkzVin31QgVfS8
-VITE_LIBRETRANSLATE_SERVER=https://localhost:5000
-VITE_LIBRETRANSLATE_SERVER=https://traduction.devforever.ovh 

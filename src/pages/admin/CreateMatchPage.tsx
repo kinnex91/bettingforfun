@@ -14,8 +14,8 @@ export default function CreateMatchPage() {
     teamB: '',
     finalScoreA: null as number | null,
     finalScoreB: null as number | null,
-    quoteTeamA: 1.0,
-    quoteTeamB: 1.0,
+    quoteTeamA: '1.0',
+    quoteTeamB: '1.0',
     dateMatch: '',
     tournamentId: '' as string | number,
   });
@@ -161,7 +161,7 @@ export default function CreateMatchPage() {
                 min="1"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                 value={formData.quoteTeamA}
-                onChange={(e) => setFormData({ ...formData, quoteTeamA: parseFloat(e.target.value) })}
+                onChange={(e) => setFormData({ ...formData, quoteTeamA:e.target.value })}
               />
             </div>
 
@@ -177,7 +177,7 @@ export default function CreateMatchPage() {
                 min="1"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                 value={formData.quoteTeamB}
-                onChange={(e) => setFormData({ ...formData, quoteTeamB: parseFloat(e.target.value) })}
+                onChange={(e) => setFormData({ ...formData, quoteTeamB: e.target.value })}
               />
             </div>
 

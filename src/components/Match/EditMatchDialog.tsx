@@ -11,11 +11,23 @@ interface Props {
 }
 
 export default function EditMatchDialog({ match, open, onClose, onSave }: Props) {
-  const [formData, setFormData] = useState<Match>({ ...match });
+  const [formData, setFormData] = useState<Match>({
+    id: match.id || 0,
+    teamA: match.teamA || '',
+    teamB: match.teamB || '',
+    finalScoreA: match.finalScoreA ?? null,
+    finalScoreB: match.finalScoreB ?? null,
+    quoteTeamA:  match.quoteTeamA,
+    quoteTeamB:  match.quoteTeamB,
+    dateMatch: match.dateMatch || '',
+    tournamentId: match.tournamentId ?? undefined,
+    tournament: match.tournament || { /* Valeurs par défaut pour Tournament */ },
+  });
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    // Load tournament data
     const loadTournaments = async () => {
       try {
         const response = await tournamentApi.getAll();
@@ -26,6 +38,11 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
     };
     loadTournaments();
   }, []);
+
+  useEffect(() => {
+    // Update formData when match prop changes
+    setFormData({ ...match });
+  }, [match]);
 
   if (!open) return null;
 
@@ -53,6 +70,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {/* Tournament Dropdown */}
             <div className="sm:col-span-2">
               <label htmlFor="tournamentId" className="block text-sm font-medium text-gray-700">
                 Tournament
@@ -72,6 +90,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               </select>
             </div>
 
+            {/* Team A */}
             <div>
               <label htmlFor="teamA" className="block text-sm font-medium text-gray-700">
                 Team A *
@@ -86,6 +105,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               />
             </div>
 
+            {/* Team B */}
             <div>
               <label htmlFor="teamB" className="block text-sm font-medium text-gray-700">
                 Team B *
@@ -100,6 +120,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               />
             </div>
 
+            {/* Match Date */}
             <div className="sm:col-span-2">
               <label htmlFor="dateMatch" className="block text-sm font-medium text-gray-700">
                 Match Date and Time *
@@ -114,6 +135,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               />
             </div>
 
+            {/* Team A Odds */}
             <div>
               <label htmlFor="quoteTeamA" className="block text-sm font-medium text-gray-700">
                 Team A Odds *
@@ -126,10 +148,12 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 min="1"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                 value={formData.quoteTeamA}
-                onChange={(e) => setFormData({ ...formData, quoteTeamA: parseFloat(e.target.value) })}
-              />
+                onChange={(e) => setFormData({ ...formData, quoteTeamA: e.target.value })}
+                />
+                
             </div>
 
+            {/* Team B Odds */}
             <div>
               <label htmlFor="quoteTeamB" className="block text-sm font-medium text-gray-700">
                 Team B Odds *
@@ -141,11 +165,12 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 step="0.01"
                 min="1"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={formData.quoteTeamB}
-                onChange={(e) => setFormData({ ...formData, quoteTeamB: parseFloat(e.target.value) })}
+                
+                onChange={(e) => setFormData({ ...formData, quoteTeamB: e.target.value })}
               />
             </div>
 
+            {/* Team A Final Score */}
             <div>
               <label htmlFor="finalScoreA" className="block text-sm font-medium text-gray-700">
                 Team A Final Score
@@ -160,6 +185,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
               />
             </div>
 
+            {/* Team B Final Score */}
             <div>
               <label htmlFor="finalScoreB" className="block text-sm font-medium text-gray-700">
                 Team B Final Score
@@ -175,6 +201,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
             </div>
           </div>
 
+          {/* Buttons */}
           <div className="flex justify-end space-x-3">
             <button
               type="button"

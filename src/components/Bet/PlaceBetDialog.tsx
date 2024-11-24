@@ -79,10 +79,10 @@ export default function PlaceBetDialog({ match, open, onClose, onSuccess, existi
           </div>
           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
             <div>
-              Odds {match.teamA}: {match.quoteTeamA.toFixed(2)}
+              Odds {match.teamA}: {match.quoteTeamA}
             </div>
             <div>
-              Odds {match.teamB}: {match.quoteTeamB.toFixed(2)}
+              Odds {match.teamB}: {match.quoteTeamB}
             </div>
           </div>
         </div>

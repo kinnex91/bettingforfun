@@ -17,8 +17,8 @@ export interface Match {
   teamB: string;
   finalScoreA: number | null;
   finalScoreB: number | null;
-  quoteTeamA: number;
-  quoteTeamB: number;
+  quoteTeamA: string;
+  quoteTeamB: string;
   dateMatch: string;
   tournamentId?: number;
   tournament: Tournament;

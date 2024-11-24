@@ -53,7 +53,7 @@ const columns: GridColDef[] = [
     type: 'number',
     width: 110,
     editable: true,
-    valueFormatter: (params) => params.value.toFixed(2)
+    valueFormatter: (params) => params.value
   },
   {
     field: 'quoteTeamB',
@@ -61,7 +61,7 @@ const columns: GridColDef[] = [
     type: 'number',
     width: 110,
     editable: true,
-    valueFormatter: (params) => params.value.toFixed(2)
+    valueFormatter: (params) => params.value
   },
   {
     field: 'score',

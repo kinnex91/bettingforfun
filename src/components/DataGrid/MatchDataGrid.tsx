@@ -64,6 +64,14 @@ const columns: GridColDef[] = [
     valueFormatter: (params) => params.value
   },
   {
+    field: 'quoteDraw',
+    headerName: 'Odds Draw',
+    type: 'number',
+    width: 110,
+    editable: true,
+    valueFormatter: (params) => params.value
+  },
+  {
     field: 'score',
     headerName: 'Score',
     flex: 1,

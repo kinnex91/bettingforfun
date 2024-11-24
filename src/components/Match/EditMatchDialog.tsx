@@ -19,6 +19,7 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
     finalScoreB: match.finalScoreB ?? null,
     quoteTeamA:  match.quoteTeamA,
     quoteTeamB:  match.quoteTeamB,
+    quoteDraw:  match.quoteDraw,
     dateMatch: match.dateMatch || '',
     tournamentId: match.tournamentId ?? undefined,
     tournament: match.tournament || { /* Valeurs par défaut pour Tournament */ },
@@ -134,41 +135,60 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 onChange={(e) => setFormData({ ...formData, dateMatch: e.target.value })}
               />
             </div>
+            <div className="sm:col-span-2 flex flex-wrap gap-4">
+  {/* Team A Odds */}
+  <div className="flex-1">
+    <label htmlFor="quoteTeamA" className="text-sm font-medium text-gray-700">
+      Team A Odds *
+    </label>
+    <input
+      type="number"
+      id="quoteTeamA"
+      required
+      step="0.01"
+      min="1"
+      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+      value={formData.quoteTeamA}
+      onChange={(e) => setFormData({ ...formData, quoteTeamA: e.target.value })}
+    />
+  </div>
+  
+  {/* Draw Odds */}
+  <div className="flex-1">
+    <label htmlFor="quoteDraw" className="text-sm font-medium text-gray-700">
+      Draw Odds *
+    </label>
+    <input
+      type="number"
+      id="quoteDraw"
+      required
+      step="0.01"
+      min="1"
+      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+      value={formData.quoteDraw}
+      onChange={(e) => setFormData({ ...formData, quoteDraw: e.target.value })}
+    />
+  </div>
+  
+  {/* Team B Odds */}
+  <div className="flex-1">
+    <label htmlFor="quoteTeamB" className="text-sm font-medium text-gray-700">
+      Team B Odds *
+    </label>
+    <input
+      type="number"
+      id="quoteTeamB"
+      required
+      step="0.01"
+      min="1"
+      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+      value={formData.quoteTeamB}
+      onChange={(e) => setFormData({ ...formData, quoteTeamB: e.target.value })}
+    />
+  </div>
+</div>
 
-            {/* Team A Odds */}
-            <div>
-              <label htmlFor="quoteTeamA" className="block text-sm font-medium text-gray-700">
-                Team A Odds *
-              </label>
-              <input
-                type="number"
-                id="quoteTeamA"
-                required
-                step="0.01"
-                min="1"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={formData.quoteTeamA}
-                onChange={(e) => setFormData({ ...formData, quoteTeamA: e.target.value })}
-                />
-                
-            </div>
-
-            {/* Team B Odds */}
-            <div>
-              <label htmlFor="quoteTeamB" className="block text-sm font-medium text-gray-700">
-                Team B Odds *
-              </label>
-              <input
-                type="number"
-                id="quoteTeamB"
-                required
-                step="0.01"
-                min="1"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                
-                onChange={(e) => setFormData({ ...formData, quoteTeamB: e.target.value })}
-              />
-            </div>
+           
 
             {/* Team A Final Score */}
             <div>

@@ -12,6 +12,7 @@ export interface Tournament {
 }
 
 export interface Match {
+   
   id: number;
   teamA: string;
   teamB: string;
@@ -19,6 +20,7 @@ export interface Match {
   finalScoreB: number | null;
   quoteTeamA: string;
   quoteTeamB: string;
+  quoteDraw:  string;
   dateMatch: string;
   tournamentId?: number;
   tournament: Tournament;

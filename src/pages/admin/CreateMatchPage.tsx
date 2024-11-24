@@ -14,8 +14,9 @@ export default function CreateMatchPage() {
     teamB: '',
     finalScoreA: null as number | null,
     finalScoreB: null as number | null,
-    quoteTeamA: '1.0',
-    quoteTeamB: '1.0',
+    quoteTeamA: '2.0',
+    quoteTeamB: '3.33',
+    quoteDraw: '5',
     dateMatch: '',
     tournamentId: '' as string | number,
   });
@@ -151,7 +152,7 @@ export default function CreateMatchPage() {
 
             <div>
               <label htmlFor="quoteTeamA" className="block text-sm font-medium text-gray-700">
-                Cote Équipe A *
+                Odds Team A *
               </label>
               <input
                 type="number"
@@ -166,8 +167,24 @@ export default function CreateMatchPage() {
             </div>
 
             <div>
+              <label htmlFor="quoteDraw" className="block text-sm font-medium text-gray-700">
+              Odds Draw
+              </label>
+              <input
+                type="number"
+                id="quoteDraw"
+                required
+                step="0.01"
+                min="1"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                value={formData.quoteDraw}
+                onChange={(e) => setFormData({ ...formData, quoteDraw:e.target.value })}
+              />
+            </div>
+
+            <div>
               <label htmlFor="quoteTeamB" className="block text-sm font-medium text-gray-700">
-                Cote Équipe B *
+              Odds Team B *
               </label>
               <input
                 type="number"

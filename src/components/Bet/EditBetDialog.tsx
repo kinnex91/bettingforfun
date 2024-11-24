@@ -45,10 +45,13 @@ export default function EditBetDialog({ bet, open, onClose, onSave }: Props) {
           </div>
           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
             <div>
-              Cote {bet.match.teamA}: {bet.match.quoteTeamA.toFixed(2)}
+              Cote {bet.match.teamA}: {bet.match.quoteTeamA}
             </div>
             <div>
-              Cote {bet.match.teamB}: {bet.match.quoteTeamB.toFixed(2)}
+              Cote {'Draw'}: {bet.match.quoteDraw}
+            </div>
+            <div>
+              Cote {bet.match.teamB}: {bet.match.quoteTeamB}
             </div>
           </div>
         </div>

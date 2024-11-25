@@ -32,6 +32,7 @@ import UserDashboard from './pages/user/UserDashboard';
 import UserBets from './pages/user/UserBets';
 import UserTournaments from './pages/user/UserTournaments';
 import UserMatches from './pages/user/UserMatches';
+import UserProfil from './pages/user/UserProfile';
 
 // Composants d'authentification
 import ProtectedRoute from './components/Auth/ProtectedRoute';
@@ -96,6 +97,7 @@ export default function App() {
           <Route path="tournaments" element={<UserTournaments />} />
           <Route path="matches" element={<UserMatches />} />
           <Route path="bets" element={<UserBets />} />
+          <Route path="myprofil" element={<UserProfil />} />
         </Route>
 
         {/* Routes admin */}

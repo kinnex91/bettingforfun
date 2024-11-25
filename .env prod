@@ -2,3 +2,5 @@ VITE_API_URL=https://backend-pronostics.devforever.ovh
 VITE_BACKEND_URL=https://backend-pronostics.devforever.ovh
 VITE_GOOGLE_CLIENT_ID=485762150664-o3dft6qe5f3rbia6n94qvdh3pglsfch3.apps.googleusercontent.com
 VITE_LIBRETRANSLATE_SERVER=https://traduction.devforever.ovh
+VITE_GOOGLE_CLIENT_CATCHA_SITEKEY_3=6Lf7yYgqAAAAAFyI7IXS5XUtmQdiorDJuwa904ch
+VITE_GOOGLE_CLIENT_CATCHA_SITEKEY=6LeAzogqAAAAALvfVZvDi2ilpKS1DsW9L8_EdLut

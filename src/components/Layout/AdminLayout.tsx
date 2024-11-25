@@ -56,12 +56,12 @@ export default function AdminLayout() {
                 onClick={handleSwitchToDashboard}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
               >
-                <Users className="h-5 w-5 md:mr-2" />
-                <span className="hidden md:inline">User View</span>
+                <Users className="h-5 w-5 md:mr-2 text-red-700 hover:bg-red-70" />
+                <span className="hidden md:inline text-red-700 hover:bg-red-70">User View</span>
               </button>
               <button
                 onClick={logout}
-                className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-600 hover:bg-red-50"
+                className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-700 hover:bg-red-70"
               >
                 <LogOut className="h-5 w-5 md:mr-2" />
                 <span className="hidden md:inline">Logout</span>

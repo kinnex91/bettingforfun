@@ -65,4 +65,5 @@ export interface User {
   isValidated?: boolean;
   emailVerificationToken?: string;
   inscriptionDateTimeInLong?: string;
+  lastLoginDate?: Date;
 }

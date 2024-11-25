@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { Profiler } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Trophy, Calendar, Target, LogOut, Users } from 'lucide-react';
+import { Trophy, Calendar, Target, LogOut, Users, Rabbit } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
-import DonateButton from './DonateButton'; // Import the Donate Button
+//import DonateButton from './DonateButton'; // Import the Donate Button/
 
 export default function Sidebar() {
   const { logout } = useAuthStore();
@@ -12,6 +12,7 @@ export default function Sidebar() {
     { to: '/admin/matches', icon: Calendar, label: 'Matches' },
     { to: '/admin/bets', icon: Target, label: 'Bets' },
     { to: '/admin/users', icon: Users, label: 'Users' },
+    { to: '/admin/myprofil', icon: Rabbit, label: 'Profil' },
   ];
 
   return (

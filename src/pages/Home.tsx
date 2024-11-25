@@ -25,27 +25,37 @@ export default function Home() {
         {/* Hero Section */}
         <div className="relative bg-indigo-600 pb-32">
           <div className="absolute inset-0">
-            <svg
+            <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+
+              <rect width="64" height="64" rx="16" fill="black" />
+
+              <text x="50%" y="50%" text-anchor="middle" fill="red" font-size="48" font-family="Georgia, serif" font-weight="bold" dy=".35em">
+                B
+              </text>
+            </svg>
+
+
+            {/** <svg
               xmlns="http://www.w3.org/2000/svg"
               width="100"
               height="60"
               viewBox="0 0 100 60"
               fill="none"
             >
-              {/* Outer Rectangle (Stadium Structure) */}
+         
               <rect x="5" y="10" width="90" height="40" rx="5" fill="#008CBA" />
 
-              {/* Inner Field */}
+       
               <rect x="15" y="15" width="70" height="30" rx="3" fill="#4CAF50" />
 
-              {/* Center Circle */}
+        
               <circle cx="50" cy="30" r="5" fill="none" stroke="white" stroke-width="2" />
 
-              {/* Goal Lines */}
+        
               <line x1="15" y1="23" x2="15" y2="37" stroke="white" stroke-width="2" />
               <line x1="85" y1="23" x2="85" y2="37" stroke="white" stroke-width="2" />
 
-              {/* Corner Arcs */}
+          
               <path
                 d="M15,15 Q15,15 20,20"
                 stroke="white"
@@ -71,30 +81,30 @@ export default function Home() {
                 fill="none"
               />
 
-              {/* Stadium Seats */}
+            
               <rect x="2" y="8" width="96" height="4" rx="2" fill="#005f87" />
               <rect x="2" y="48" width="96" height="4" rx="2" fill="#005f87" />
 
-              {/* Players (Blue Dots for Left Team) */}
+      
               <circle cx="25" cy="20" r="1.5" fill="blue" />
               <circle cx="25" cy="30" r="1.5" fill="blue" />
               <circle cx="25" cy="40" r="1.5" fill="blue" />
               <circle cx="35" cy="25" r="1.5" fill="blue" />
               <circle cx="35" cy="35" r="1.5" fill="blue" />
 
-              {/* Players (Red Dots for Right Team) */}
+         
               <circle cx="75" cy="20" r="1.5" fill="red" />
               <circle cx="75" cy="30" r="1.5" fill="red" />
               <circle cx="75" cy="40" r="1.5" fill="red" />
               <circle cx="65" cy="25" r="1.5" fill="red" />
               <circle cx="65" cy="35" r="1.5" fill="red" />
             </svg>
-
+            */}
 
           </div>
           <div className="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
             <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl lg:text-6xl">
-              Sports Betting
+              BetForFun
             </h1>
             <div>
               <p className="mt-6 max-w-3xl text-xl text-indigo-100">

@@ -13,15 +13,15 @@ const columns: GridColDef[] = [
   { 
     field: 'id', 
     headerName: 'ID', 
-    width: 90,
+    width: 20,
     filterable: false 
   },
   { 
     field: 'email', 
     headerName: 'Email', 
     flex: 1,
-    minWidth: 200,
-    editable: true
+    minWidth: 100,
+    editable: false
   },
   {
     field: 'username',
@@ -35,7 +35,7 @@ const columns: GridColDef[] = [
     field: 'isEmailVerified',
     headerName: 'Email vérifié',
     flex: 1,
-    minWidth: 130,
+    minWidth: 50,
     type: 'boolean',
     editable: false,
     renderCell: (params) => (
@@ -48,9 +48,9 @@ const columns: GridColDef[] = [
   },
   {
     field: 'isValidated',
-    headerName: 'Compte validé',
+    headerName: 'Compte',
     flex: 1,
-    minWidth: 130,
+    minWidth: 50,
     type: 'boolean',
     editable: true,
     renderCell: (params) => (
@@ -65,7 +65,7 @@ const columns: GridColDef[] = [
     field: 'isAdmin',
     headerName: 'Admin',
     flex: 1,
-    minWidth: 110,
+    minWidth: 20,
     type: 'boolean',
     editable: true,
     renderCell: (params) => (
@@ -80,20 +80,29 @@ const columns: GridColDef[] = [
     field: 'totalPoints',
     headerName: 'Points',
     flex: 1,
-    minWidth: 110,
+    minWidth: 30,
     type: 'number',
     editable: false,
     valueGetter: (params) => params.value || 0
   },
   {
     field: 'inscriptionDateTimeInLong',
-    headerName: 'Date d\'inscription',
+    headerName: 'Inscrit le',
     flex: 1,
-    minWidth: 180,
+    minWidth: 90,
     editable: false,
     valueGetter: (params: GridValueGetterParams) => 
       params.value ? new Date(parseInt(params.value) * 1000) : null,
     type: 'dateTime'
+  },
+  {
+    field: 'lastLoginDate',
+    headerName: 'Last connexion',
+    flex: 1,
+    minWidth: 110,
+    type: 'Date',
+    editable: false,
+    valueGetter: (params) => params.value || 0
   }
 ];
 

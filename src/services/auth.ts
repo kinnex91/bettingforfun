@@ -95,7 +95,7 @@ export const authService = {
     }
   },
 
-  register: async (email: string, password: string): Promise<{
+  register: async (email: string, password: string, captchaToken: string): Promise<{
     user: User;
     message?: string;
   }> => {

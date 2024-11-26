@@ -25,14 +25,19 @@ export default function Home() {
         {/* Hero Section */}
         <div className="relative bg-indigo-600 pb-32">
           <div className="absolute inset-0">
-            <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <div style={{ marginLeft: 10, marginTop: 10 }} >
+            <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
 
-              <rect width="64" height="64" rx="16" fill="black" />
+<rect width="32" height="32" rx="8" fill="black" />
 
-              <text x="50%" y="50%" text-anchor="middle" fill="red" font-size="48" font-family="Georgia, serif" font-weight="bold" dy=".35em">
-                B
-              </text>
-            </svg>
+<text x="50%" y="50%" text-anchor="middle" fill="red" font-size="24" font-family="Georgia, serif" font-weight="bold" dy=".35em">
+  B
+</text>
+</svg>
+            </div>
+        
+
+      
 
 
             {/** <svg

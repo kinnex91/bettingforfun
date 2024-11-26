@@ -12,8 +12,11 @@ import UserLayout from './components/Layout/UserLayout';
 // Pages publiques
 import NotFound from './views/NotFound';
 import Unauthorized from './views/Unauthorized';
+
 import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
+import ResetPasswordForm from './components/Auth/ResetPasswordForm';
+
 import Home from './pages/Home';
 import VerifyEmailPage from './pages/VerifyEmailPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
@@ -81,6 +84,14 @@ export default function App() {
             <RegisterForm />
           </ProtectedRoute>
         } />
+
+      <Route path="/verifyPasswordResetLink" element={
+          <ProtectedRoute>
+            <ResetPasswordForm />
+          </ProtectedRoute>
+        } />
+
+
         
         <Route path="/verifyEmail" element={<VerifyEmailPage />} />
         <Route path="/unauthorized" element={<Unauthorized />} />

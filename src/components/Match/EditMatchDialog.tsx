@@ -15,14 +15,14 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
     id: match.id || 0,
     teamA: match.teamA || '',
     teamB: match.teamB || '',
-    finalScoreA: match.finalScoreA ?? null,
-    finalScoreB: match.finalScoreB ?? null,
-    quoteTeamA:  match.quoteTeamA,
-    quoteTeamB:  match.quoteTeamB,
-    quoteDraw:  match.quoteDraw,
+    finalScoreA: match.finalScoreA ?? 0,
+    finalScoreB: match.finalScoreB ?? 0,
+    quoteTeamA: match.quoteTeamA ?? 2.0,
+    quoteTeamB: match.quoteTeamB ?? 3.0,
+    quoteDraw: match.quoteDraw ?? 5.0,
     dateMatch: match.dateMatch || '',
     tournamentId: match.tournamentId ?? undefined,
-    tournament: match.tournament || { /* Valeurs par défaut pour Tournament */ },
+    tournament: match.tournament || { /* Default values for Tournament */ },
   });
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [loading, setLoading] = useState(false);
@@ -135,60 +135,61 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 onChange={(e) => setFormData({ ...formData, dateMatch: e.target.value })}
               />
             </div>
-            <div className="sm:col-span-2 flex flex-wrap gap-4">
-  {/* Team A Odds */}
-  <div className="flex-1">
-    <label htmlFor="quoteTeamA" className="text-sm font-medium text-gray-700">
-      Team A Odds *
-    </label>
-    <input
-      type="number"
-      id="quoteTeamA"
-      required
-      step="0.01"
-      min="1"
-      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-      value={formData.quoteTeamA}
-      onChange={(e) => setFormData({ ...formData, quoteTeamA: e.target.value })}
-    />
-  </div>
-  
-  {/* Draw Odds */}
-  <div className="flex-1">
-    <label htmlFor="quoteDraw" className="text-sm font-medium text-gray-700">
-      Draw Odds *
-    </label>
-    <input
-      type="number"
-      id="quoteDraw"
-      required
-      step="0.01"
-      min="1"
-      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-      value={formData.quoteDraw}
-      onChange={(e) => setFormData({ ...formData, quoteDraw: e.target.value })}
-    />
-  </div>
-  
-  {/* Team B Odds */}
-  <div className="flex-1">
-    <label htmlFor="quoteTeamB" className="text-sm font-medium text-gray-700">
-      Team B Odds *
-    </label>
-    <input
-      type="number"
-      id="quoteTeamB"
-      required
-      step="0.01"
-      min="1"
-      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-      value={formData.quoteTeamB}
-      onChange={(e) => setFormData({ ...formData, quoteTeamB: e.target.value })}
-    />
-  </div>
-</div>
 
-           
+            <div className="sm:col-span-2 flex flex-wrap gap-4">
+              {/* Team A Odds */}
+              <div className="flex-1">
+                <label htmlFor="quoteTeamA" className="text-sm font-medium text-gray-700">
+                  Team A Odds *
+                </label>
+                <input
+                  type="number"
+                  id="quoteTeamA"
+                  required
+                  step="0.01"
+                  min="1"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  value={formData.quoteTeamA}
+                  onChange={(e) => setFormData({ ...formData, quoteTeamA: parseFloat(e.target.value) })}
+                />
+              </div>
+
+              {/* Draw Odds (not for Tennis) */}
+              {match.tournament.sportCategory !== 'Tennis' && (
+                <div className="flex-1">
+                  <label htmlFor="quoteDraw" className="text-sm font-medium text-gray-700">
+                    Draw Odds *
+                  </label>
+                  <input
+                    type="number"
+                    id="quoteDraw"
+                    required
+                    step="0.01"
+                    min="1"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    value={formData.quoteDraw}
+                    onChange={(e) => setFormData({ ...formData, quoteDraw: parseFloat(e.target.value) })}
+                  />
+                </div>
+              )}
+
+              {/* Team B Odds */}
+              <div className="flex-1">
+                <label htmlFor="quoteTeamB" className="text-sm font-medium text-gray-700">
+                  Team B Odds *
+                </label>
+                <input
+                  type="number"
+                  id="quoteTeamB"
+                  required
+                  step="0.01"
+                  min="1"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  value={formData.quoteTeamB}
+                  onChange={(e) => setFormData({ ...formData, quoteTeamB: parseFloat(e.target.value) })}
+                />
+              </div>
+            </div>
 
             {/* Team A Final Score */}
             <div>
@@ -200,8 +201,13 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 id="finalScoreA"
                 min="0"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={formData.finalScoreA || ''}
-                onChange={(e) => setFormData({ ...formData, finalScoreA: e.target.value ? parseInt(e.target.value) : null })}
+                value={formData.finalScoreA !== null && formData.finalScoreA !== undefined ? formData.finalScoreA : ''}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    finalScoreA: e.target.value !== '' ? parseInt(e.target.value) : null,
+                  })
+                }
               />
             </div>
 
@@ -215,8 +221,13 @@ export default function EditMatchDialog({ match, open, onClose, onSave }: Props)
                 id="finalScoreB"
                 min="0"
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                value={formData.finalScoreB || ''}
-                onChange={(e) => setFormData({ ...formData, finalScoreB: e.target.value ? parseInt(e.target.value) : null })}
+                value={formData.finalScoreB !== null && formData.finalScoreB !== undefined ? formData.finalScoreB : ''}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    finalScoreB: e.target.value !== '' ? parseInt(e.target.value) : null,
+                  })
+                }
               />
             </div>
           </div>

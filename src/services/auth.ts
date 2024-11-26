@@ -102,7 +102,7 @@ export const authService = {
     try {
       const response = await axios.post<LoginResponse>(
         `${API_BASE_URL}/auth/register`,
-        { email, password },
+        { email, password , captchaToken},
         {
           headers: {
             'Content-Type': 'application/json',
@@ -139,5 +139,59 @@ export const authService = {
       console.error('Get current user error:', error);
       return false;
     }
-  }
+  },
+
+  
+  sendVerifyPasswordAndValidateCapatcha: async (email: string, captchaToken: string): Promise<{
+
+    message?: string;
+  }> => {
+    try {
+      const response = await axios.post<LoginResponse>(
+        `${API_BASE_URL}/auth/send-verifypassword-and-validate-capatcha`,
+        { email, captchaToken },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+          },
+          withCredentials: false
+        }
+      );
+
+      return { 
+
+        message: response.data.message || 'Please check your mail and follow the instruction.'
+      };
+    } catch (error) {
+      const authError = handleAuthError(error);
+      throw new Error(authError.message);
+    }
+  },
+
+  resetPassword: async (email: string, password: string,token: string, captchaToken: string): Promise<{
+
+    message?: string;
+  }> => {
+    try {
+      const response = await axios.post<LoginResponse>(
+        `${API_BASE_URL}/auth/protectedRoot-change-password`,
+        { email, password,token, captchaToken },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+          },
+          withCredentials: false
+        }
+      );
+
+      return response.data;
+      
+    } catch (error) {
+      const authError = handleAuthError(error);
+      throw new Error(authError.message);
+    }
+  },
+
 };

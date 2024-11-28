@@ -39,13 +39,14 @@ export default function EventsPage() {
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 100 },
-    { field: 'sportTitle', headerName: 'Sport', flex: 1, sortable: true },
-    { field: 'homeTeam', headerName: 'Home Team', flex: 1 },
-    { field: 'awayTeam', headerName: 'Away Team', flex: 1 },
+    { field: 'sportTitle', headerName: 'Sport', flex: 1, minWidth: 150, sortable: true },
+    { field: 'homeTeam', headerName: 'Home Team', flex: 1, minWidth: 150 },
+    { field: 'awayTeam', headerName: 'Away Team', flex: 1, minWidth: 150 },
     {
       field: 'commenceTime',
       headerName: 'Start Time',
       flex: 1,
+      minWidth: 200,
       sortable: true,
       valueFormatter: (params) => new Date(params.value).toLocaleString(),
     },
@@ -53,9 +54,8 @@ export default function EventsPage() {
       field: 'hasScore',
       headerName: 'Score',
       width: 100,
-      sortable: true, // Enable sorting
+      sortable: true,
       sortComparator: (v1, v2) => {
-        // Sort based on whether a score is available
         const score1 = v1 ? 1 : 0;
         const score2 = v2 ? 1 : 0;
         return score1 - score2;
@@ -75,7 +75,13 @@ export default function EventsPage() {
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">Events</h1>
-      <div style={{ height: 600, width: '100%' }}>
+      <div
+        style={{
+          height: 600,
+          width: '100%',
+          overflowX: 'auto', // Enable horizontal scrolling
+        }}
+      >
         <DataGrid
           rows={events || []}
           columns={columns}
@@ -94,20 +100,17 @@ export default function EventsPage() {
           pageSizeOptions={[5, 10, 25]}
           disableRowSelectionOnClick
           sx={{
+            '& .MuiDataGrid-virtualScroller': {
+              overflowX: 'auto', // Ensure grid content scrolls horizontally
+            },
+            '& .MuiDataGrid-columnHeaders': {
+              minWidth: 'fit-content', // Prevent column headers from shrinking
+            },
             '& .MuiDataGrid-row:hover': {
               cursor: 'pointer',
               backgroundColor: '#f5f5f5',
             },
-            '& .MuiDataGrid-row[data-has-score="false"]': {
-              cursor: 'not-allowed',
-              opacity: 0.6,
-            },
           }}
-          getRowClassName={(params) =>
-            params.row.scores && params.row.scores.length > 0
-              ? 'data-has-score-true'
-              : 'data-has-score-false'
-          }
         />
       </div>
     </div>

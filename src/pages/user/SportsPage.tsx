@@ -12,7 +12,6 @@ export default function SportsPage() {
       try {
         const data = await sportApi.getAll();
         setSports(data);
-    
       } catch (error) {
         console.error('Failed to fetch sports:', error);
         setSports([]);
@@ -27,9 +26,9 @@ export default function SportsPage() {
   // Define columns
   const allColumns: GridColDef[] = [
     { field: 'key', headerName: 'Key', width: 200 }, // This column will be filtered out
-    { field: 'title', headerName: 'Title', flex: 1 },
-    { field: 'group', headerName: 'Group', flex: 1 },
-    { field: 'description', headerName: 'Description', flex: 2 },
+    { field: 'title', headerName: 'Title', flex: 1, minWidth: 120 }, // Ensure title column remains visible
+    { field: 'group', headerName: 'Group', flex: 1, minWidth: 120 }, // Set minWidth for better display on smaller screens
+    { field: 'description', headerName: 'Description', flex: 2, minWidth: 200 },
     {
       field: 'active',
       headerName: 'Active',
@@ -60,7 +59,13 @@ export default function SportsPage() {
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">Sports</h1>
-      <div style={{ height: 600, width: '100%' }}>
+      <div
+        style={{
+          height: 600,
+          width: '100%',
+          overflowX: 'auto', // Enable horizontal scrolling
+        }}
+      >
         <DataGrid
           rows={sports || []}
           columns={visibleColumns} // Pass only visible columns
@@ -73,6 +78,14 @@ export default function SportsPage() {
             },
           }}
           pageSizeOptions={[5, 10, 25]}
+          sx={{
+            '& .MuiDataGrid-virtualScroller': {
+              overflowX: 'auto', // Ensure horizontal scroll within the grid body
+            },
+            '& .MuiDataGrid-columnHeaders': {
+              minWidth: 'fit-content', // Ensure header columns adapt to content
+            },
+          }}
         />
       </div>
     </div>

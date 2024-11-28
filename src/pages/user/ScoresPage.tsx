@@ -1,27 +1,39 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { eventApi } from '../../services/api';
 import { Event } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
 
 export default function ScoresPage() {
-  const [events, setEvents] = useState<Event[]>([]);
+  const [scores, setScores] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [searchParams] = useSearchParams();
+
+  const sportTitleFilter = searchParams.get('sportTitle');
+  const commenceTimeFilter = searchParams.get('commenceTime');
 
   useEffect(() => {
     const fetchScores = async () => {
       try {
         const data = await eventApi.getAllWithScores();
-        setEvents(data);
+
+        // Apply filtering with explicit typing
+        const filteredScores = data.filter((score: Event) =>
+          (!sportTitleFilter || score.sportTitle === sportTitleFilter) &&
+          (!commenceTimeFilter ||
+            new Date(score.commenceTime).toISOString() === new Date(commenceTimeFilter).toISOString())
+        );
+        setScores(filteredScores);
       } catch (error) {
         console.error('Failed to fetch scores:', error);
-        setEvents([]);
+        setScores([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchScores();
-  }, []);
+  }, [sportTitleFilter, commenceTimeFilter]);
 
   const columns: GridColDef[] = [
     { field: 'sportTitle', headerName: 'Sport', flex: 1 },
@@ -38,7 +50,7 @@ export default function ScoresPage() {
         }
         return (
           <div>
-            {scores.map((score: { name: string | number | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Iterable<React.ReactNode> | null | undefined; score: string | number | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Iterable<React.ReactNode> | null | undefined; }, index: React.Key | null | undefined) => (
+            {scores.map((score: { name: string; score: string }, index: number) => (
               <div key={index}>
                 {score.name}: {score.score}
               </div>
@@ -67,7 +79,7 @@ export default function ScoresPage() {
       <h1 className="text-2xl font-bold mb-4">Scores</h1>
       <div style={{ height: 600, width: '100%' }}>
         <DataGrid
-          rows={events}
+          rows={scores}
           columns={columns}
           loading={loading}
           getRowId={(row) => row.id}

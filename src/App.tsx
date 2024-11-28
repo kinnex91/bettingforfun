@@ -132,6 +132,7 @@ export default function App() {
           <Route path="matches/new" element={<CreateMatchPage />} />
           <Route path="bets" element={<BetsPage />} />
           <Route path="users" element={<UsersPage />} />
+
         </Route>
 
         {/* Route 404 */}

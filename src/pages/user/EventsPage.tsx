@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { eventApi } from '../../services/api';
 import { Event } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchParams] = useSearchParams();
   const sportTitleFilter = searchParams.get('sportTitle');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -31,7 +32,7 @@ export default function EventsPage() {
   }, [sportTitleFilter]);
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID'},
+    { field: 'id', headerName: 'ID' },
     { field: 'sportTitle', headerName: 'Sport', flex: 1 },
     { field: 'homeTeam', headerName: 'Home Team', flex: 1 },
     { field: 'awayTeam', headerName: 'Away Team', flex: 1 },
@@ -43,8 +44,13 @@ export default function EventsPage() {
     },
   ];
 
-  // Filter out the 'key' column
-  const visibleColumns = columns.filter((column) => column.field !== 'id');
+    // Filter out the 'key' column
+    const visibleColumns = columns.filter((column) => column.field !== 'id');
+
+  const handleRowClick = (params: any) => {
+    const { sportTitle, commenceTime } = params.row;
+    navigate(`/dashboard/scores?sportTitle=${sportTitle}&commenceTime=${commenceTime}`);
+  };
 
   return (
     <div className="p-4">
@@ -62,6 +68,7 @@ export default function EventsPage() {
             },
           }}
           pageSizeOptions={[5, 10, 25]}
+          onRowClick={handleRowClick} // Navigate to ScoresPage with filters
         />
       </div>
     </div>

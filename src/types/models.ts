@@ -79,11 +79,19 @@ export interface Sport {
 
 }
 
+export interface Score {
+  id: string;
+  name: string;
+  score: number;
+}
+
 export interface Event {
   id: string;
-  sportKey: string;
   sportTitle: string;
-  commenceTime: string; 
+  commenceTime: string;
   homeTeam: string;
   awayTeam: string;
+  completed: boolean;
+  lastUpdate: string;
+  scores: Score[];
 }

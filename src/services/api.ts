@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
-import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest, Sport, Event } from '../types/models';
+import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest, Sport, Event, Score } from '../types/models';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
@@ -251,13 +251,23 @@ export const betApi = {
   }
 };
 
+
+
 export const eventApi = {
   getAll: async () => {
+    const response = await api.get<Event[]>('/events');
+    return response.data;
+  },
+  getScores: async (eventId: string) => {
+    const response = await api.get<Score[]>(`/events/${eventId}/scores`);
+    return response.data;
+  },
+  getAllWithScores: async () => {
     try {
-      const response = await api.get<Event[]>('/events');
+      const response = await api.get('/events/scores');
       return response.data;
     } catch (error) {
-      return handleError(error, 'Failed to fetch events');
+      return handleError(error, 'Get events with scores error');
     }
   },
 };

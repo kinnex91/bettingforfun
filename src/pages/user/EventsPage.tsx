@@ -24,7 +24,7 @@ export default function EventsPage() {
   }, []);
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 250 },
+    { field: 'id', headerName: 'ID' },
     { field: 'sportTitle', headerName: 'Sport', flex: 1 },
     { field: 'homeTeam', headerName: 'Home Team', flex: 1 },
     { field: 'awayTeam', headerName: 'Away Team', flex: 1 },
@@ -36,13 +36,18 @@ export default function EventsPage() {
     },
   ];
 
+  
+  // Filter out the 'key' column
+  const visibleColumns = columns.filter((column) => column.field !== 'id');
+
+
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">Events</h1>
       <div style={{ height: 600, width: '100%' }}>
         <DataGrid
           rows={events}
-          columns={columns}
+          columns={visibleColumns}
           loading={loading}
           getRowId={(row) => row.id}
           components={{ Toolbar: GridToolbar }}

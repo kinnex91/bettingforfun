@@ -24,9 +24,14 @@ export default function ScoresPage() {
   }, []);
 
   const columns: GridColDef[] = [
-    { field: 'sportTitle', headerName: 'Sport', flex: 1, minWidth: 150 },
-    { field: 'homeTeam', headerName: 'Home Team', flex: 1, minWidth: 150 },
-    { field: 'awayTeam', headerName: 'Away Team', flex: 1, minWidth: 150 },
+    {
+      field: 'lastUpdate',
+      headerName: 'Last Updated',
+      flex: 1,
+      minWidth: 200,
+      valueFormatter: (params) =>
+        params.value ? new Date(params.value).toLocaleString() : 'N/A',
+    },
     {
       field: 'scores',
       headerName: 'Scores',
@@ -48,6 +53,10 @@ export default function ScoresPage() {
         );
       },
     },
+    { field: 'sportTitle', headerName: 'Sport', flex: 1, minWidth: 150 },
+    { field: 'homeTeam', headerName: 'Home Team', flex: 1, minWidth: 150 },
+    { field: 'awayTeam', headerName: 'Away Team', flex: 1, minWidth: 150 },
+   
     {
       field: 'commenceTime',
       headerName: 'Match Date',
@@ -55,14 +64,7 @@ export default function ScoresPage() {
       minWidth: 200,
       valueFormatter: (params) => new Date(params.value).toLocaleString(),
     },
-    {
-      field: 'lastUpdate',
-      headerName: 'Last Updated',
-      flex: 1,
-      minWidth: 200,
-      valueFormatter: (params) =>
-        params.value ? new Date(params.value).toLocaleString() : 'N/A',
-    },
+   
   ];
 
   return (

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { sportApi } from '../../services/api';
 import { Sport } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
+import { useNavigate } from 'react-router-dom';
 
 export default function SportsPage() {
   const [sports, setSports] = useState<Sport[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchSports = async () => {
@@ -23,11 +25,10 @@ export default function SportsPage() {
     fetchSports();
   }, []);
 
-  // Define columns
   const allColumns: GridColDef[] = [
-    { field: 'key', headerName: 'Key', width: 200 }, // This column will be filtered out
-    { field: 'title', headerName: 'Title', flex: 1, minWidth: 120 }, // Ensure title column remains visible
-    { field: 'group', headerName: 'Group', flex: 1, minWidth: 120 }, // Set minWidth for better display on smaller screens
+    { field: 'key', headerName: 'Key', width: 200 },
+    { field: 'title', headerName: 'Title', flex: 1, minWidth: 120 },
+    { field: 'group', headerName: 'Group', flex: 1, minWidth: 120 },
     { field: 'description', headerName: 'Description', flex: 2, minWidth: 200 },
     {
       field: 'active',
@@ -53,8 +54,11 @@ export default function SportsPage() {
     },
   ];
 
-  // Filter out the 'key' column
   const visibleColumns = allColumns.filter((column) => column.field !== 'key');
+
+  const handleRowClick = (row: Sport) => {
+    navigate(`/dashboard/events?sportTitle=${encodeURIComponent(row.title)}`);
+  };
 
   return (
     <div className="p-4">
@@ -63,14 +67,15 @@ export default function SportsPage() {
         style={{
           height: 600,
           width: '100%',
-          overflowX: 'auto', // Enable horizontal scrolling
+          overflowX: 'auto',
         }}
       >
         <DataGrid
           rows={sports || []}
-          columns={visibleColumns} // Pass only visible columns
+          columns={visibleColumns}
           loading={loading}
           getRowId={(row) => row.key}
+          onRowClick={(params) => handleRowClick(params.row)} // Handle row clicks
           components={{ Toolbar: GridToolbar }}
           initialState={{
             pagination: {
@@ -80,10 +85,10 @@ export default function SportsPage() {
           pageSizeOptions={[5, 10, 25]}
           sx={{
             '& .MuiDataGrid-virtualScroller': {
-              overflowX: 'auto', // Ensure horizontal scroll within the grid body
+              overflowX: 'auto',
             },
             '& .MuiDataGrid-columnHeaders': {
-              minWidth: 'fit-content', // Ensure header columns adapt to content
+              minWidth: 'fit-content',
             },
           }}
         />

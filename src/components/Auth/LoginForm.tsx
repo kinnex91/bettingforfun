@@ -39,7 +39,7 @@ export default function LoginForm() {
       await authService.sendVerifyPasswordAndValidateCapatcha(email, captchaToken); // Call your backend route
       toast.success('Password reset email instruction sent successfully.');
     } catch (error) {
-      toast.error( 
+      toast.error(
         error instanceof Error ? error.message : 'Failed to send reset password email.'
       );
     } finally {
@@ -176,7 +176,7 @@ export default function LoginForm() {
                 <div className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                <span className="px-2 bg-white text-gray-500">Or continue with :</span>
               </div>
             </div>
 
@@ -193,26 +193,38 @@ export default function LoginForm() {
             </div>
           </div>
 
-          {/* CAPTCHA */}
-          <div className="mt-4">
-            <ReCAPTCHA
-              sitekey={GOOGLE_CLIENT_CAPTCHA_SITEKEY}
-              onChange={handleCaptchaChange}
-            />
-          </div>
-          {captchaError && (
-            <div className="text-sm text-red-600 mt-2">{captchaError}</div>
-          )}
 
-          {/* Forgot Password Link */}
-          <div className="mt-4 text-center">
-            <button
-              onClick={handleForgotPassword}
-              disabled={resetLoading || !captchaToken}
-              className="text-sm text-indigo-600 hover:text-indigo-500 disabled:opacity-50"
-            >
-              {resetLoading ? 'Sending...' : 'Forgot Password?'}
-            </button>
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-gray-500">If you forgot your password :</span>
+              </div>
+            </div>
+
+            {/* CAPTCHA */}
+            <div className="mt-4">
+              <ReCAPTCHA
+                sitekey={GOOGLE_CLIENT_CAPTCHA_SITEKEY}
+                onChange={handleCaptchaChange}
+              />
+            </div>
+            {captchaError && (
+              <div className="text-sm text-red-600 mt-2">{captchaError}</div>
+            )}
+
+            {/* Forgot Password Link */}
+            <div className="mt-4 text-center">
+              <button
+                onClick={handleForgotPassword}
+                disabled={resetLoading || !captchaToken}
+                className="text-sm text-indigo-600 hover:text-indigo-500 disabled:opacity-50"
+              >
+                {resetLoading ? 'Sending...' : 'Forgot Password?'}
+              </button>
+            </div>
           </div>
         </div>
       </div>

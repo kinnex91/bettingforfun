@@ -113,7 +113,7 @@ export default function Home() {
             </h1>
             <div>
               <p className="mt-6 max-w-3xl text-xl text-indigo-100">
-                Join competitions, place your bets, and earn points!
+                Join competitions, create your contests, predict, win virtual points!
               </p>
               <p className="mt-6 max-w-3xl text-xl text-indigo-100">
                 This service is a Free To Play. No money are payed or earned!

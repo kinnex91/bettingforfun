@@ -17,7 +17,8 @@ export default function UserSidebar({ onCloseSidebar }: Props) {
     { to: '/dashboard/bets', icon: Target, label: 'My Predicst' },
     { to: '/dashboard/myprofil', icon: Rabbit, label: 'Profil' },
     { to: '/dashboard/sports', icon: Boxes, label: 'Sports' }, // New link
-    { to: '/dashboard/events', icon: Calendar, label: 'Events' } // New link
+    { to: '/dashboard/events', icon: Calendar, label: 'Events' }, // New link
+    { to: '/dashboard/scores', icon: Rabbit, label: 'Scores' },
   ];
   
   const handleLinkClick = () => {

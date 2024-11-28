@@ -13,6 +13,7 @@ export default function Sidebar() {
     { to: '/admin/bets', icon: Target, label: 'Predicts' },
     { to: '/admin/users', icon: Users, label: 'Users' },
     { to: '/admin/myprofil', icon: Rabbit, label: 'Profil' },
+
   ];
 
   return (

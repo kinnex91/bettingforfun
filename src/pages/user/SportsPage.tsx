@@ -67,7 +67,7 @@ export default function SportsPage() {
         style={{
           height: 600,
           width: '100%',
-          overflowX: 'auto', // Horizontal scrolling for the grid container
+          overflowX: 'auto',
         }}
       >
         <DataGrid
@@ -75,7 +75,7 @@ export default function SportsPage() {
           columns={visibleColumns}
           loading={loading}
           getRowId={(row) => row.key}
-          onRowClick={(params) => handleRowClick(params.row)}
+          onRowClick={(params) => handleRowClick(params.row)} // Handle row clicks
           components={{ Toolbar: GridToolbar }}
           initialState={{
             pagination: {
@@ -84,22 +84,11 @@ export default function SportsPage() {
           }}
           pageSizeOptions={[5, 10, 25]}
           sx={{
-            '& .MuiDataGrid-root': {
-              overflow: 'auto', // Allow grid to scroll horizontally
-            },
             '& .MuiDataGrid-virtualScroller': {
-              minWidth: '700px', // Ensure content doesn't shrink too small
+              overflowX: 'auto',
             },
             '& .MuiDataGrid-columnHeaders': {
               minWidth: 'fit-content',
-            },
-            '@media (max-width: 600px)': {
-              '& .MuiDataGrid-root': {
-                fontSize: '0.8rem', // Adjust font size for smaller screens
-              },
-              '& .MuiDataGrid-columnHeaders': {
-                minWidth: 'fit-content',
-              },
             },
           }}
         />

@@ -39,7 +39,7 @@ export default function EventsPage() {
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 100 },
-    { field: 'sportTitle', headerName: 'Sport', flex: 1, sortable: true }, // Enable sorting
+    { field: 'sportTitle', headerName: 'Sport', flex: 1, sortable: true },
     { field: 'homeTeam', headerName: 'Home Team', flex: 1 },
     { field: 'awayTeam', headerName: 'Away Team', flex: 1 },
     {
@@ -53,6 +53,14 @@ export default function EventsPage() {
       field: 'hasScore',
       headerName: 'Score',
       width: 100,
+      sortable: true, // Enable sorting
+      sortComparator: (v1, v2) => {
+        // Sort based on whether a score is available
+        const score1 = v1 ? 1 : 0;
+        const score2 = v2 ? 1 : 0;
+        return score1 - score2;
+      },
+      valueGetter: (params) => !!(params.row.scores && params.row.scores.length > 0),
       renderCell: (params) => {
         const hasScore = params.row.scores && params.row.scores.length > 0;
         return hasScore ? (

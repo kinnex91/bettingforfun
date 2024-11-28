@@ -79,17 +79,37 @@ const columns: GridColDef[] = [
     field: 'inscriptionDateTimeInLong',
     headerName: 'Inscrit le',
     minWidth: 200,
-    type: 'date',
+    type: 'dateTime',
     valueGetter: (params) =>
       params.value ? new Date(parseInt(params.value) * 1000) : null,
+    valueFormatter: (params) => {
+      return params.value
+        ? new Intl.DateTimeFormat('fr-FR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(params.value)
+        : '-';
+    },
   },
   {
     field: 'lastLoginDate',
     headerName: 'Last connexion',
     minWidth: 200,
-    type: 'date',
-    valueGetter: (params) => {
-      return params.value ? new Date(params.value) : null; // Convert raw value to Date
+    type: 'dateTime',
+    valueGetter: (params) => (params.value ? new Date(params.value) : null),
+    valueFormatter: (params) => {
+      return params.value
+        ? new Intl.DateTimeFormat('fr-FR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(params.value)
+        : '-';
     },
   },
 ];

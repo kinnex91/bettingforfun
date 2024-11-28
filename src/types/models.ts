@@ -67,3 +67,14 @@ export interface User {
   inscriptionDateTimeInLong?: string;
   lastLoginDate?: Date;
 }
+
+export interface Sport {
+  id: number;
+  key: string | null;
+  group: string;
+  title: string;
+  description: string;
+  active: boolean;
+  hasOutrights: boolean;
+
+}

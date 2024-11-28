@@ -47,7 +47,7 @@ export default function UserLayout() {
                 <Menu className="h-6 w-6" />
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
-                <h1 className="text-lg font-bold md:text-xl">Sports Betting</h1>
+                <h1 className="text-lg font-bold md:text-xl">Sports Predicting</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">

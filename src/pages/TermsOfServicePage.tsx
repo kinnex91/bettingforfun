@@ -22,7 +22,7 @@ export default function TermsOfServicePage() {
         <div className="prose max-w-none mb-16">
           <h2 className="text-center text-2xl font-bold text-gray-700 mb-8">Terms of Service</h2>
           
-          <p className="mb-6">Welcome to <strong>Betting for Fun Free</strong>! By accessing or using our platform, you agree to be bound by the following terms and conditions:</p>
+          <p className="mb-6">Welcome to <strong>Predicting for Fun Free</strong>! By accessing or using our platform, you agree to be bound by the following terms and conditions:</p>
           
           <h3 className="text-xl font-semibold text-gray-700 mt-8">1. Free-to-Play</h3>
           <p>This platform is strictly for entertainment purposes only. No real money or monetary transactions are involved, and all bets placed are virtual and non-transferable.</p>
@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
           <h3 className="text-xl font-semibold text-gray-700 mt-8">7. Contact</h3>
           <p>If you have any questions or concerns about these terms, please contact us at <a href="mailto:contact@devforever.ovh" className="text-blue-600 hover:text-blue-800">contact@devforever.ovh</a>.</p>
           
-          <p className="text-center mt-12 text-gray-600">© 2024 Betting for Fun Free. All Rights Reserved.</p>
+          <p className="text-center mt-12 text-gray-600">© 2024 Predicting for Fun Free. All Rights Reserved.</p>
         </div>
 
         <div className="flex justify-end">

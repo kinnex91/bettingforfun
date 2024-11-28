@@ -143,7 +143,7 @@ export default function UserDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Placed Bets
+                    Placed Predicst
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
                     {Array.isArray(userBets) ? userBets.length : 0}
@@ -241,7 +241,7 @@ export default function UserDashboard() {
                           : 'text-white bg-indigo-600 hover:bg-indigo-700'
                         }`}
                     >
-                      {existingBet ? 'Edit' : 'Bet'}
+                      {existingBet ? 'Edit' : 'Predict'}
                     </button>
                   </div>
                 </div>
@@ -301,7 +301,7 @@ export default function UserDashboard() {
                     </div>
                     {existingBet ? (
                       <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">
-                        Bet placed
+                        Predicts made
                       </span>
                     ) : (
                       <span className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-md">

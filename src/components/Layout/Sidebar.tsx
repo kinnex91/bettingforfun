@@ -10,7 +10,7 @@ export default function Sidebar() {
   const links = [
     { to: '/admin/tournaments', icon: Trophy, label: 'Tournaments' },
     { to: '/admin/matches', icon: Calendar, label: 'Matches' },
-    { to: '/admin/bets', icon: Target, label: 'Bets' },
+    { to: '/admin/bets', icon: Target, label: 'Predicts' },
     { to: '/admin/users', icon: Users, label: 'Users' },
     { to: '/admin/myprofil', icon: Rabbit, label: 'Profil' },
   ];

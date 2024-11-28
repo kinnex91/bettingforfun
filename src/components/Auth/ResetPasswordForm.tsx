@@ -66,7 +66,7 @@ export default function ResetPasswordForm() {
         state: { message: response.message } 
       });
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'An error occurred during registration');
+      setError('An error occurred during registration');
     } finally {
       setLoading(false);
     }

@@ -177,7 +177,7 @@ export default function Home() {
                           Matches
                         </dt>
                         <dd className="text-lg font-medium text-gray-900">
-                          Bet on matches
+                          Predict on matches
                         </dd>
                       </dl>
                     </div>

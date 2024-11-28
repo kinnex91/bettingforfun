@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
-import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest } from '../types/models';
+import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest, Sport } from '../types/models';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
@@ -45,6 +45,19 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// Sport API
+export const sportApi = {
+  getAll: async () => {
+    try {
+      const response = await api.get<Sport[]>('/sports');
+      return response.data;
+    } catch (error) {
+      return handleError(error, 'Get sports error');
+    }
+  }
+};
+
 
 // User API
 export const userApi = {
@@ -197,7 +210,7 @@ export const betApi = {
       const response = await api.get<Bet>(`/bets/${id}`);
       return response;
     } catch (error) {
-      return handleError(error, 'Get bet error');
+      return handleError(error, 'Get predict error');
     }
   },
 
@@ -215,7 +228,7 @@ export const betApi = {
       const response = await api.post<Bet>('/bets', data);
       return response;
     } catch (error) {
-      return handleError(error, 'Create bet error');
+      return handleError(error, 'Create predict error');
     }
   },
 
@@ -224,7 +237,7 @@ export const betApi = {
       const response = await api.patch<Bet>(`/bets/${id}`, data);
       return response;
     } catch (error) {
-      return handleError(error, 'Update bet error');
+      return handleError(error, 'Update predict error');
     }
   },
 
@@ -233,7 +246,7 @@ export const betApi = {
       const response = await api.delete(`/bets/${id}`);
       return response;
     } catch (error) {
-      return handleError(error, 'Delete bet error');
+      return handleError(error, 'Delete predict error');
     }
   }
 };

@@ -1,0 +1,75 @@
+import React, { useEffect, useState } from 'react';
+import { sportApi } from '../../services/api.ts';
+import { Sport } from '../../types/models';
+import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
+
+export default function SportsPage() {
+  const [sports, setSports] = useState<Sport[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    async function fetchSports() {
+      try {
+        const data = await sportApi.getAll();
+        setSports(data);
+      } catch (error) {
+        console.error('Failed to fetch sports:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchSports();
+  }, []);
+
+  const columns: GridColDef[] = [
+    { field: 'key', headerName: 'Key', width: 200 },
+    { field: 'title', headerName: 'Title', flex: 1 },
+    { field: 'group', headerName: 'Group', flex: 1 },
+    { field: 'description', headerName: 'Description', flex: 2 },
+    {
+      field: 'active',
+      headerName: 'Active',
+      width: 120,
+      renderCell: (params) =>
+        params.value ? (
+          <span className="text-green-600">Yes</span>
+        ) : (
+          <span className="text-red-600">No</span>
+        )
+    },
+    {
+      field: 'hasOutrights',
+      headerName: 'Outrights',
+      width: 120,
+      renderCell: (params) =>
+        params.value ? (
+          <span className="text-green-600">Yes</span>
+        ) : (
+          <span className="text-red-600">No</span>
+        )
+    }
+  ];
+
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Sports</h1>
+      <div style={{ height: 600, width: '100%' }}>
+        <DataGrid
+          rows={sports}
+          columns={columns}
+          loading={loading}
+          getRowId={(row) => row.key}
+          components={{ Toolbar: GridToolbar }}
+          
+          initialState={{
+            pagination: {
+              paginationModel: { pageSize: 10 }
+            }
+          }}
+          pageSizeOptions={[5, 10, 25]}
+        />
+      </div>
+    </div>
+  );
+}

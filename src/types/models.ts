@@ -78,3 +78,12 @@ export interface Sport {
   hasOutrights: boolean;
 
 }
+
+export interface Event {
+  id: string;
+  sportKey: string;
+  sportTitle: string;
+  commenceTime: string; 
+  homeTeam: string;
+  awayTeam: string;
+}

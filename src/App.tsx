@@ -43,6 +43,7 @@ import SportsPage from './pages/user/SportsPage'; // Import the component
 // Composants d'authentification
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import { useAuthStore } from './store/authStore';
+import EventsPage from './pages/user/EventsPage';
 
 export default function App() {
   const { initAuth } = useAuthStore();
@@ -113,6 +114,7 @@ export default function App() {
           <Route path="bets" element={<UserBets />} />
           <Route path="myprofil" element={<UserProfil />} />
           <Route path="/dashboard/sports" element={<SportsPage />} />
+          <Route path="events" element={<EventsPage />} />
         </Route>
 
         {/* Routes admin */}

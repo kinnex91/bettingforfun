@@ -1,0 +1,59 @@
+import React, { useEffect, useState } from 'react';
+import { eventApi } from '../../services/api';
+import { Event } from '../../types/models';
+import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
+
+export default function EventsPage() {
+  const [events, setEvents] = useState<Event[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const data = await eventApi.getAll();
+        setEvents(data);
+      } catch (error) {
+        console.error('Failed to fetch events:', error);
+        setEvents([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 250 },
+    { field: 'sportTitle', headerName: 'Sport', flex: 1 },
+    { field: 'homeTeam', headerName: 'Home Team', flex: 1 },
+    { field: 'awayTeam', headerName: 'Away Team', flex: 1 },
+    {
+      field: 'commenceTime',
+      headerName: 'Start Time',
+      flex: 1,
+      valueFormatter: (params) => new Date(params.value).toLocaleString(),
+    },
+  ];
+
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Events</h1>
+      <div style={{ height: 600, width: '100%' }}>
+        <DataGrid
+          rows={events}
+          columns={columns}
+          loading={loading}
+          getRowId={(row) => row.id}
+          components={{ Toolbar: GridToolbar }}
+          initialState={{
+            pagination: {
+              paginationModel: { pageSize: 10 },
+            },
+          }}
+          pageSizeOptions={[5, 10, 25]}
+        />
+      </div>
+    </div>
+  );
+}

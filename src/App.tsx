@@ -119,7 +119,7 @@ export default function App() {
             <UserLayout />
           </ProtectedRoute>
         }>
-          <Route index element={<ExpertDashboard />} />
+          <Route index element={<UserDashboard />} />
           <Route path="tournaments" element={<UserTournaments />} />
           <Route path="matches" element={<UserMatches />} />
           <Route path="bets" element={<UserBets />} />

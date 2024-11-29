@@ -23,9 +23,7 @@ export default function UserLayout() {
   };
 
   const handleSwitchToExpert = () => {
-    if (user.isAdmin) {
-      navigate('/expert/sports');
-    }
+    navigate('/expert/events');
   };
 
   return (

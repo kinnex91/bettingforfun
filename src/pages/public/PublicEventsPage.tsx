@@ -188,6 +188,30 @@ export default function EventsPage() {
           }}
         />
       </div>
+
+          {/* Footer with Privacy Policy Link */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-12">
+          <div className="text-center space-x-4">
+            <button
+              onClick={() => navigate('/privacy')}
+              className="text-sm text-gray-600 hover:text-indigo-600"
+            >
+              Privacy Policy
+            </button>
+            <button
+              onClick={() => navigate('/terms')}
+              className="text-sm text-gray-600 hover:text-indigo-600"
+            >
+              Terms of Service
+            </button>
+            <button
+              onClick={() => navigate('/public_events')}
+              className="text-sm text-gray-600 hover:text-indigo-600"
+            >
+              Demo Free here
+            </button>
+          </div>
+        </div>
     </div>
   );
 }

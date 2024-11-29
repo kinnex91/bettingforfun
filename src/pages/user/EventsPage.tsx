@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { eventApi } from '../../services/api';
 import { Event } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
@@ -7,24 +7,40 @@ import { CheckCircle, XCircle } from 'lucide-react';
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
+  const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  // Extract query parameters
+  const sportTitleFilter = searchParams.get('sportTitle');
 
   useEffect(() => {
     const fetchEvents = async () => {
       try {
         const data = await eventApi.getAll();
         setEvents(data);
+
+        // Apply filter if sportTitle is provided in query parameters
+        if (sportTitleFilter) {
+          const filtered = data.filter(
+            (event) => event.sportTitle === sportTitleFilter
+          );
+          setFilteredEvents(filtered);
+        } else {
+          setFilteredEvents(data);
+        }
       } catch (error) {
         console.error('Failed to fetch events:', error);
         setEvents([]);
+        setFilteredEvents([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchEvents();
-  }, []);
+  }, [sportTitleFilter]);
 
   const handleRowClick = (params: { row: Event }) => {
     const { sportTitle, commenceTime, scores } = params.row;
@@ -83,7 +99,7 @@ export default function EventsPage() {
         }}
       >
         <DataGrid
-          rows={events || []}
+          rows={filteredEvents || []}
           columns={columns}
           loading={loading}
           getRowId={(row) => row.id}

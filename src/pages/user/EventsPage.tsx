@@ -151,7 +151,7 @@ export default function EventsPage() {
           onRowClick={(params) => handleRowClick(params)}
           initialState={{
             sorting: {
-              sortModel: [{ field: 'sportTitle', sort: 'asc' }], // Default sorting
+              sortModel: [{ field: 'hasScore', sort: 'desc' }],
             },
             pagination: {
               paginationModel: { pageSize: 10 },

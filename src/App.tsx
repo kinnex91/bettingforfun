@@ -111,14 +111,12 @@ export default function App() {
             <UserLayout />
           </ProtectedRoute>
         }>
-          <Route index element={<UserDashboard />} />
+          <Route index element={<ExpertDashboard />} />
           <Route path="tournaments" element={<UserTournaments />} />
           <Route path="matches" element={<UserMatches />} />
           <Route path="bets" element={<UserBets />} />
           <Route path="myprofil" element={<UserProfil />} />
-          <Route path="/dashboard/sports" element={<SportsPage />} />
-          <Route path="events" element={<EventsPage />} />
-          <Route path="scores" element={<ScoresPage />} />
+
         </Route>
 
         {/* Routes utilisateur */}
@@ -140,7 +138,7 @@ export default function App() {
             <AdminLayout />
           </ProtectedRoute>
         }>
-          <Route index element={<TournamentsPage />} />
+          <Route index element={<ExpertDashboard />} />
           <Route path="tournaments" element={<TournamentsPage />} />
           <Route path="tournaments/new" element={<CreateTournamentPage />} />
           <Route path="matches" element={<MatchesPage />} />

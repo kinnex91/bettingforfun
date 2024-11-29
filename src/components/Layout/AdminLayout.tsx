@@ -16,7 +16,7 @@ export default function AdminLayout() {
   }
 
   if (location.pathname === '/admin') {
-    return <Navigate to="/admin/tournaments" replace />;
+    return <Navigate to="/admin/users" replace />;
   }
 
   const handleSwitchToDashboard = () => {

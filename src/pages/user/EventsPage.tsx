@@ -46,7 +46,7 @@ export default function EventsPage() {
     const { sportTitle, commenceTime, scores } = params.row;
     if (scores && scores.length > 0) {
       navigate(
-        `/dashboard/scores?sportTitle=${encodeURIComponent(
+        `/expert/scores?sportTitle=${encodeURIComponent(
           sportTitle
         )}&commenceTime=${encodeURIComponent(commenceTime)}`
       );

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { Menu, LogOut, Users } from 'lucide-react';
+import { Menu, LogOut, Users, Ship } from 'lucide-react';
 import Sidebar from './Sidebar';
 import TranslateNoSelect from '../../TranslateNoSelect';
 
@@ -21,6 +21,12 @@ export default function AdminLayout() {
 
   const handleSwitchToDashboard = () => {
     navigate('/dashboard');
+  };
+
+  const handleSwitchToExpert = () => {
+    if (user.isAdmin) {
+      navigate('/expert/sports');
+    }
   };
 
   return (
@@ -56,9 +62,16 @@ export default function AdminLayout() {
                 onClick={handleSwitchToDashboard}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
               >
-                <Users className="h-5 w-5 md:mr-2 text-red-700 hover:bg-red-70" />
-                <span className="hidden md:inline text-red-700 hover:bg-red-70">User View</span>
+                <Users className="h-5 w-5 md:mr-2" />
+                <span className=" md:inline">User View</span>
               </button>
+              <button
+                  onClick={handleSwitchToExpert}
+                  className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
+                >
+                  <Ship className="h-5 w-5 md:mr-2" />
+                  <span className=" md:inline">Expert View</span>
+                </button>
               <button
                 onClick={logout}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-700 hover:bg-red-70"

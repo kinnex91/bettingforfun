@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { Menu, LogOut, Shield } from 'lucide-react';
+import { Menu, LogOut, Shield, Ship } from 'lucide-react';
 import UserSidebar from './UserSidebar';
 
 import TranslateNoSelect from '../../TranslateNoSelect';
@@ -19,6 +19,12 @@ export default function UserLayout() {
   const handleSwitchToAdmin = () => {
     if (user.isAdmin) {
       navigate('/admin/tournaments');
+    }
+  };
+
+  const handleSwitchToExpert = () => {
+    if (user.isAdmin) {
+      navigate('/expert/sports');
     }
   };
 
@@ -47,7 +53,7 @@ export default function UserLayout() {
                 <Menu className="h-6 w-6" />
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
-                <h1 className="text-lg font-bold md:text-xl">Sports Predicting</h1>
+                <h1 className="text-lg font-bold md:text-xl">User</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -57,9 +63,16 @@ export default function UserLayout() {
                   className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
                 >
                   <Shield className="h-5 w-5 md:mr-2" />
-                  <span className="hidden md:inline">Admin View</span>
+                  <span className=" md:inline">Admin View</span>
                 </button>
               )}
+                 <button
+                  onClick={handleSwitchToExpert}
+                  className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
+                >
+                  <Ship className="h-5 w-5 md:mr-2" />
+                  <span className=" md:inline">Expert View</span>
+                </button>
               <button
                 onClick={logout}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-red-600 hover:bg-red-50"

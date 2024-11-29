@@ -45,6 +45,8 @@ import ProtectedRoute from './components/Auth/ProtectedRoute';
 import { useAuthStore } from './store/authStore';
 import EventsPage from './pages/user/EventsPage';
 import ScoresPage from './pages/user/ScoresPage';
+import ExpertDashboard from './pages/expert/ExpertDashboard';
+import ExpertLayout from './components/Layout/ExpertLayout';
 
 export default function App() {
   const { initAuth } = useAuthStore();
@@ -115,6 +117,19 @@ export default function App() {
           <Route path="bets" element={<UserBets />} />
           <Route path="myprofil" element={<UserProfil />} />
           <Route path="/dashboard/sports" element={<SportsPage />} />
+          <Route path="events" element={<EventsPage />} />
+          <Route path="scores" element={<ScoresPage />} />
+        </Route>
+
+        {/* Routes utilisateur */}
+        <Route path="/expert" element={
+          <ProtectedRoute requireAuth>
+            <ExpertLayout />  
+          </ProtectedRoute>
+        }>
+          <Route index element={<ExpertDashboard />} />
+
+          <Route path="sports" element={<SportsPage />} />
           <Route path="events" element={<EventsPage />} />
           <Route path="scores" element={<ScoresPage />} />
         </Route>

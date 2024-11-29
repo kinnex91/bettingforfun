@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Other Pages -->
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/privacy</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/terms</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sportcompetition.fr/</loc>
+    <lastmod>2024-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
+webnunu@vmi2261714:~$
+webnunu@vmi2261714:~$ pwd
+/home/webnunu
+webnunu@vmi2261714:~$ ls
+backup         backupSiteBet.sh  boltpromo                  default.backup       paris      paris_apiodds
+backupbetsite  betforfun         carreFullRestoreBackup.sh  generate_sitemap.sh  paris_api  paris_ga_api
+webnunu@vmi2261714:~$ vi generate_sitemap.sh
+webnunu@vmi2261714:~$ ./generate_sitemap.sh
+Sitemap has been generated at ./betforfun/sitemap.xml
+webnunu@vmi2261714:~$ cat ./betforfun/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Other Pages -->
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/privacy</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.betforfun.devforever.ovh/terms</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sportcompetition.fr/</loc>
+    <lastmod>2024-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sportcompetition.fr/public_sports</loc>
+    <lastmod>2024-11-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sportcompetition.fr/public_events</loc>
+    <lastmod>2024-11-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sportcompetition.fr/public_scores</loc>
+    <lastmod>2024-11-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+</urlset>

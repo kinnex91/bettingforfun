@@ -224,6 +224,12 @@ export default function Home() {
             >
               Terms of Service
             </button>
+            <button
+              onClick={() => navigate('/public_events')}
+              className="text-sm text-gray-600 hover:text-indigo-600"
+            >
+              Demo Free here
+            </button>
           </div>
         </div>
       </div>

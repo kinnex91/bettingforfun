@@ -56,8 +56,52 @@ export default function EventsPage() {
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 100 },
     { field: 'sportTitle', headerName: 'Sport', flex: 1, minWidth: 150, sortable: true },
-    { field: 'homeTeam', headerName: 'Home Team', flex: 1, minWidth: 150 },
-    { field: 'awayTeam', headerName: 'Away Team', flex: 1, minWidth: 150 },
+    {
+      field: 'homeTeam',
+      headerName: 'Home Team',
+      flex: 1,
+      minWidth: 150,
+      renderCell: (params) => {
+        const event = params.row;
+        const scores = event.scores;
+        if (scores && scores.length === 2) {
+          const homeScore = parseInt(scores[0].score, 10);
+          const awayScore = parseInt(scores[1].score, 10);
+
+          if (homeScore > awayScore) {
+            return <span style={{ color: 'green', fontWeight: 'bold' }}>{event.homeTeam}</span>;
+          } else if (homeScore < awayScore) {
+            return <span style={{ color: 'red', fontWeight: 'bold' }}>{event.homeTeam}</span>;
+          } else {
+            return <span style={{ color: 'orange', fontWeight: 'bold' }}>{event.homeTeam}</span>;
+          }
+        }
+        return event.homeTeam;
+      },
+    },
+    {
+      field: 'awayTeam',
+      headerName: 'Away Team',
+      flex: 1,
+      minWidth: 150,
+      renderCell: (params) => {
+        const event = params.row;
+        const scores = event.scores;
+        if (scores && scores.length === 2) {
+          const homeScore = parseInt(scores[0].score, 10);
+          const awayScore = parseInt(scores[1].score, 10);
+
+          if (awayScore > homeScore) {
+            return <span style={{ color: 'green', fontWeight: 'bold' }}>{event.awayTeam}</span>;
+          } else if (awayScore < homeScore) {
+            return <span style={{ color: 'red', fontWeight: 'bold' }}>{event.awayTeam}</span>;
+          } else {
+            return <span style={{ color: 'orange', fontWeight: 'bold' }}>{event.awayTeam}</span>;
+          }
+        }
+        return event.awayTeam;
+      },
+    },
     {
       field: 'commenceTime',
       headerName: 'Start Time',

@@ -65,13 +65,35 @@ export default function ScoresPage() {
         if (!scores || scores.length === 0) {
           return <span>No scores</span>;
         }
+
+        // Determine the color for each score
+        const team1 = scores[0];
+        const team2 = scores[1];
+
+        const team1Score = parseInt(team1?.score || '0', 10);
+        const team2Score = parseInt(team2?.score || '0', 10);
+
+        let team1Style = {};
+        let team2Style = {};
+
+        if (team1Score === team2Score) {
+          team1Style = team2Style = { color: 'orange', fontWeight: 'bold' }; // Draw
+        } else if (team1Score > team2Score) {
+          team1Style = { color: 'green', fontWeight: 'bold' }; // Winner
+          team2Style = { color: 'red', fontWeight: 'bold' }; // Loser
+        } else {
+          team1Style = { color: 'red', fontWeight: 'bold' }; // Loser
+          team2Style = { color: 'green', fontWeight: 'bold' }; // Winner
+        }
+
         return (
           <div>
-            {scores.map((score: { name: string; score: string }, index: number) => (
-              <div key={index}>
-                {score.name}: {score.score}
-              </div>
-            ))}
+            <div style={team1Style}>
+              {team1?.name}: {team1?.score}
+            </div>
+            <div style={team2Style}>
+              {team2?.name}: {team2?.score}
+            </div>
           </div>
         );
       },

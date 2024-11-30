@@ -14,7 +14,7 @@ export default function ExpertLayout() {
   const navigate = useNavigate();
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/protectedLoginRoute123" replace />;
   }
 
   const handleSwitchToAdmin = () => {

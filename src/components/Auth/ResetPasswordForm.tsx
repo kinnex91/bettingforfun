@@ -60,9 +60,9 @@ export default function ResetPasswordForm() {
         }
       );
       setTimeout(() => {
-        navigate('/login');
+        navigate('/protectedLoginRoute123');
       }, 6000);
-      navigate('/login', { 
+      navigate('/protectedLoginRoute123', { 
         state: { message: response.message } 
       });
     } catch (error) {

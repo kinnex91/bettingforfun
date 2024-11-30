@@ -123,7 +123,7 @@ export default function Home() {
             {!user && (
               <div className="mt-10 space-x-4">
                 <Link
-                  to="/login"
+                  to="/protectedLoginRoute123"
                   className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50"
                 >
                   Login
@@ -230,6 +230,13 @@ export default function Home() {
             >
               Demo Free here
             </button>
+            <button
+          onClick={() => (window.location.href = 'https://whatsapp.com/channel/0029VatZLeTElago5LSUCA12')}
+          className="text-sm text-gray-600 hover:text-indigo-600"
+        >
+          WhastApp
+        </button>
+            
           </div>
         </div>
       </div>

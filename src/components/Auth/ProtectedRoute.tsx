@@ -14,7 +14,7 @@ export default function ProtectedRoute({
   children, 
   requireAuth = false,
   requireAdmin = false,
-  redirectTo = '/login'
+  redirectTo = '/protectedLoginRoute123'
 }: Props) {
   const { user, isInitialized } = useAuthStore();
   const location = useLocation();

@@ -125,7 +125,7 @@ export const authService = {
   logout: () => {
     try {
       localStorage.removeItem('jwt');
-      window.location.href = '/login';
+      window.location.href = '/protectedLoginRoute123';
     } catch (error) {
       console.error('Logout error:', error);
     }

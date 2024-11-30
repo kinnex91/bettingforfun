@@ -1,8 +1,8 @@
-<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
   <!-- Rectangle noir avec coins arrondis -->
-  <rect width="16" height="16" rx="4" fill="black"/>
+  <rect width="192" height="192" rx="48" fill="black"/>
   <!-- Lettre B gothique en rouge -->
-  <text x="50%" y="50%" text-anchor="middle" fill="red" font-size="12" font-family="Georgia, serif" font-weight="bold" dy=".3em">
+  <text x="50%" y="50%" text-anchor="middle" fill="red" font-size="96" font-family="Georgia, serif" font-weight="bold" dy=".3em">
     B
   </text>
 </svg>

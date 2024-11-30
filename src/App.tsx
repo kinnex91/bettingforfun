@@ -85,7 +85,7 @@ export default function App() {
           </ProtectedRoute>
         } />
         
-        <Route path="/login" element={
+        <Route path="/protectedLoginRoute123" element={
           <ProtectedRoute>
             <LoginForm />
           </ProtectedRoute>

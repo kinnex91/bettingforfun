@@ -41,7 +41,7 @@ export default function VerifyEmailPage() {
             }
           );
           setTimeout(() => {
-            navigate('/login');
+            navigate('/protectedLoginRoute123');
           }, 6000);
         } else {
           throw new Error('Une erreur est survenue lors de la vérification');

@@ -37,7 +37,7 @@ export default function RegisterForm() {
 
     try {
       const response = await authService.register(email, password, captchaToken); // Pass captchaToken to the server
-      navigate('/login', { 
+      navigate('/protectedLoginRoute123', { 
         state: { message: response.message } 
       });
     } catch (error) {

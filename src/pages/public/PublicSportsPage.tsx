@@ -3,11 +3,13 @@ import { sportApi } from '../../services/api';
 import { Sport } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
 import { useNavigate } from 'react-router-dom';
+import CustomToolbar from './CustomToolbar';
 
 export default function SportsPage() {
   const [sports, setSports] = useState<Sport[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     const fetchSports = async () => {
@@ -92,6 +94,12 @@ export default function SportsPage() {
           getRowId={(row) => row.key}
           onRowClick={(params) => handleRowClick(params.row)} // Handle row clicks
           components={{ Toolbar: GridToolbar }}
+          slots={{
+            toolbar: CustomToolbar,
+          }}
+          slotProps={{
+            toolbar: { isAuthenticated },
+          }}
           initialState={{
             pagination: {
               paginationModel: { pageSize: 10 },

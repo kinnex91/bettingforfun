@@ -4,8 +4,11 @@ import { eventApi } from '../../services/api';
 import { Event } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
 import { CheckCircle, XCircle } from 'lucide-react';
+import { toast } from 'react-toastify'; // To display the message
+import { useAuthStore } from '../../store/authStore'; // Assuming this handles login state
+import CustomToolbar from './CustomToolbar';
 
-export default function EventsPage() {
+export default function PublicEventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -14,6 +17,8 @@ export default function EventsPage() {
 
   // Extract query parameters
   const sportTitleFilter = searchParams.get('sportTitle');
+  const { user } = useAuthStore(); // Get login state
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -132,6 +137,24 @@ export default function EventsPage() {
     },
   ];
 
+  const customToolbar = () => {
+  
+      // Block export for non-logged-in users
+      return (
+        <div className="flex justify-between items-center">
+          <GridToolbar />
+          <button
+            onClick={() => toast.error('You need to be registered to access export functionality')}
+            className="text-red-600 border border-red-600 px-2 py-1 rounded-md hover:bg-red-50"
+          >
+            Export
+          </button>
+        </div>
+      );
+    
+    return <GridToolbar />;
+  };
+
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">
@@ -162,7 +185,13 @@ export default function EventsPage() {
           columns={columns}
           loading={loading}
           getRowId={(row) => row.id}
-          components={{ Toolbar: GridToolbar }}
+          components={{ Toolbar: CustomToolbar }}
+          slots={{
+            toolbar: CustomToolbar,
+          }}
+          slotProps={{
+            toolbar: { isAuthenticated },
+          }}
           onRowClick={(params) => handleRowClick(params)}
           initialState={{
             sorting: {
@@ -194,29 +223,29 @@ export default function EventsPage() {
         />
       </div>
 
-          {/* Footer with Privacy Policy Link */}
-          <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4 mt-6">
-          <div className="text-center space-x-4">
+      {/* Footer with Privacy Policy Link */}
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4 mt-6">
+        <div className="text-center space-x-4">
           <button
-              onClick={() => navigate('/public_privacy')}
-              className="text-sm text-gray-600 hover:text-indigo-600"
-            >
-              Privacy Policy
-            </button>
-            <button
-              onClick={() => navigate('/public_terms')}
-              className="text-sm text-gray-600 hover:text-indigo-600"
-            >
-              Terms of Service
-            </button>
-            <button
-              onClick={() => navigate('/public_events')}
-              className="text-sm text-gray-600 hover:text-indigo-600"
-            >
-              Demo Free here
-            </button>
-          </div>
+            onClick={() => navigate('/public_privacy')}
+            className="text-sm text-gray-600 hover:text-indigo-600"
+          >
+            Privacy Policy
+          </button>
+          <button
+            onClick={() => navigate('/public_terms')}
+            className="text-sm text-gray-600 hover:text-indigo-600"
+          >
+            Terms of Service
+          </button>
+          <button
+            onClick={() => navigate('/public_events')}
+            className="text-sm text-gray-600 hover:text-indigo-600"
+          >
+            Demo Free here
+          </button>
         </div>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { eventApi } from '../../services/api';
 import { Event } from '../../types/models';
 import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
+import CustomToolbar from './CustomToolbar';
 
 export default function ScoresPage() {
   const [scores, setScores] = useState<Event[]>([]);
@@ -14,7 +15,8 @@ export default function ScoresPage() {
   // Get sportTitle and commenceTime from query parameters
   const sportTitleFilter = searchParams.get('sportTitle');
   const commenceTimeFilter = searchParams.get('commenceTime');
-
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  
   useEffect(() => {
     const fetchScores = async () => {
       try {
@@ -142,6 +144,12 @@ export default function ScoresPage() {
           loading={loading}
           getRowId={(row) => row.id}
           components={{ Toolbar: GridToolbar }}
+          slots={{
+            toolbar: CustomToolbar,
+          }}
+          slotProps={{
+            toolbar: { isAuthenticated },
+          }}
           initialState={{
             sorting: {
               sortModel: [{ field: 'lastUpdate', sort: 'desc' }], // Default sorting

@@ -50,6 +50,8 @@ import ExpertLayout from './components/Layout/ExpertLayout';
 import PublicSportsPage from './pages/public/PublicSportsPage';
 import PublicEventsPage from './pages/public/PublicEventsPage';
 import PublicScoresPage from './pages/public/PublicScoresPage';
+import PublicPrivacyPolicyPage from './pages/PublicPrivacyPolicyPage';
+import PublicTermsOfServicePage from './pages/PublicTermsOfServicePage';
 
 export default function App() {
   const { initAuth } = useAuthStore();
@@ -112,6 +114,8 @@ export default function App() {
           <Route path="/public_events" element={<PublicEventsPage />} />
           <Route path="/public_scores" element={<PublicScoresPage />} />
 
+          <Route path="/public_privacy" element={<PublicPrivacyPolicyPage />} />
+          <Route path="/public_terms" element={<PublicTermsOfServicePage />} />
 
         {/* Routes utilisateur */}
         <Route path="/dashboard" element={

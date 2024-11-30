@@ -156,6 +156,11 @@ export default function EventsPage() {
             pagination: {
               paginationModel: { pageSize: 10 },
             },
+            columns: {
+              columnVisibilityModel: {
+                id: false, // Hide the `id` column
+              },
+            }
           }}
           pageSizeOptions={[5, 10, 25]}
           disableRowSelectionOnClick

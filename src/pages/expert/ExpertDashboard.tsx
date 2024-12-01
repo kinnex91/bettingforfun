@@ -85,10 +85,17 @@ export default function ExpertDashboard() {
   };
 
   const now = new Date();
+
+
+  const twoHoursInMillis = 2 * 60 * 60 * 1000;
+
   const { upcomingMatches, pastMatches } = matches.reduce(
     (acc, match) => {
-      const matchDate = new Date(match._dateMatch);
-      if (matchDate > now) {
+      const matchDate = new Date(match._dateMatch).getTime();
+      const nowTime = now.getTime();
+
+      // Ajouter les matchs futurs ou commencés dans les deux dernières heures
+      if (matchDate > nowTime || (nowTime - matchDate <= twoHoursInMillis)) {
         acc.upcomingMatches.push(match);
       } else {
         acc.pastMatches.push(match);
@@ -100,6 +107,7 @@ export default function ExpertDashboard() {
       pastMatches: [] as ExpertMatch[],
     }
   );
+
 
   // Filter by selected tournament and sportTitle
   const filteredUpcomingMatches = upcomingMatches.filter((match) => {
@@ -113,6 +121,19 @@ export default function ExpertDashboard() {
     return matchesTournament && matchesSportTitle;
   });
 
+  // Filter by selected tournament and sportTitle
+  const filteredPastcomingMatches = pastMatches.filter((match) => {
+    const matchesTournament = selectedTournament
+      ? match._tournament?.name === selectedTournament
+      : true;
+    const matchesSportTitle = selectedSportTitle
+      ? match.sportTitle === selectedSportTitle
+      : true;
+
+    return matchesTournament && matchesSportTitle;
+  });
+
+
   const tournamentNames = Array.from(
     new Set(matches.map((match) => match._tournament?.name))
   ).filter(Boolean);
@@ -120,6 +141,7 @@ export default function ExpertDashboard() {
   const sportTitles = Array.from(
     new Set(matches.map((match) => match.sportTitle))
   ).filter(Boolean);
+
 
   upcomingMatches.sort(
     (a, b) => new Date(a._dateMatch).getTime() - new Date(b._dateMatch).getTime()
@@ -152,7 +174,7 @@ export default function ExpertDashboard() {
                     Upcoming Matches
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
-                    {upcomingMatches.length}
+                    {filteredUpcomingMatches.length}
                   </dd>
                 </dl>
               </div>
@@ -264,7 +286,7 @@ export default function ExpertDashboard() {
                             const now = Date.now();
                             const twoHoursInMillis = 2 * 60 * 60 * 1000;
 
-                            if (now +twoHoursInMillis> matchStartTime) {
+                            if (now + twoHoursInMillis > matchStartTime) {
                               return (
                                 <button
                                   onClick={() => handleViewScoresClick(match)}
@@ -318,7 +340,7 @@ export default function ExpertDashboard() {
             Past Matches
           </h3>
           <div className="space-y-4">
-            {pastMatches.map((match) => {
+            {filteredPastcomingMatches.map((match) => {
               const existingBet = Array.isArray(userBets)
                 ? userBets.find((bet) => bet.expertmatch.id === match.id)
                 : null;
@@ -367,7 +389,7 @@ export default function ExpertDashboard() {
                 </div>
               );
             })}
-            {pastMatches.length === 0 && (
+            {filteredPastcomingMatches.length === 0 && (
               <p className="text-gray-500 text-center py-4">No past matches</p>
             )}
           </div>

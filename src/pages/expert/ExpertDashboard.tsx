@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { Trophy, Target, Award } from 'lucide-react';
-
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ExpertMatch, ExpertBet } from '../../types/models';
 import { expertbetApi, expertmatchApi } from '../../services/api';
 import ExpertPlaceBetDialog from '../../components/Bet/ExpertPlaceBetDialog';
@@ -21,6 +21,19 @@ export default function ExpertDashboard() {
   const totalPoints = Array.isArray(userBets)
     ? userBets.reduce((sum, bet) => sum + (bet.pointsEarned || 0), 0)
     : 0;
+
+  // Ajoutez cette méthode en haut du composant après la définition des hooks.
+  const navigate = useNavigate();
+
+  const handleViewScoresClick = (match: ExpertMatch) => {
+    const sportTitle = match.sportTitle || 'Unknown';
+    const commenceTime = match._dateMatch;
+
+    navigate(
+      `/dashboard/scores?sportTitle=${encodeURIComponent(sportTitle)}&commenceTime=${encodeURIComponent(commenceTime)}`
+    );
+  };
+
 
   useEffect(() => {
     const loadData = async () => {
@@ -44,6 +57,8 @@ export default function ExpertDashboard() {
 
     loadData();
   }, [user]);
+
+  const [searchParams] = useSearchParams();
 
   const handleBetClick = (match: ExpertMatch) => {
     const matchDate = new Date(match._dateMatch);
@@ -212,11 +227,11 @@ export default function ExpertDashboard() {
               onChange={(e) => setSelectedSportTitle(e.target.value)}
               className="px-4 py-2 border rounded-md"
             >
-             
-             
+
+
               <option value="">All Sports</option>
               <option key="Ligue 1 - France"
-               value="Ligue 1 - France">Ligue 1 - France</option>
+                value="Ligue 1 - France">Ligue 1 - France</option>
               {sportTitles.map((title) => (
                 <option key={title} value={title}>
                   {title}
@@ -242,8 +257,29 @@ export default function ExpertDashboard() {
                         {match._teamA} vs {match._teamB}
                       </div>
                       <div className="text-sm text-gray-500">
-                        {new Date(match._dateMatch).toLocaleString()}
+                        <div>{new Date(match._dateMatch).toLocaleString()}</div>
+                        <div>
+                          {(() => {
+                            const matchStartTime = new Date(match._dateMatch).getTime();
+                            const now = Date.now();
+                            const twoHoursInMillis = 2 * 60 * 60 * 1000;
+
+                            if (now +twoHoursInMillis> matchStartTime) {
+                              return (
+                                <button
+                                  onClick={() => handleViewScoresClick(match)}
+                                  className="text-blue-500 hover:underline"
+                                >
+                                  View Scores
+                                </button>
+                              );
+                            }
+                            return null;
+                          })()}
+                        </div>
                       </div>
+
+
                       {existingBet && (
                         <div className="text-sm text-indigo-600 mt-1">
                           Your bet: {existingBet.predictedScoreA} -{' '}
@@ -253,10 +289,9 @@ export default function ExpertDashboard() {
                     </div>
                     <button
                       onClick={() => handleBetClick(match)}
-                      className={`px-4 py-2 text-sm font-medium rounded-md ${
-                        existingBet
-                          ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
-                         
+                      className={`px-4 py-2 text-sm font-medium rounded-md ${existingBet
+                        ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
+
 
                         : 'text-white bg-indigo-600 hover:bg-indigo-700'
                         }`}

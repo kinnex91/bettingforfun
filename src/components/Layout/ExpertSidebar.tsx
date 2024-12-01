@@ -12,7 +12,7 @@ export default function ExpertSidebar({ onCloseSidebar }: Props) {
   const { logout } = useAuthStore();
 
   const links = [
-
+    { to: '/dashboard', icon: Home, label: 'Dashboard' },
     { to: '/dashboard/sports', icon: Boxes, label: 'Sports' }, // New link
     { to: '/dashboard/events', icon: Calendar, label: 'Events' }, // New link
     { to: '/dashboard/scores', icon: Rabbit, label: 'Scores' },

@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
-import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest, Sport, Event, Score } from '../types/models';
+import { Tournament, Match, Bet, User, CreateBetRequest, UpdateBetRequest, Sport, Event, Score, ExpertMatch, ExpertBet, CreateExpertBetRequest, UpdateExpertBetRequest } from '../types/models';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
@@ -252,6 +252,110 @@ export const betApi = {
 };
 
 
+// ExpertBet API
+export const expertbetApi = {
+  getAll: async () => {
+    try {
+      const response = await api.get<ExpertBet[]>('/expertbets');
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get expertbets error');
+    }
+  },
+
+  getById: async (id: number) => {
+    try {
+      const response = await api.get<ExpertBet>(`/expertbets/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get expertpredict error');
+    }
+  },
+
+  getByUser: async (userId: number) => {
+    try {
+      const response = await api.get<ExpertBet[]>(`/expertbets/user/${userId}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get user expertbets error');
+    }
+  },
+
+  create: async (data: CreateExpertBetRequest) => {
+    try {
+      const response = await api.post<ExpertBet>('/expertbets', data);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Create expertpredict error');
+    }
+  },
+
+  update: async (id: number, data: UpdateExpertBetRequest) => {
+    try {
+      const response = await api.patch<ExpertBet>(`/expertbets/${id}`, data);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Update expertpredict error');
+    }
+  },
+
+  delete: async (id: number) => {
+    try {
+      const response = await api.delete(`/expertbets/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Delete expertpredict error');
+    }
+  }
+};
+
+// ExpertMatch API
+export const expertmatchApi = {
+  getAll: async () => {
+    try {
+      const response = await api.get<ExpertMatch[]>('/expertmatches');
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get expertmatches error');
+    }
+  },
+
+  getById: async (id: number) => {
+    try {
+      const response = await api.get<ExpertMatch>(`/expertmatches/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Get expertmatch error');
+    }
+  },
+
+  create: async (data: Partial<ExpertMatch>) => {
+    try {
+      const response = await api.post<ExpertMatch>('/expertmatches', data);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Create expertmatch error');
+    }
+  },
+
+  update: async (id: number, data: Partial<ExpertMatch>) => {
+    try {
+      const response = await api.patch<ExpertMatch>(`/expertmatches/${id}`, data);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Update expertmatch error');
+    }
+  },
+
+  delete: async (id: number) => {
+    try {
+      const response = await api.delete(`/expertmatches/${id}`);
+      return response;
+    } catch (error) {
+      return handleError(error, 'Delete expertmatch error');
+    }
+  }
+};
 
 export const eventApi = {
   getAll: async () => {

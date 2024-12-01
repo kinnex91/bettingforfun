@@ -38,6 +38,64 @@ export interface Bet {
   match: Match;
 }
 
+export interface ExpertMatch {
+   
+  id: string;
+  sportTitle: string;
+  commenceTime: string;
+  homeTeam: string;
+  awayTeam: string;
+  completed: boolean;
+  lastUpdate: string;
+  scores: Score[];
+  match: ExpertMatch;
+
+
+
+  _teamA: string;
+  _teamB: string;
+  _finalScoreA: number | null;
+  _finalScoreB: number | null;
+  _quoteTeamA: string;
+  _quoteTeamB: string;
+  _quoteDraw:  string;
+  _dateMatch: string;
+  _tournamentId?: number;
+  _tournament: Tournament;
+}
+
+export interface ExpertBet {
+  id: number;
+  predictedScoreA: number;
+  predictedScoreB: number;
+  isExactScore: boolean;
+  pointsEarned: number;
+  user: {
+    id: number;
+  };
+  expertmatch: ExpertMatch;
+}
+
+
+// Types pour les requêtes API
+export interface CreateExpertBetRequest {
+  predictedScoreA: number;
+  predictedScoreB: number;
+  user: {
+    id: number;
+  };
+  expertmatch: {
+    uuidEvent: string;
+  };
+}
+
+export interface UpdateExpertBetRequest {
+  id: number;
+  predictedScoreA: number;
+  predictedScoreB: number;
+}
+
+
 // Types pour les requêtes API
 export interface CreateBetRequest {
   predictedScoreA: number;
@@ -46,7 +104,7 @@ export interface CreateBetRequest {
     id: number;
   };
   match: {
-    id: number;
+    id: string;
   };
 }
 
@@ -94,4 +152,5 @@ export interface Event {
   completed: boolean;
   lastUpdate: string;
   scores: Score[];
+  match: ExpertMatch;
 }

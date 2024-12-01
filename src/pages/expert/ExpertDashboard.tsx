@@ -1,4 +1,4 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { Trophy, Target, Award } from 'lucide-react';
 
@@ -15,7 +15,8 @@ export default function ExpertDashboard() {
   const [showErrorDialog, setShowErrorDialog] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const [selectedTournament, setSelectedTournament] = useState<string>(''); // State for tournament filter
+  const [selectedTournament, setSelectedTournament] = useState<string>('');
+  const [selectedSportTitle, setSelectedSportTitle] = useState<string>('');
 
   const totalPoints = Array.isArray(userBets)
     ? userBets.reduce((sum, bet) => sum + (bet.pointsEarned || 0), 0)
@@ -85,15 +86,24 @@ export default function ExpertDashboard() {
     }
   );
 
-  // Filter by selected tournament
-  const filteredUpcomingMatches = selectedTournament
-    ? upcomingMatches.filter(
-      (match) => match._tournament?.name === selectedTournament
-    )
-    : upcomingMatches;
+  // Filter by selected tournament and sportTitle
+  const filteredUpcomingMatches = upcomingMatches.filter((match) => {
+    const matchesTournament = selectedTournament
+      ? match._tournament?.name === selectedTournament
+      : true;
+    const matchesSportTitle = selectedSportTitle
+      ? match.sportTitle === selectedSportTitle
+      : true;
+
+    return matchesTournament && matchesSportTitle;
+  });
 
   const tournamentNames = Array.from(
     new Set(matches.map((match) => match._tournament?.name))
+  ).filter(Boolean);
+
+  const sportTitles = Array.from(
+    new Set(matches.map((match) => match.sportTitle))
   ).filter(Boolean);
 
   upcomingMatches.sort(
@@ -144,7 +154,7 @@ export default function ExpertDashboard() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-gray-500 truncate">
-                    Placed Predicst
+                    Placed Predicts
                   </dt>
                   <dd className="text-lg font-medium text-gray-900">
                     {Array.isArray(userBets) ? userBets.length : 0}
@@ -179,34 +189,40 @@ export default function ExpertDashboard() {
       {/* Upcoming Matches Section */}
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
-          <div>
-      
-            
-          <div className="flex items-center justify-between mb-4">
-              <h3 className=" ">
-                Upcoming Matches
-              </h3>
+          <div className="flex flex-col gap-4 mb-4">
+            <h3 className="text-lg leading-6 font-medium text-gray-900">
+              Upcoming Matches
+            </h3>
 
-              <div className="flex justify-end ">
-              <select
-                value={selectedTournament}
-                onChange={(e) => setSelectedTournament(e.target.value)}
-                className="px-4 py-2 border rounded-md"
-              >
-                <option value="">All Tournaments</option>
-                {tournamentNames.map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            </div>
+            <select
+              value={selectedTournament}
+              onChange={(e) => setSelectedTournament(e.target.value)}
+              className="px-4 py-2 border rounded-md"
+            >
+              <option value="">All Tournaments</option>
+              {tournamentNames.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
 
-            
-      
-      
-        
+            <select
+              value={selectedSportTitle}
+              onChange={(e) => setSelectedSportTitle(e.target.value)}
+              className="px-4 py-2 border rounded-md"
+            >
+             
+             
+              <option value="">All Sports</option>
+              <option key="Ligue 1 - France"
+               value="Ligue 1 - France">Ligue 1 - France</option>
+              {sportTitles.map((title) => (
+                <option key={title} value={title}>
+                  {title}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="space-y-4 mt-4">
@@ -237,9 +253,12 @@ export default function ExpertDashboard() {
                     </div>
                     <button
                       onClick={() => handleBetClick(match)}
-                      className={`px-4 py-2 text-sm font-medium rounded-md ${existingBet
+                      className={`px-4 py-2 text-sm font-medium rounded-md ${
+                        existingBet
                           ? 'text-yellow-700 bg-yellow-100 hover:bg-yellow-200'
-                          : 'text-white bg-indigo-600 hover:bg-indigo-700'
+                         
+
+                        : 'text-white bg-indigo-600 hover:bg-indigo-700'
                         }`}
                     >
                       {existingBet ? 'Edit' : 'Predict'}

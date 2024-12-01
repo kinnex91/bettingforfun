@@ -13,9 +13,9 @@ export default function ExpertSidebar({ onCloseSidebar }: Props) {
 
   const links = [
 
-    { to: '/expert/sports', icon: Boxes, label: 'Sports' }, // New link
-    { to: '/expert/events', icon: Calendar, label: 'Events' }, // New link
-    { to: '/expert/scores', icon: Rabbit, label: 'Scores' },
+    { to: '/dashboard/sports', icon: Boxes, label: 'Sports' }, // New link
+    { to: '/dashboard/events', icon: Calendar, label: 'Events' }, // New link
+    { to: '/dashboard/scores', icon: Rabbit, label: 'Scores' },
   ];
   
   const handleLinkClick = () => {

@@ -57,7 +57,7 @@ export default function SportsPage() {
   const visibleColumns = allColumns.filter((column) => column.field !== 'key');
 
   const handleRowClick = (row: Sport) => {
-    navigate(`/expert/events?sportTitle=${encodeURIComponent(row.title)}`);
+    navigate(`/dashboard/events?sportTitle=${encodeURIComponent(row.title)}`);
   };
 
   return (

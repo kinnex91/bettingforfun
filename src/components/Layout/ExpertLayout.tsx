@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
-import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import  { useState } from 'react';
+import { Navigate, Outlet,  useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { Menu, LogOut, Shield, Ship, Users } from 'lucide-react';
+import { Menu, LogOut, Shield,  Users, Ship } from 'lucide-react';
 
 
 import TranslateNoSelect from '../../TranslateNoSelect';
 import ExpertSidebar from './ExpertSidebar';
 
+
 export default function ExpertLayout() {
   const { user, logout } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const location = useLocation();
+
   const navigate = useNavigate();
 
   if (!user) {
@@ -24,7 +25,7 @@ export default function ExpertLayout() {
   };
 
   const handleSwitchToDashboard = () => {
-    navigate('/dashboard');
+    navigate('/modeexpertdashboard');
   };
 
 
@@ -53,7 +54,8 @@ export default function ExpertLayout() {
                 <Menu className="h-6 w-6" />
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
-                <h1 className="text-lg font-bold md:text-xl">Expert</h1>
+              <Users className="h-5 w-5 md:mr-2" />
+                <h1 className="text-lg font-bold md:text-xl">User view</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -70,8 +72,8 @@ export default function ExpertLayout() {
                 onClick={handleSwitchToDashboard}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
               >
-                <Users className="h-5 w-5 md:mr-2" />
-                <span className=" md:inline">User View</span>
+                <Ship className="h-5 w-5 md:mr-2" />
+                <span className=" md:inline">Expert View</span>
               </button>
               <button
                 onClick={logout}

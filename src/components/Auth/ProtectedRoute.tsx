@@ -40,7 +40,7 @@ export default function ProtectedRoute({
 
   // Redirection si déjà connecté (pour les pages login/register)
   if (!requireAuth && user) {
-    return <Navigate to={user.isAdmin ? '/admin/users' : '/expert/events'} replace />;
+    return <Navigate to={user.isAdmin ? '/admin/users' : '/dashboard/events'} replace />;
   }
 
   return <>{children}</>;

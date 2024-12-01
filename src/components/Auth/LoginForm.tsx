@@ -60,9 +60,9 @@ export default function LoginForm() {
         setUser(result.user);
 
         if (result.user.isAdmin) {
-          navigate('/expert/events');
+          navigate('/dashboard/events');
         } else {
-          navigate('/expert/events');
+          navigate('/dashboard/events');
         }
       } else {
         throw new Error('Invalid server response');
@@ -83,9 +83,9 @@ export default function LoginForm() {
         setUser(result.user);
 
         if (result.user.isAdmin) {
-          navigate('/expert/events');
+          navigate('/dashboard/events');
         } else {
-          navigate('/expert/events');
+          navigate('/dashboard/events');
         }
       }
     } catch (error) {

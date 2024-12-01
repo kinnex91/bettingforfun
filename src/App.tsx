@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import  { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import Translate from './Translate';
+
 
 // Layouts
 import AdminLayout from './components/Layout/AdminLayout';
@@ -45,13 +45,14 @@ import ProtectedRoute from './components/Auth/ProtectedRoute';
 import { useAuthStore } from './store/authStore';
 import EventsPage from './pages/user/EventsPage';
 import ScoresPage from './pages/user/ScoresPage';
-import ExpertDashboard from './pages/expert/ExpertDashboard';
-import ExpertLayout from './components/Layout/ExpertLayout';
+
 import PublicSportsPage from './pages/public/PublicSportsPage';
 import PublicEventsPage from './pages/public/PublicEventsPage';
 import PublicScoresPage from './pages/public/PublicScoresPage';
 import PublicPrivacyPolicyPage from './pages/PublicPrivacyPolicyPage';
 import PublicTermsOfServicePage from './pages/PublicTermsOfServicePage';
+import ExpertLayout from './components/Layout/ExpertLayout';
+import ExpertDashboard from './pages/expert/ExpertDashboard';
 
 export default function App() {
   const { initAuth } = useAuthStore();
@@ -118,7 +119,7 @@ export default function App() {
           <Route path="/public_terms" element={<PublicTermsOfServicePage />} />
 
         {/* Routes utilisateur */}
-        <Route path="/dashboard" element={
+        <Route path="/modeexpertdashboard" element={
           <ProtectedRoute requireAuth>
             <UserLayout />
           </ProtectedRoute>
@@ -132,7 +133,7 @@ export default function App() {
         </Route>
 
         {/* Routes utilisateur */}
-        <Route path="/expert" element={
+        <Route path="/dashboard" element={
           <ProtectedRoute requireAuth>
             <ExpertLayout />  
           </ProtectedRoute>

@@ -1,6 +1,5 @@
-import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, Target, Trophy, Calendar, LogOut, Rabbit, PowerCircle, Boxes, Camera } from 'lucide-react';
+import { Home, Target, Trophy,  LogOut, Rabbit,  Camera } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 
 interface Props {
@@ -11,11 +10,11 @@ export default function UserSidebar({ onCloseSidebar }: Props) {
   const { logout } = useAuthStore();
 
   const links = [
-    { to: '/dashboard', icon: Home, label: 'Dashboard' },
-    { to: '/dashboard/myprofil', icon: Rabbit, label: 'Profil' },
-    { to: '/dashboard/tournaments', icon: Trophy, label: 'Tournaments' },
-    { to: '/dashboard/matches', icon: Camera, label: 'Matches' },
-    { to: '/dashboard/bets', icon: Target, label: 'My Predicst' },
+    { to: '/modeexpertdashboard', icon: Home, label: 'Dashboard' },
+    { to: '/modeexpertdashboard/myprofil', icon: Rabbit, label: 'Profil' },
+    { to: '/modeexpertdashboard/tournaments', icon: Trophy, label: 'Tournaments' },
+    { to: '/modeexpertdashboard/matches', icon: Camera, label: 'Matches' },
+    { to: '/modeexpertdashboard/bets', icon: Target, label: 'My Predicst' },
 
 
   ];

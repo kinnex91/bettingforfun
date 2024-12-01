@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { Trophy, Target, Award } from 'lucide-react';
 import PlaceBetDialog from '../../components/Bet/PlaceBetDialog';

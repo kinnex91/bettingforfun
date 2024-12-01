@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { Menu, LogOut, Users, Ship } from 'lucide-react';
+import { Menu, LogOut, Users, Ship, Shield } from 'lucide-react';
 import Sidebar from './Sidebar';
 import TranslateNoSelect from '../../TranslateNoSelect';
 
@@ -20,12 +20,12 @@ export default function AdminLayout() {
   }
 
   const handleSwitchToDashboard = () => {
-    navigate('/dashboard');
+    navigate('/modeexpertdashboard');
   };
 
   const handleSwitchToExpert = () => {
     if (user.isAdmin) {
-      navigate('/expert/sports');
+      navigate('/dashboard');
     }
   };
 
@@ -54,7 +54,8 @@ export default function AdminLayout() {
                 <Menu className="h-6 w-6" />
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
-                <h1 className="text-lg font-bold md:text-xl">Admin</h1>
+              <Shield className="h-5 w-5 md:mr-2" />
+                <h1 className="text-lg font-bold md:text-xl">Admin View</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -62,15 +63,15 @@ export default function AdminLayout() {
                 onClick={handleSwitchToDashboard}
                 className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
               >
-                <Users className="h-5 w-5 md:mr-2" />
-                <span className=" md:inline">User View</span>
+                <Ship className="h-5 w-5 md:mr-2" />
+                <span className=" md:inline">Expert View</span>
               </button>
               <button
                   onClick={handleSwitchToExpert}
                   className="inline-flex items-center px-2 py-1 md:px-3 md:py-2 border border-transparent text-sm font-medium rounded-md text-indigo-600 hover:bg-indigo-50"
                 >
-                  <Ship className="h-5 w-5 md:mr-2" />
-                  <span className=" md:inline">Expert View</span>
+                  <Users className="h-5 w-5 md:mr-2" />
+                  <span className=" md:inline">User View</span>
                 </button>
               <button
                 onClick={logout}

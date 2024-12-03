@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { Trophy, Target, Award } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ExpertMatch, ExpertBet } from '../../types/models';
 import { expertbetApi, expertmatchApi } from '../../services/api';
 import ExpertPlaceBetDialog from '../../components/Bet/ExpertPlaceBetDialog';
@@ -58,7 +58,7 @@ export default function ExpertDashboard() {
     loadData();
   }, [user]);
 
-  const [searchParams] = useSearchParams();
+
 
   const handleBetClick = (match: ExpertMatch) => {
     const matchDate = new Date(match._dateMatch);
@@ -87,7 +87,7 @@ export default function ExpertDashboard() {
   const now = new Date();
 
 
-  const twoHoursInMillis = 2 * 60 * 60 * 1000;
+  const twoHoursInMillis = 24 * 60 * 60 * 1000;
 
   const { upcomingMatches, pastMatches } = matches.reduce(
     (acc, match) => {

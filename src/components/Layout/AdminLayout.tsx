@@ -55,7 +55,7 @@ export default function AdminLayout() {
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
               <Shield className="h-5 w-5 md:mr-2" />
-                <h1 className="text-lg font-bold md:text-xl">Admin View</h1>
+                <h1 className="text-lg font-bold md:text-xl">Admin</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">

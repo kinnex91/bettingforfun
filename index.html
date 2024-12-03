@@ -55,7 +55,44 @@
 <!-- Sécurité et performance -->
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+footer.footer {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem; /* Reduced font size */
+  white-space: nowrap; /* Prevents text wrapping */
+  overflow: hidden; /* Ensures no overflow issues */
+  text-overflow: ellipsis; /* Adds ellipsis if content overflows */
+}
+
+</style>
 
   </head>
   <body>
@@ -69,5 +106,12 @@
  
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <footer class="footer">
+      <p>
+        The results are automatically provided and may be incorrect or delayed.
+        - Les résultats sont provisionnés automatiquement et peuvent être erronés ou décalés.
+      </p>
+    </footer>
+    
   </body>
 </html>

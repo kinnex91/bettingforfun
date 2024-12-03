@@ -52,7 +52,7 @@ export default function UserLayout() {
               </button>
               <div className="flex-shrink-0 flex items-center ml-2">
               <Ship className="h-5 w-5 md:mr-2" />
-                <h1 className="text-lg font-bold md:text-xl">Expert View</h1>
+                <h1 className="text-lg font-bold md:text-xl">Expert</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">

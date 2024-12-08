@@ -2,6 +2,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trophy, Calendar, Users } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import Translate from '../Translate';
+import { motion } from 'framer-motion';
+import VideoPlayer from '../components/VideoPlayer';
 ;
 
 export default function Home() {
@@ -134,6 +136,9 @@ export default function Home() {
                 >
                   Register
                 </Link>
+         
+               <VideoPlayer />
+
               </div>
             )}
           </div>

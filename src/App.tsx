@@ -53,6 +53,7 @@ import PublicPrivacyPolicyPage from './pages/PublicPrivacyPolicyPage';
 import PublicTermsOfServicePage from './pages/PublicTermsOfServicePage';
 import ExpertLayout from './components/Layout/ExpertLayout';
 import ExpertDashboard from './pages/expert/ExpertDashboard';
+import Hero from './components/Hero';
 
 export default function App() {
   const { initAuth } = useAuthStore();
@@ -62,7 +63,12 @@ export default function App() {
   }, [initAuth]);
 
   return (
-  
+
+      <div className="min-h-screen">
+   
+      
+ 
+
 
 <BrowserRouter>
       <ToastContainer
@@ -167,5 +173,6 @@ export default function App() {
     </BrowserRouter>
   
     
-  );
+    </div>
+    );
 }
